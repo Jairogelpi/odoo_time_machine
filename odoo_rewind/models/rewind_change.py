@@ -63,12 +63,12 @@ class RewindChange(models.Model):
             data = rec.get_changes_dict()
             label = rec.display_name_snapshot or f"{rec.model_name},{rec.res_id}"
             if rec.operation == "create":
-                rec.summary_text = f"Created {label}"
+                rec.summary_text = self.env._("Created %s", label)
             elif rec.operation == "unlink":
-                rec.summary_text = f"Deleted {label}"
+                rec.summary_text = self.env._("Deleted %s", label)
             else:
                 if not data:
-                    rec.summary_text = f"Modified {label}"
+                    rec.summary_text = self.env._("Modified %s", label)
                 else:
                     snippets = []
                     for fname, info in list(data.items())[:3]:
@@ -76,7 +76,7 @@ class RewindChange(models.Model):
                         old_d = info.get("old_display", info.get("old"))
                         new_d = info.get("new_display", info.get("new"))
                         snippets.append(f"{fstring}: {old_d} → {new_d}")
-                    more = f" (+{len(data) - 3} more)" if len(data) > 3 else ""
+                    more = self.env._(" (+%s more)", len(data) - 3) if len(data) > 3 else ""
                     rec.summary_text = f"{label} — {'; '.join(snippets)}{more}"
 
     def get_changes_dict(self):

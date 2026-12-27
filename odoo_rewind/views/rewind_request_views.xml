@@ -14,9 +14,9 @@
                 <field name="overall_risk" widget="badge" decoration-danger="overall_risk in ('blocked', 'compensation_required')" decoration-warning="overall_risk == 'warning'"/>
                 <field name="reason"/>
                 <field name="state" widget="badge"/>
-                <button name="action_approve_and_execute" type="object" string="Approve &amp; Execute" icon="fa-check"
+                <button name="action_approve_and_execute" type="object" string="Approve &amp; Execute" icon="check"
                         class="btn-primary" invisible="state != 'pending'" groups="odoo_rewind.group_rewind_admin"/>
-                <button name="action_reject" type="object" string="Reject" icon="fa-times"
+                <button name="action_reject" type="object" string="Reject" icon="close"
                         invisible="state != 'pending'" groups="odoo_rewind.group_rewind_admin"/>
             </list>
         </field>

@@ -1,5 +1,10 @@
+import json
+from datetime import datetime
+
 from odoo import http
 from odoo.http import request
+from odoo.tools import html2plaintext
+from odoo.tools.misc import format_date, format_datetime, formatLang
 
 
 class RewindController(http.Controller):
@@ -390,6 +395,7 @@ class RewindController(http.Controller):
                 ("origin", "not in", ("revert", "compensation")),
                 ("state", "!=", "reverted"),
                 ("is_bookmark", "=", False),
+                ("change_ids", "!=", False),  # read-only checkpoints of the AI airbag
             ],
             order="id desc",
             limit=15,
@@ -645,27 +651,31 @@ class RewindController(http.Controller):
         trash_out = []
         mfields = request.env[model_name]._fields if model_name in request.env else {}
         for t in trash_snaps:
-            snap_data = {}
-            try:
-                snap_data = json.loads(t.snapshot_json or "{}")
-            except Exception:
-                snap_data = {}
-            root_vals = snap_data.get("root_vals") or {}
+            snap_data = json.loads(t.subgraph_json or "{}")
             header_preview = []
-            for fname, val in root_vals.items():
-                if fname.startswith("_") or val in (False, None, "", []):
+            for fname, node in ((snap_data.get("root") or {}).get("fields") or {}).items():
+                fobj, val = mfields.get(fname), node.get("v")
+                if not fobj or not val or val is True or fobj.type in ("one2many", "many2many", "binary", "html"):
                     continue
-                fobj = mfields.get(fname)
-                if not fobj or fobj.type in ("one2many", "binary"):
-                    continue
-                flabel = fobj.string or fname
-                disp = val[1] if isinstance(val, (list, tuple)) and len(val) == 2 and isinstance(val[0], int) else str(val)
+                if node.get("t") == "m2o":
+                    linked = request.env[node["comodel"]].browse(val).exists()
+                    if not linked or not linked.has_access("read"):
+                        continue
+                    val = linked.display_name
+                elif fobj.type == "selection":
+                    val = dict(fobj._description_selection(request.env)).get(val, val)
+                elif fobj.type in ("date", "datetime"):
+                    moment = datetime.fromisoformat(str(val))  # snapshots store ISO dates
+                    val = format_date(request.env, moment) if fobj.type == "date" else format_datetime(request.env, moment, dt_format="short")
+                elif fobj.type in ("float", "monetary"):
+                    val = formatLang(request.env, val)
+                disp = str(val)
                 if len(disp) > 80:
                     disp = disp[:77] + "…"
-                header_preview.append({"label": flabel, "value": disp})
+                header_preview.append({"label": fobj._description_string(request.env) or fname, "value": disp})
             children_preview = []
             for ch_item in (snap_data.get("children") or [])[:30]:
-                cvals = ch_item.get("vals") or {}
+                cvals = {k: n.get("v") for k, n in (ch_item.get("fields") or {}).items()}
                 cname = (
                     ch_item.get("display_name")
                     or cvals.get("name")
@@ -675,13 +685,13 @@ class RewindController(http.Controller):
                 price = cvals.get("price_unit")
                 meta_parts = []
                 if qty not in (None, False):
-                    meta_parts.append(f"Cant: {qty}")
+                    meta_parts.append(f"Cant: {formatLang(request.env, qty)}")
                 if price not in (None, False):
-                    meta_parts.append(f"Precio: {price}")
+                    meta_parts.append(f"Precio: {formatLang(request.env, price)}")
                 children_preview.append({"name": str(cname)[:90], "meta": " · ".join(meta_parts)})
             chatter_preview = [
-                (m.get("body") or "")[:140]
-                for m in (snap_data.get("chatter") or [])[:10]
+                html2plaintext(m["body"]).strip()[:140]
+                for m in (snap_data.get("messages") or [])[:10]
                 if m.get("body")
             ]
             att_names = [a.get("name") for a in (snap_data.get("attachments") or [])[:10] if a.get("name")]

@@ -607,7 +607,7 @@ class RewindGuardrailService(models.AbstractModel):
             if "account.move.reversal" not in self.env:
                 raise UserError(self.env._("Accounting reversal wizard is not available."))
             with self.env["rewind.commit"].rewind_checkpoint(
-                label=f"Compensation: Credit Note for {move.display_name}", origin="compensation"
+                label=self.env._("Compensation: Credit Note for %s", move.display_name), origin="compensation"
             ):
                 wizard = self.env["account.move.reversal"].with_context(
                     active_model="account.move", active_ids=move.ids
@@ -628,7 +628,7 @@ class RewindGuardrailService(models.AbstractModel):
             payment = record
             payment.check_access("write")
             with self.env["rewind.commit"].rewind_checkpoint(
-                label=f"Compensation: Cancel Payment {payment.display_name}", origin="compensation"
+                label=self.env._("Compensation: Cancel Payment %s", payment.display_name), origin="compensation"
             ):
                 if hasattr(payment, "action_draft"):
                     payment.action_draft()
@@ -656,7 +656,7 @@ class RewindGuardrailService(models.AbstractModel):
                 raise UserError(self.env._("Compensation requires a Done stock.picking."))
             picking.check_access("write")
             with self.env["rewind.commit"].rewind_checkpoint(
-                label=f"Compensation: Return Transfer for {picking.display_name}", origin="compensation"
+                label=self.env._("Compensation: Return Transfer for %s", picking.display_name), origin="compensation"
             ):
                 if hasattr(picking, "action_return"):
                     action = picking.action_return()
@@ -679,7 +679,7 @@ class RewindGuardrailService(models.AbstractModel):
                 raise UserError(self.env._("Manufacturing Unbuild model (mrp.unbuild) is not installed."))
             mo = record
             with self.env["rewind.commit"].rewind_checkpoint(
-                label=f"Compensation: Unbuild {mo.display_name}", origin="compensation"
+                label=self.env._("Compensation: Unbuild %s", mo.display_name), origin="compensation"
             ):
                 unbuild_uom_f = "product_uom_id" if "product_uom_id" in self.env["mrp.unbuild"]._fields else "uom_id"
                 mo_uom = mo.product_uom_id.id if "product_uom_id" in mo._fields else mo.uom_id.id
@@ -707,7 +707,7 @@ class RewindGuardrailService(models.AbstractModel):
             if not hasattr(record, "refund"):
                 raise UserError(self.env._("POS Refund action is not available on this record."))
             with self.env["rewind.commit"].rewind_checkpoint(
-                label=f"Compensation: POS Refund for {record.display_name}", origin="compensation"
+                label=self.env._("Compensation: POS Refund for %s", record.display_name), origin="compensation"
             ):
                 action = record.refund()
                 return {
@@ -720,7 +720,7 @@ class RewindGuardrailService(models.AbstractModel):
             if not hasattr(record, "refund_sheet"):
                 raise UserError(self.env._("Payroll Credit Note action is not available on this record."))
             with self.env["rewind.commit"].rewind_checkpoint(
-                label=f"Compensation: Payroll Credit Note for {record.display_name}", origin="compensation"
+                label=self.env._("Compensation: Payroll Credit Note for %s", record.display_name), origin="compensation"
             ):
                 action = record.refund_sheet()
                 return {

@@ -31,7 +31,7 @@
                 title="Ver historial general y papelera de este modelo"
                 t-on-click="() => this.openModal(this.state.trashCount ? 'trash' : 'activity')"
             >
-                <i class="fa fa-history"/>
+                <i class="oi" data-icon="history"/>
                 <span>Historial</span>
                 <span
                     t-if="this.state.trashCount > 0"
@@ -72,7 +72,7 @@
                                     t-attf-class="o_rewind_chip_btn {{ this.state.activeTab === 'activity' ? 'is-active' : '' }}"
                                     t-on-click="() => this.setTab('activity')"
                                 >
-                                    <i class="fa fa-clock-o me-1"/>
+                                    <i class="oi me-1" data-icon="schedule"/>
                                     Actividad del modelo (<t t-out="this.state.commits.length"/>)
                                 </button>
                                 <button
@@ -80,7 +80,7 @@
                                     t-attf-class="o_rewind_chip_btn {{ this.state.activeTab === 'trash' ? 'is-active' : '' }}"
                                     t-on-click="() => this.setTab('trash')"
                                 >
-                                    <i class="fa fa-trash-o me-1"/>
+                                    <i class="oi me-1" data-icon="delete"/>
                                     Papelera (<t t-out="this.state.trash.length"/>)
                                 </button>
                             </div>
@@ -88,7 +88,7 @@
                             <!-- Instant Search & Date Range Filter Bar -->
                             <div class="o_rewind_filter_bar mb-4">
                                 <div class="o_filter_search">
-                                    <i class="fa fa-search o_filter_icon"/>
+                                    <i class="oi o_filter_icon" data-icon="search"/>
                                     <input
                                         type="text"
                                         class="form-control form-control-sm"
@@ -139,7 +139,7 @@
                                         <div class="d-flex justify-content-between align-items-start gap-2">
                                             <div class="min-w-0">
                                                 <div class="o_roadmap_kicker">
-                                                    <span class="badge text-bg-secondary me-1" t-out="mc.operation.toUpperCase()"/>
+                                                    <span class="badge text-bg-secondary me-1" t-out="({ create: 'creado', write: 'modificado', unlink: 'borrado' })[mc.operation] || mc.operation"/>
                                                     <t t-out="mc.user_name"/> · <t t-out="mc.relTime"/>
                                                 </div>
                                                 <div class="o_roadmap_value" t-out="mc.checkpoint_label || mc.record_name"/>
@@ -175,7 +175,7 @@
                                                     t-att-disabled="this.state.busy"
                                                     t-on-click="() => this.undoCommit(mc.commit_id)"
                                                 >
-                                                    <i class="fa fa-undo me-1"/>
+                                                    <i class="oi me-1" data-icon="undo"/>
                                                     Deshacer esta operación
                                                 </button>
                                                 <span t-elif="mc.state === 'reverted'" class="small text-muted">
@@ -233,7 +233,7 @@
                                                     t-att-disabled="this.state.busy"
                                                     t-on-click.stop="() => this.restoreTrash(tr.id)"
                                                 >
-                                                    <i class="fa fa-undo me-1"/>
+                                                    <i class="oi me-1" data-icon="undo"/>
                                                     Recuperar
                                                 </button>
                                             </div>
@@ -281,7 +281,7 @@
                                                 <div class="fw-semibold text-muted mb-1">Historial previo del registro</div>
                                                 <ul class="mb-0 ps-3">
                                                     <li t-foreach="tr.prev_history" t-as="ph" t-key="ph.id">
-                                                        <span class="badge text-bg-secondary me-1" t-out="ph.operation.toUpperCase()"/>
+                                                        <span class="badge text-bg-secondary me-1" t-out="({ create: 'creado', write: 'modificado', unlink: 'borrado' })[ph.operation] || ph.operation"/>
                                                         <t t-out="ph.summary"/>
                                                         <span class="text-muted"> · <t t-out="ph.user_name"/> (<t t-out="ph.relTime"/>)</span>
                                                     </li>

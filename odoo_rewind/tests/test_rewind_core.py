@@ -183,6 +183,33 @@ class TestRewindCore(TransactionCase):
         self.assertFalse(res["valid"])
         self.assertIn(c.id, res["tampered_ids"])
 
+    def test_09b_simultaneous_commits_are_not_reported_as_tampering(self):
+        """Two users saving at once are sealed on the same parent: that is not tampering."""
+        partner = self.env["res.partner"].create({"name": "REWIND Fork"})
+        self._commit()
+        partner.write({"city": "Valencia"})
+        first = self._commit()
+        partner.write({"city": "Bilbao"})
+        second = self._commit()
+        second.sudo().with_context(rewind_skip_tracking=True).write({"prev_hash": first.prev_hash})
+        second.sudo().with_context(rewind_skip_tracking=True).write({"chain_hash": second._compute_chain_hash()})
+        self.assertTrue(self.Commit.verify_hash_chain()["valid"])
+
+    def test_09c_deleted_commit_is_detected(self):
+        partner = self.env["res.partner"].create({"name": "REWIND Gap"})
+        self._commit()
+        partner.write({"city": "Valencia"})
+        gone = self._commit()
+        partner.write({"city": "Bilbao"})
+        last = self._commit()
+        self.assertEqual(last.prev_hash, gone.chain_hash)
+        self.env.cr.execute("DELETE FROM rewind_change WHERE commit_id = %s", (gone.id,))
+        self.env.cr.execute("DELETE FROM rewind_commit WHERE id = %s", (gone.id,))
+        self.env.invalidate_all()
+        res = self.Commit.verify_hash_chain()
+        self.assertFalse(res["valid"])
+        self.assertIn(last.id, res["tampered_ids"])
+
     def test_10_ask_the_history(self):
         partner = self.env["res.partner"].create({"name": "REWIND Ask"})
         self._commit()

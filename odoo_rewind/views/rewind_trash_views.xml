@@ -16,7 +16,7 @@
                 <field name="chatter_count" optional="show"/>
                 <field name="attachment_count" optional="show"/>
                 <field name="state" widget="badge" decoration-warning="state == 'deleted'" decoration-success="state == 'restored'"/>
-                <button name="action_restore_snapshot" type="object" string="Restore" icon="fa-undo"
+                <button name="action_restore_snapshot" type="object" string="Restore" icon="undo"
                         invisible="state != 'deleted'" groups="odoo_rewind.group_rewind_restorer"/>
             </list>
         </field>

@@ -6,7 +6,7 @@ class RewindAlertRule(models.Model):
     _description = "Rewind Suspicious Activity & Alert Rule"
     _order = "severity desc, id"
 
-    name = fields.Char(required=True)
+    name = fields.Char(required=True, translate=True)
     active = fields.Boolean(default=True)
     trigger_type = fields.Selection(
         [

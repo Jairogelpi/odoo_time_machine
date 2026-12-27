@@ -190,7 +190,7 @@ class TestRewindPhase2Core(TransactionCase):
         tool_ids = ai_svc.register_odoo20_ai_tools()
         ServerAction = self.env["ir.actions.server"]
         if "use_in_ai" in ServerAction._fields:
-            self.assertEqual(len(tool_ids), 4)
+            self.assertEqual(len(tool_ids), 7)
             tools = ServerAction.browse(tool_ids)
             self.assertTrue(all(t.use_in_ai for t in tools))
             ask_tool = tools.filtered(lambda t: t.ai_tool_name == "rewind_ask_history")

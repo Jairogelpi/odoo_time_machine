@@ -18,7 +18,7 @@ patch(ORM.prototype, {
     async call(model, method, args = [], kwargs = {}) {
         const result = await super.call(model, method, args, kwargs);
         if (!isUnitTestRunner() && typeof model === "string" && !model.startsWith("rewind.")) {
-            if (method === "unlink" && Array.isArray(args[0]) && args[0].length > 0) {
+            if (["unlink", "web_unlink"].includes(method) && Array.isArray(args[0]) && args[0].length > 0) {
                 window.dispatchEvent(
                     new CustomEvent("rewind:record-deleted", {
                         detail: { model, ids: args[0] },
@@ -26,7 +26,7 @@ patch(ORM.prototype, {
                 );
             }
             if (
-                ["web_save", "write", "create", "unlink"].includes(method)
+                ["web_save", "write", "create", "unlink", "web_unlink"].includes(method)
                 || (typeof method === "string" && (method.startsWith("action_") || method.startsWith("button_")))
             ) {
                 window.dispatchEvent(new CustomEvent("rewind:sandbox-ping"));
