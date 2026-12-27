@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rewind_trash_list" model="ir.ui.view">
+        <field name="name">rewind.trash.snapshot.list</field>
+        <field name="model">rewind.trash.snapshot</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-muted="state == 'restored'">
+                <field name="create_date" string="Deleted On"/>
+                <field name="user_id" string="Deleted By"/>
+                <field name="root_model"/>
+                <field name="root_name"/>
+                <field name="root_res_id" optional="hide"/>
+                <field name="child_count"/>
+                <field name="incoming_ref_count" optional="show"/>
+                <field name="repaired_ref_count" optional="hide"/>
+                <field name="chatter_count" optional="show"/>
+                <field name="attachment_count" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'deleted'" decoration-success="state == 'restored'"/>
+                <button name="action_restore_snapshot" type="object" string="Restore" icon="fa-undo"
+                        invisible="state != 'deleted'" groups="odoo_rewind.group_rewind_restorer"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rewind_trash_form" model="ir.ui.view">
+        <field name="name">rewind.trash.snapshot.form</field>
+        <field name="model">rewind.trash.snapshot</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_restore_snapshot" type="object" string="Restore with Children, Chatter &amp; Identity"
+                            class="btn-primary" invisible="state != 'deleted'" groups="odoo_rewind.group_rewind_restorer"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="root_name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="root_model"/>
+                            <field name="root_res_id"/>
+                            <field name="commit_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="child_count"/>
+                            <field name="incoming_ref_count"/>
+                            <field name="repaired_ref_count" invisible="state != 'restored'"/>
+                            <field name="chatter_count"/>
+                            <field name="attachment_count"/>
+                            <field name="restored_res_id" invisible="state != 'restored'"/>
+                            <field name="restored_commit_id" invisible="state != 'restored'"/>
+                        </group>
+                    </group>
+                    <field name="subgraph_json" groups="odoo_rewind.group_rewind_admin"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

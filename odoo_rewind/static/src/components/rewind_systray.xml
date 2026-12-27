@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_rewind.RewindSystray">
+        <Dropdown navigationOptions="{ 'shouldFocusChildInput': false }">
+            <button
+                type="button"
+                class="o_nav_entry px-2 d-flex align-items-center gap-1 o_rewind_systray_btn"
+                title="Rewind — Historial y Modo Prueba"
+                t-on-click="() => this.refreshFeed()"
+            >
+                <i class="fa fa-history" role="img" aria-label="Rewind"/>
+                <span class="d-none d-md-inline small fw-semibold">Rewind</span>
+                <span
+                    t-if="this.state.sandboxActive"
+                    class="o_systray_sandbox_dot ms-1"
+                    title="Modo Prueba activo"
+                />
+                <span
+                    t-if="this.state.pendingRequests > 0"
+                    class="badge rounded-pill text-bg-warning ms-1"
+                    t-out="this.state.pendingRequests"
+                />
+            </button>
+
+            <t t-set-slot="content">
+                <div class="o_rewind_systray_menu">
+                    <!-- Header -->
+                    <div class="o_systray_header d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa fa-history text-primary"/>
+                            <strong class="small">Rewind</strong>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-secondary py-0 px-2"
+                                t-on-click="() => this.openMenu('odoo_rewind.action_rewind_recovery_home')"
+                            >
+                                Centro
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-secondary py-0 px-2"
+                                t-on-click="() => this.openMenu('odoo_rewind.action_rewind_trash')"
+                            >
+                                Papelera
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="o_systray_body">
+                        <!-- Live What-If Sandbox Launcher / Status -->
+                        <div class="mb-3">
+                            <button
+                                t-if="!this.state.sandboxActive"
+                                type="button"
+                                class="btn btn-sm btn-primary w-100 d-flex align-items-center justify-content-center gap-2"
+                                t-on-click="() => this.startSandboxFromSystray()"
+                            >
+                                <i class="fa fa-flask"/>
+                                <span>Activar Modo Prueba (Sin riesgo)</span>
+                            </button>
+                            <div t-else="" class="o_systray_sandbox_card d-flex align-items-center gap-2">
+                                <span class="o_sandbox_pulse_dot flex-shrink-0"/>
+                                <div class="small">
+                                    <div class="fw-semibold">Modo Prueba activo</div>
+                                    <div class="text-muted" style="font-size: 0.76rem;">
+                                        Usa la barra superior para revisar, guardar o descartar todo.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pending Approval Requests -->
+                        <div
+                            t-if="this.state.pendingRequests > 0"
+                            class="o_systray_alert_card d-flex justify-content-between align-items-center mb-3"
+                        >
+                            <span class="small">
+                                <strong t-out="this.state.pendingRequests"/> solicitud(es) pendiente(s)
+                            </span>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-primary py-0 px-2"
+                                t-on-click="() => this.openMenu('odoo_rewind.action_rewind_requests')"
+                            >
+                                Revisar
+                            </button>
+                        </div>
+
+                        <!-- Instant Search + Filter Chips -->
+                        <div class="o_systray_search_box mb-2">
+                            <i class="fa fa-search o_systray_search_icon"/>
+                            <input
+                                type="text"
+                                class="form-control form-control-sm"
+                                placeholder="Buscar pedido, cliente, campo o usuario..."
+                                t-att-value="this.state.searchQuery"
+                                t-on-input="(ev) => this.onSearchInput(ev)"
+                                t-on-click.stop=""
+                            />
+                            <button
+                                t-if="this.state.searchQuery"
+                                type="button"
+                                class="o_systray_search_clear"
+                                title="Limpiar búsqueda"
+                                t-on-click.stop="() => this.clearSearch()"
+                            >
+                                ×
+                            </button>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <button
+                                type="button"
+                                t-attf-class="o_systray_chip {{ this.state.activeFilter === 'all' ? 'is-active' : '' }}"
+                                t-on-click.stop="() => this.setFilter('all')"
+                            >
+                                Todos
+                            </button>
+                            <button
+                                type="button"
+                                t-attf-class="o_systray_chip {{ this.state.activeFilter === 'write' ? 'is-active' : '' }}"
+                                t-on-click.stop="() => this.setFilter('write')"
+                            >
+                                Editados
+                            </button>
+                            <button
+                                type="button"
+                                t-attf-class="o_systray_chip {{ this.state.activeFilter === 'unlink' ? 'is-active' : '' }}"
+                                t-on-click.stop="() => this.setFilter('unlink')"
+                            >
+                                Borrados
+                            </button>
+                            <button
+                                type="button"
+                                t-attf-class="o_systray_chip {{ this.state.activeFilter === 'bookmark' ? 'is-active' : '' }}"
+                                t-on-click.stop="() => this.setFilter('bookmark')"
+                            >
+                                <i class="fa fa-star me-1"/>Puntos Seguros
+                            </button>
+                        </div>
+
+                        <!-- Quick Recycle Bin Section -->
+                        <t t-if="this.filteredTrash.length and (this.state.activeFilter === 'all' or this.state.activeFilter === 'unlink')">
+                            <div class="o_systray_section_lbl">En la Papelera</div>
+                            <div class="o_systray_list mb-3">
+                                <div
+                                    t-foreach="this.filteredTrash"
+                                    t-as="titem"
+                                    t-key="titem.id"
+                                    class="o_systray_row d-flex justify-content-between align-items-center gap-2"
+                                >
+                                    <div class="text-truncate">
+                                        <div class="d-flex align-items-center gap-1">
+                                            <span class="small fw-bold text-truncate" t-out="titem.name"/>
+                                            <span class="o_systray_model_tag" t-out="titem.model_label or titem.model"/>
+                                        </div>
+                                        <div class="text-muted" style="font-size: 0.74rem;">
+                                            <t t-out="titem.children"/> línea(s) · <t t-out="titem.incoming_refs"/> enlace(s)
+                                        </div>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-primary py-0 px-2 flex-shrink-0"
+                                        t-att-disabled="this.state.busyTrashId === titem.id"
+                                        t-on-click.stop="() => this.quickRestoreTrash(titem.id)"
+                                    >
+                                        Recuperar
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Recent Activity Section -->
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="o_systray_section_lbl mb-0">Actividad reciente</span>
+                            <span class="text-muted" style="font-size: 0.72rem;">
+                                <t t-out="this.filteredCommits.length"/> resultado(s)
+                            </span>
+                        </div>
+                        <div t-if="this.state.loading" class="small text-muted py-3 text-center">
+                            Actualizando actividad...
+                        </div>
+                        <div t-elif="!this.filteredCommits.length" class="small text-muted py-3 text-center">
+                            No hay cambios que coincidan con tu filtro.
+                        </div>
+                        <div t-else="" class="o_systray_list">
+                            <div
+                                t-foreach="this.filteredCommits"
+                                t-as="c"
+                                t-key="c.id"
+                                t-attf-class="o_systray_row {{ c.is_bookmark ? 'is-bookmark' : '' }} {{ this.state.expandedCommitId === c.id ? 'is-expanded' : '' }}"
+                            >
+                                <div
+                                    class="d-flex justify-content-between align-items-start gap-2 o_systray_row_head"
+                                    t-on-click.stop="() => this.toggleExpandCommit(c.id)"
+                                >
+                                    <div class="flex-grow-1" style="min-width: 0;">
+                                        <!-- Line 1: Model + Action badge + Record name -->
+                                        <div class="d-flex align-items-center gap-1 flex-wrap mb-1">
+                                            <span class="o_systray_model_tag" t-out="c.model_label"/>
+                                            <span
+                                                t-attf-class="o_systray_op_tag is-{{ c.operation }}"
+                                                t-out="this.operationLabel(c)"
+                                            />
+                                        </div>
+                                        <div class="o_systray_rec_title" t-out="c.record_name"/>
+
+                                        <!-- Line 2: Clear inline field diff preview (always visible) -->
+                                        <div t-if="c.preview_diffs and c.preview_diffs.length" class="o_systray_diffs mt-1">
+                                            <div
+                                                t-foreach="c.preview_diffs"
+                                                t-as="d"
+                                                t-key="d_index"
+                                                class="o_systray_diff_line"
+                                            >
+                                                <span class="fw-semibold" t-out="d.label"/>:
+                                                <span class="o_systray_old" t-out="d.old"/>
+                                                <span class="mx-1 text-muted">→</span>
+                                                <span class="o_systray_new" t-out="d.new"/>
+                                            </div>
+                                        </div>
+                                        <div t-else="" class="o_systray_detail mt-1" t-out="c.detail"/>
+
+                                        <!-- Line 3: Who, when + expand cue -->
+                                        <div class="d-flex align-items-center justify-content-between gap-2 mt-1">
+                                            <span class="text-muted" style="font-size: 0.72rem;">
+                                                <t t-out="c.user"/> · <t t-out="c.date"/>
+                                                <t t-if="c.total_fields > 2 or c.extra_records > 0">
+                                                    · <strong t-out="c.all_changes.length"/> reg. / <strong t-out="c.total_fields"/> campo(s)
+                                                </t>
+                                            </span>
+                                            <span class="o_systray_expand_cue">
+                                                <t t-if="this.state.expandedCommitId === c.id">Ocultar ▴</t>
+                                                <t t-else="">Ver detalle ▾</t>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-column gap-1 flex-shrink-0">
+                                        <button
+                                            type="button"
+                                            class="btn btn-sm btn-secondary py-0 px-2"
+                                            title="Ir directamente a este registro"
+                                            t-on-click.stop="() => this.openTargetRecord(c)"
+                                        >
+                                            Abrir
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Expandable Full Details Panel (all affected models, records & fields) -->
+                                <div
+                                    t-if="this.state.expandedCommitId === c.id"
+                                    class="o_systray_expanded_box mt-2"
+                                    t-on-click.stop=""
+                                >
+                                    <div t-if="c.checkpoint_label" class="small fw-semibold mb-2">
+                                        <i class="fa fa-star text-warning me-1"/>
+                                        <t t-out="c.checkpoint_label"/>
+                                    </div>
+                                    <div
+                                        t-foreach="c.all_changes"
+                                        t-as="ch"
+                                        t-key="ch.id"
+                                        class="o_systray_exp_rec"
+                                    >
+                                        <div class="d-flex align-items-center justify-content-between gap-1 flex-wrap mb-1">
+                                            <div class="d-flex align-items-center gap-1 flex-wrap">
+                                                <span class="o_systray_model_tag" t-out="ch.model_label"/>
+                                                <span class="small fw-bold" t-out="ch.record_name"/>
+                                            </div>
+                                            <span
+                                                t-attf-class="o_systray_op_tag is-{{ ch.operation }}"
+                                                t-out="this.changeOpLabel(ch.operation)"
+                                            />
+                                        </div>
+                                        <div t-if="ch.fields and ch.fields.length" class="o_systray_diffs">
+                                            <div
+                                                t-foreach="ch.fields"
+                                                t-as="f"
+                                                t-key="f_index"
+                                                class="o_systray_diff_line"
+                                            >
+                                                <span class="fw-semibold" t-out="f.label"/>:
+                                                <span class="o_systray_old" t-out="f.old"/>
+                                                <span class="mx-1 text-muted">→</span>
+                                                <span class="o_systray_new" t-out="f.new"/>
+                                            </div>
+                                        </div>
+                                        <div t-else="" class="small text-muted">
+                                            <t t-if="ch.operation === 'create'">Registro creado</t>
+                                            <t t-elif="ch.operation === 'unlink'">Registro eliminado (respaldado en Papelera)</t>
+                                            <t t-else="">Sin diferencias de campos escalares</t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

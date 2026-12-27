@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rewind_alert_rule_list" model="ir.ui.view">
+        <field name="name">rewind.alert.rule.list</field>
+        <field name="model">rewind.alert.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="trigger_type"/>
+                <field name="threshold"/>
+                <field name="severity"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rewind_alert_event_list" model="ir.ui.view">
+        <field name="name">rewind.alert.event.list</field>
+        <field name="model">rewind.alert.event</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="severity == 'critical'" decoration-warning="severity == 'high'" decoration-muted="acknowledged">
+                <field name="create_date" string="Date"/>
+                <field name="severity" widget="badge"/>
+                <field name="rule_id"/>
+                <field name="user_id"/>
+                <field name="commit_id"/>
+                <field name="message"/>
+                <field name="acknowledged"/>
+                <button name="action_acknowledge" type="object" string="Acknowledge" icon="fa-check" invisible="acknowledged"/>
+            </list>
+        </field>
+    </record>
+</odoo>

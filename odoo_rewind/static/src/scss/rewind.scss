@@ -1,0 +1,1427 @@
+.o_rewind_panel {
+    max-width: 1360px;
+    margin: 0 auto;
+
+    .o_rewind_ai_answer pre {
+        white-space: pre-wrap;
+        font-family: inherit;
+    }
+
+    .o_rewind_timeline_list {
+        max-height: 70vh;
+        overflow-y: auto;
+        cursor: pointer;
+    }
+
+    .o_rewind_snapshot_table {
+        max-height: 45vh;
+        overflow-y: auto;
+    }
+}
+
+.o_rewind_studio {
+    height: 100%;
+    overflow-y: auto;
+    background-color: #F7F8FA;
+    color: #16202A;
+    padding: 1.5rem 2rem 3rem;
+
+    .o_rewind_studio_header {
+        max-width: 1380px;
+        margin: 0 auto 1.5rem;
+        background: #FFFFFF;
+        border: 1px solid #DCE1E8;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .o_rewind_header_top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #DCE1E8;
+    }
+
+    .o_rewind_title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.25rem;
+        color: #16202A;
+    }
+
+    .o_rewind_subtitle {
+        margin: 0;
+        color: #52606D;
+        max-width: 72ch;
+        line-height: 1.45;
+    }
+
+    .o_rewind_chain_pill {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.85rem;
+        border: 1px solid;
+        white-space: nowrap;
+
+        &.is-valid {
+            background-color: #E6F4EA;
+            border-color: #137333;
+            color: #137333;
+        }
+
+        &.is-tampered {
+            background-color: #FCE8E6;
+            border-color: #B3261E;
+            color: #B3261E;
+        }
+    }
+
+    .o_rewind_ledger_strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 0.75rem;
+        padding-top: 1rem;
+    }
+
+    .o_rewind_metric_btn,
+    .o_rewind_metric_static {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        background: #F7F8FA;
+        border: 1px solid #DCE1E8;
+        padding: 0.65rem 0.9rem;
+        text-align: left;
+    }
+
+    .o_rewind_metric_btn {
+        cursor: pointer;
+
+        &:hover {
+            border-color: #0F52BA;
+            background: #FFFFFF;
+        }
+    }
+
+    .o_rewind_metric_val {
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.15;
+        color: #16202A;
+    }
+
+    .o_rewind_metric_lbl {
+        font-size: 0.8rem;
+        color: #52606D;
+    }
+
+    .o_rewind_workbench {
+        max-width: 1380px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 1.5rem;
+        align-items: start;
+
+        @media (max-width: 992px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .o_rewind_rail {
+        display: flex;
+        flex-direction: column;
+        background: #FFFFFF;
+        border: 1px solid #DCE1E8;
+    }
+
+    .o_rewind_rail_item {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding: 0.9rem 1rem;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid #DCE1E8;
+        border-left: 3px solid transparent;
+        text-align: left;
+        cursor: pointer;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        &:hover {
+            background: #F7F8FA;
+        }
+
+        &.is-active {
+            background: #F0F5FF;
+            border-left-color: #0F52BA;
+        }
+
+        &.is-done .o_rewind_rail_num {
+            background: #137333;
+            color: #FFFFFF;
+            border-color: #137333;
+        }
+    }
+
+    .o_rewind_rail_num {
+        flex: 0 0 1.65rem;
+        height: 1.65rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border: 1px solid #DCE1E8;
+        color: #52606D;
+        background: #F7F8FA;
+        margin-top: 0.1rem;
+    }
+
+    .o_rewind_rail_text {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+
+        strong {
+            font-size: 0.9rem;
+            line-height: 1.3;
+            color: #16202A;
+        }
+
+        small {
+            font-size: 0.78rem;
+            color: #52606D;
+            line-height: 1.3;
+        }
+    }
+
+    .o_rewind_stage {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .o_rewind_brief {
+        background: #FFFFFF;
+        border: 1px solid #DCE1E8;
+        padding: 1.5rem;
+
+        h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem;
+            color: #16202A;
+        }
+    }
+
+    .o_rewind_problem {
+        color: #16202A;
+        max-width: 75ch;
+        line-height: 1.5;
+        margin-bottom: 1.15rem;
+    }
+
+    .o_rewind_contrast_grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .o_rewind_contrast_box {
+        padding: 0.95rem 1.1rem;
+        border: 1px solid #DCE1E8;
+
+        h3 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin: 0 0 0.35rem;
+        }
+
+        p {
+            font-size: 0.86rem;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        &.is-competitor {
+            background: #FCE8E6;
+            border-color: #F2B8B5;
+            color: #601410;
+        }
+
+        &.is-rewind {
+            background: #E6F4EA;
+            border-color: #A8DAB5;
+            color: #0D5224;
+        }
+    }
+
+    .o_rewind_controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #DCE1E8;
+    }
+
+    .o_rewind_empty_state {
+        background: #FFFFFF;
+        border: 1px dashed #B8C2CC;
+        padding: 1.5rem;
+        color: #52606D;
+    }
+
+    .o_rewind_results_grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .o_rewind_ledger_card {
+        background: #FFFFFF;
+        border: 1px solid #DCE1E8;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+
+        &.is-incident {
+            border-top: 3px solid #B06000;
+        }
+
+        &.is-resolution.is-ready {
+            border-top: 3px solid #137333;
+        }
+
+        &.is-resolution.is-pending {
+            border-top: 3px solid #DCE1E8;
+        }
+    }
+
+    .o_rewind_card_head h3 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: #16202A;
+    }
+
+    .o_rewind_card_lead {
+        font-weight: 600;
+        font-size: 0.92rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .o_rewind_fact_list {
+        padding-left: 1.15rem;
+        margin-bottom: 1rem;
+        font-size: 0.87rem;
+        line-height: 1.5;
+        color: #16202A;
+
+        li + li {
+            margin-top: 0.4rem;
+        }
+    }
+
+    .o_rewind_card_foot {
+        margin-top: auto;
+        padding-top: 0.75rem;
+        border-top: 1px solid #EEF1F5;
+    }
+}
+
+/* Inline Form Header Pill & Native Odoo 20 Slide-Over Drawers (100% Solid Light & Dark Mode) */
+.o_rewind_drawer_backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1045;
+}
+
+.o_rewind_drawer {
+    position: fixed;
+    top: 46px;
+    right: 0;
+    bottom: 0;
+    width: 460px;
+    max-width: 95vw;
+    background-color: $o-view-background-color;
+    border-left: 1px solid $o-gray-300;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    color: $body-color;
+    opacity: 1;
+
+    .o_rewind_drawer_head {
+        padding: 0.9rem 1.2rem;
+        border-bottom: 1px solid $o-gray-300;
+        background-color: $o-gray-100;
+    }
+
+    .o_rewind_drawer_body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 1.1rem 1.2rem 2rem;
+        background-color: $o-view-background-color;
+    }
+
+    .o_rewind_scrubber_box {
+        background-color: $o-gray-100;
+        border: 1px solid $o-gray-300;
+        border-radius: 6px;
+        padding: 0.8rem 0.95rem;
+    }
+
+    .o_rewind_diff_card {
+        border: 1px solid $o-gray-300;
+        border-radius: 6px;
+        padding: 0.6rem 0.8rem;
+        background-color: $o-gray-100;
+    }
+
+    .o_rewind_diff_row + .o_rewind_diff_row {
+        margin-top: 0.2rem;
+    }
+
+    .o_diff_old {
+        background: rgba(220, 53, 69, 0.18);
+        color: $danger;
+        padding: 0 0.3rem;
+        border-radius: 3px;
+        text-decoration: line-through;
+    }
+
+    .o_diff_new {
+        background: rgba(25, 135, 84, 0.18);
+        color: $success;
+        padding: 0 0.3rem;
+        border-radius: 3px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+}
+
+/* Native Odoo 20 Centered Modal & Apple-Style Centered Roadmap (Zero AI Slop, Light + Dark Solid) */
+@keyframes oRewindModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes oRewindNodeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.o_rewind_modal_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    overflow-y: auto;
+}
+
+.o_rewind_modal_dialog {
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+    animation: oRewindModalIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.o_rewind_modal_content {
+    background-color: $o-view-background-color !important;
+    color: $body-color !important;
+    border: 1px solid $o-gray-300 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+.o_rewind_modal_header {
+    background-color: $o-gray-100;
+    border-bottom: 1px solid $o-gray-300;
+    padding: 1rem 1.35rem;
+}
+
+.o_rewind_modal_body {
+    background-color: $o-view-background-color;
+    padding: 1.35rem 1.5rem 1.5rem;
+    max-height: 68vh;
+    overflow-y: auto;
+}
+
+.o_rewind_modal_footer {
+    background-color: $o-gray-100;
+    border-top: 1px solid $o-gray-300;
+    padding: 0.75rem 1.35rem;
+}
+
+.o_rewind_filter_bar {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    .o_filter_search {
+        position: relative;
+        flex: 1 1 200px;
+
+        .o_filter_icon {
+            position: absolute;
+            left: 0.65rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $text-muted;
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        input {
+            padding-left: 1.9rem;
+        }
+    }
+
+    .o_filter_dates {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        flex-wrap: nowrap;
+
+        input[type="date"] {
+            width: 126px;
+        }
+    }
+}
+
+.o_rewind_field_chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.o_rewind_chip_btn {
+    border: 1px solid $o-gray-300;
+    background-color: $o-gray-100;
+    color: $body-color;
+    border-radius: 999px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
+
+    &:hover {
+        border-color: $o-brand-odoo;
+        transform: translateY(-1px);
+    }
+
+    &.is-active {
+        background-color: $o-brand-odoo;
+        border-color: $o-brand-odoo;
+        color: #FFFFFF;
+        font-weight: 600;
+    }
+}
+
+.o_rewind_current_banner {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    border-radius: 8px;
+    background-color: $o-gray-100;
+    border: 1px solid $o-gray-300;
+    font-size: 0.85rem;
+
+    .o_banner_label {
+        color: $text-muted;
+    }
+
+    .o_banner_value {
+        font-weight: 700;
+        color: $body-color;
+        padding: 0.15rem 0.6rem;
+        border-radius: 6px;
+        background-color: $o-view-background-color;
+        border: 1px solid $o-gray-300;
+    }
+}
+
+.o_rewind_full_state {
+    background-color: $o-view-background-color;
+    border: 1px solid $o-gray-300;
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+
+    summary {
+        cursor: pointer;
+        color: $body-color;
+        user-select: none;
+    }
+}
+
+.o_rewind_roadmap {
+    display: flex;
+    flex-direction: column;
+    max-width: 560px;
+    margin: 0 auto;
+    padding-top: 0.25rem;
+}
+
+.o_roadmap_node {
+    display: flex;
+    gap: 1rem;
+    position: relative;
+    animation: oRewindNodeIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    &:last-child .o_roadmap_line {
+        display: none;
+    }
+
+    .o_roadmap_rail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+        width: 22px;
+        padding-top: 0.65rem;
+    }
+
+    .o_roadmap_dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid $o-gray-400;
+        background-color: $o-view-background-color;
+        flex-shrink: 0;
+        transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    /* Active / Current Value illuminated in crisp Emerald Green */
+    &.is-current .o_roadmap_dot {
+        width: 15px;
+        height: 15px;
+        border-color: #16A34A;
+        background-color: #16A34A;
+        box-shadow: 0 0 0 5px rgba(22, 163, 74, 0.22);
+    }
+
+    &:not(.is-current):hover .o_roadmap_dot {
+        border-color: $o-brand-odoo;
+        background-color: $o-brand-odoo;
+        transform: scale(1.12);
+    }
+
+    .o_roadmap_line {
+        width: 2px;
+        flex: 1 1 auto;
+        min-height: 28px;
+        background-color: $o-gray-300;
+        margin: 5px 0;
+    }
+
+    &.is-current .o_roadmap_line {
+        background: linear-gradient(to bottom, #16A34A, $o-gray-300);
+    }
+
+    .o_roadmap_card {
+        flex: 1 1 auto;
+        background-color: $o-gray-100;
+        border: 1px solid $o-gray-300;
+        border-radius: 10px;
+        padding: 0.9rem 1.1rem;
+        margin-bottom: 0.95rem;
+        transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    &.is-current .o_roadmap_card {
+        border: 1.5px solid #16A34A;
+        background-color: rgba(22, 163, 74, 0.10);
+    }
+
+    &:not(.is-current):hover .o_roadmap_card {
+        border-color: $o-brand-odoo;
+        transform: translateX(2px);
+    }
+
+    /* Named Safe Point (Bookmark) highlighted in crisp Amber Gold */
+    &.is-bookmark .o_roadmap_dot {
+        width: 15px;
+        height: 15px;
+        border-color: #D97706;
+        background-color: #D97706;
+        box-shadow: 0 0 0 5px rgba(217, 119, 6, 0.22);
+    }
+
+    &.is-bookmark .o_roadmap_card {
+        border: 1.5px solid #D97706;
+        background-color: rgba(217, 119, 6, 0.09);
+    }
+
+    .o_roadmap_bookmark_pill {
+        display: inline-flex;
+        align-items: center;
+        background-color: #D97706;
+        color: #FFFFFF;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+    }
+
+    .o_roadmap_active_pill {
+        display: inline-flex;
+        align-items: center;
+        background-color: #16A34A;
+        color: #FFFFFF;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+    }
+
+    .o_roadmap_kicker {
+        font-size: 0.76rem;
+        color: $text-muted;
+        margin-bottom: 0.2rem;
+    }
+
+    .o_roadmap_value {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: $body-color;
+        line-height: 1.3;
+        word-break: break-word;
+    }
+
+    &.is-current .o_roadmap_value {
+        color: #16A34A;
+    }
+
+    .o_roadmap_impact {
+        font-size: 0.8rem;
+        margin-top: 0.3rem;
+        line-height: 1.4;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_rewind_modal_dialog,
+    .o_roadmap_node {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Gmail-Style 12s Floating Undo Toast on Record Deletion */
+.o_rewind_undo_toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 1090;
+    background: #16202A;
+    color: #FFFFFF;
+    border: 1px solid #2D3B4A;
+    padding: 0.7rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-width: 340px;
+    max-width: 92vw;
+    font-size: 0.9rem;
+
+    .o_rewind_undo_meta {
+        margin-left: 0.45rem;
+        color: #B8C4D0;
+        font-size: 0.83rem;
+    }
+
+    .o_rewind_undo_toast_actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+    }
+
+    .o_rewind_undo_cta {
+        background: #0F52BA;
+        color: #FFFFFF;
+        border: 1px solid #3B82F6;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.3rem 0.75rem;
+        cursor: pointer;
+
+        &:hover {
+            background: #1D64D4;
+        }
+    }
+
+    .o_rewind_undo_close {
+        background: transparent;
+        border: 0;
+        color: #9AA8B6;
+        cursor: pointer;
+        padding: 0.2rem 0.35rem;
+
+        &:hover {
+            color: #FFFFFF;
+        }
+    }
+}
+
+/* Google-Sheets-Style Live Form Field Highlight & Micro-Card */
+.o_rewind_field_highlighted {
+    outline: 2px dashed #0F52BA !important;
+    outline-offset: 3px;
+    background-color: rgba(15, 82, 186, 0.06) !important;
+    cursor: pointer !important;
+
+    &:hover {
+        background-color: rgba(15, 82, 186, 0.14) !important;
+    }
+}
+
+.o_rewind_field_inspector_bar {
+    position: fixed;
+    top: 96px;
+    right: 20px;
+    width: 390px;
+    max-width: 92vw;
+    max-height: 72vh;
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 1px solid #0F52BA;
+    border-top: 3px solid #0F52BA;
+    padding: 0.85rem 1rem;
+    z-index: 1055;
+    color: #16202A;
+}
+
+.o_rewind_micro_steps {
+    max-height: 36vh;
+    overflow-y: auto;
+}
+
+/* 3-Block Visual Blast-Radius Impact Map (Native Odoo 20 SCSS Variables) */
+.o_rewind_blast_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.o_rewind_blast_node {
+    border: 1px solid $o-gray-300;
+    border-radius: 6px;
+    background-color: $o-gray-100;
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+
+    .o_blast_lbl {
+        font-size: 0.72rem;
+        color: $text-muted;
+        font-weight: 600;
+    }
+
+    strong {
+        font-size: 0.88rem;
+        color: $body-color;
+    }
+
+    small {
+        font-size: 0.76rem;
+        color: $text-muted;
+        line-height: 1.3;
+    }
+
+    &.o_blast_verdict {
+        grid-column: 1 / -1;
+
+        &.is-safe {
+            background: rgba(25, 135, 84, 0.14);
+            border-color: rgba(25, 135, 84, 0.4);
+            color: $success;
+            strong, small, .o_blast_lbl { color: $success; }
+        }
+
+        &.is-warn {
+            background: rgba(255, 193, 7, 0.16);
+            border-color: rgba(255, 193, 7, 0.45);
+            color: $warning;
+            strong, small, .o_blast_lbl { color: $warning; }
+        }
+
+        &.is-danger {
+            background: rgba(220, 53, 69, 0.16);
+            border-color: rgba(220, 53, 69, 0.45);
+            color: $danger;
+            strong, small, .o_blast_lbl { color: $danger; }
+        }
+    }
+}
+
+/* Reversible Native Odoo 20 Chatter Strip */
+.o_rewind_chatter_strip {
+    border: 1px solid $o-gray-300;
+    border-radius: 6px;
+    background-color: $o-view-background-color;
+    color: $body-color;
+
+    .o_rewind_chatter_head {
+        padding: 0.45rem 0.75rem;
+        background-color: $o-gray-100;
+        cursor: pointer;
+    }
+
+    .o_rewind_chatter_rows {
+        border-top: 1px solid $o-gray-300;
+    }
+
+    .o_rewind_chatter_row {
+        padding: 0.4rem 0.75rem;
+        border-bottom: 1px solid $o-gray-200;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+}
+
+/* Proactive Pre-Flight List Selection Shield */
+.o_rewind_list_shield {
+    background: #E6F4EA;
+    border: 1px solid #A8DAB5;
+    color: #0D5224;
+    font-weight: 600;
+}
+
+/* Live What-If Sandbox Top Pill Bar (100% Native Odoo 20 Light & Dark Mode) */
+@keyframes oRewindSandboxPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(217, 119, 6, 0);
+    }
+}
+
+.o_sandbox_pulse_dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #D97706;
+    display: inline-block;
+    flex-shrink: 0;
+    animation: oRewindSandboxPulse 2s ease-in-out infinite;
+}
+
+.o_systray_sandbox_dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #D97706;
+    display: inline-block;
+}
+
+@keyframes oRewindRibbonIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+}
+
+.o_rewind_sandbox_ribbon {
+    position: fixed;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1050;
+    background-color: $o-view-background-color;
+    color: $body-color;
+    border: 1.5px solid #D97706;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+    padding: 0.5rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.85rem;
+    max-width: 94vw;
+    animation: oRewindRibbonIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    .o_rewind_sandbox_info {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+    }
+
+    .o_sandbox_title {
+        font-weight: 700;
+        color: $body-color;
+        white-space: nowrap;
+    }
+
+    .o_sandbox_counter_pill {
+        display: inline-flex;
+        align-items: center;
+        background-color: rgba(217, 119, 6, 0.14);
+        color: #D97706;
+        border: 1px solid rgba(217, 119, 6, 0.45);
+        border-radius: 999px;
+        padding: 0.18rem 0.65rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 150ms ease, transform 150ms ease;
+
+        &:hover {
+            background-color: rgba(217, 119, 6, 0.24);
+            transform: translateY(-1px);
+        }
+    }
+
+    .o_rewind_sandbox_actions {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-shrink: 0;
+    }
+}
+
+/* Native Odoo 20 Systray Dropdown Surface */
+.o_rewind_systray_menu {
+    width: 420px;
+    max-width: 94vw;
+    background-color: $o-view-background-color;
+    color: $body-color;
+    border-radius: 10px;
+    overflow: hidden;
+
+    .o_systray_header {
+        background-color: $o-gray-100;
+        border-bottom: 1px solid $o-gray-300;
+        padding: 0.7rem 1rem;
+    }
+
+    .o_systray_body {
+        padding: 0.9rem 1rem;
+        max-height: 74vh;
+        overflow-y: auto;
+    }
+
+    .o_systray_search_box {
+        position: relative;
+
+        .o_systray_search_icon {
+            position: absolute;
+            left: 0.65rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $text-muted;
+            font-size: 0.78rem;
+            pointer-events: none;
+        }
+
+        input {
+            padding-left: 1.85rem;
+            padding-right: 1.75rem;
+            border-radius: 8px;
+        }
+
+        .o_systray_search_clear {
+            position: absolute;
+            right: 0.45rem;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: $text-muted;
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 0.25rem;
+
+            &:hover {
+                color: $body-color;
+            }
+        }
+    }
+
+    .o_systray_chip {
+        border: 1px solid $o-gray-300;
+        background-color: $o-gray-100;
+        color: $body-color;
+        border-radius: 999px;
+        padding: 0.2rem 0.65rem;
+        font-size: 0.74rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+
+        &:hover {
+            border-color: $o-brand-odoo;
+        }
+
+        &.is-active {
+            background-color: $o-brand-odoo;
+            border-color: $o-brand-odoo;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+    }
+
+    .o_systray_model_tag {
+        display: inline-block;
+        font-size: 0.69rem;
+        font-weight: 600;
+        padding: 0.08rem 0.45rem;
+        border-radius: 999px;
+        background-color: $o-view-background-color;
+        border: 1px solid $o-gray-300;
+        color: $text-muted;
+    }
+
+    .o_systray_op_tag {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 0.08rem 0.45rem;
+        border-radius: 999px;
+        background-color: rgba($o-brand-odoo, 0.14);
+        color: $o-brand-odoo;
+
+        &.is-unlink {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: $danger;
+        }
+
+        &.is-create {
+            background-color: rgba(22, 163, 74, 0.15);
+            color: #16A34A;
+        }
+
+        &.is-bookmark {
+            background-color: rgba(217, 119, 6, 0.18);
+            color: #D97706;
+        }
+    }
+
+    .o_systray_detail {
+        font-size: 0.78rem;
+        color: $body-color;
+        line-height: 1.35;
+        word-break: break-word;
+    }
+
+    .o_systray_row_head {
+        cursor: pointer;
+    }
+
+    .o_systray_rec_title {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: $body-color;
+        line-height: 1.3;
+        word-break: break-word;
+    }
+
+    .o_systray_diffs {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    .o_systray_diff_line {
+        font-size: 0.76rem;
+        line-height: 1.35;
+        color: $body-color;
+        word-break: break-word;
+    }
+
+    .o_systray_old {
+        background-color: rgba(220, 53, 69, 0.16);
+        color: $danger;
+        padding: 0 0.28rem;
+        border-radius: 4px;
+        text-decoration: line-through;
+    }
+
+    .o_systray_new {
+        background-color: rgba(22, 163, 74, 0.16);
+        color: #16A34A;
+        padding: 0 0.28rem;
+        border-radius: 4px;
+        font-weight: 600;
+    }
+
+    .o_systray_expand_cue {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: $o-brand-odoo;
+        white-space: nowrap;
+    }
+
+    .o_systray_expanded_box {
+        background-color: $o-view-background-color;
+        border: 1px solid $o-gray-300;
+        border-radius: 8px;
+        padding: 0.65rem 0.75rem;
+    }
+
+    .o_systray_exp_rec {
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.5rem;
+        border-bottom: 1px solid $o-gray-200;
+
+        &:last-child {
+            padding-bottom: 0;
+            margin-bottom: 0;
+            border-bottom: 0;
+        }
+    }
+
+    .o_systray_sandbox_card {
+        background-color: rgba(217, 119, 6, 0.10);
+        border: 1.5px solid #D97706;
+        border-radius: 8px;
+        padding: 0.55rem 0.75rem;
+        color: $body-color;
+    }
+
+    .o_systray_alert_card {
+        background-color: $o-gray-100;
+        border: 1px solid $o-gray-300;
+        border-radius: 8px;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .o_systray_section_lbl {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: $text-muted;
+        margin-bottom: 0.4rem;
+    }
+
+    .o_systray_list {
+        border: 1px solid $o-gray-300;
+        border-radius: 8px;
+        background-color: $o-gray-100;
+        overflow: hidden;
+    }
+
+    .o_systray_row {
+        padding: 0.6rem 0.8rem;
+        border-bottom: 1px solid $o-gray-200;
+        transition: background-color 140ms ease;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        &:hover {
+            background-color: $o-view-background-color;
+        }
+
+        &.is-bookmark {
+            border-left: 3px solid #D97706;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_sandbox_pulse_dot,
+    .o_rewind_sandbox_ribbon {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Hyper-Simple 3-Button Recovery Home (100% Solid Native Odoo 20 Light & Dark Mode) */
+.o_rewind_home {
+    height: 100%;
+    overflow-y: auto;
+    background-color: $o-gray-100;
+    color: $body-color;
+    padding: 2rem 1.5rem 3rem;
+
+    .o_rewind_home_container {
+        max-width: 1120px;
+        margin: 0 auto;
+    }
+
+    .o_rewind_home_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .o_rewind_home_title {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 0.25rem;
+        color: $body-color;
+    }
+
+    .o_rewind_home_sub {
+        margin: 0;
+        color: $text-muted;
+    }
+
+    .o_rewind_home_top_actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .o_rewind_tech_bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        background-color: $o-view-background-color;
+        border: 1px solid $o-gray-300;
+        border-radius: 6px;
+    }
+
+    .o_rewind_choice_grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .o_rewind_choice_card {
+        background-color: $o-view-background-color;
+        border: 1px solid $o-gray-300;
+        border-radius: 8px;
+        padding: 1.35rem 1.4rem;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        cursor: pointer;
+        color: $body-color;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            border-color: $o-brand-odoo;
+        }
+
+        &.is-selected {
+            border: 2px solid $o-brand-odoo;
+            box-shadow: 0 0 0 3px rgba($o-brand-odoo, 0.18);
+        }
+
+        .o_choice_icon {
+            font-size: 1.35rem;
+            color: $o-brand-odoo;
+            margin-bottom: 0.2rem;
+        }
+
+        strong {
+            font-size: 1.02rem;
+        }
+
+        span {
+            font-size: 0.86rem;
+            color: $text-muted;
+        }
+    }
+
+    .o_rewind_home_panel {
+        background-color: $o-view-background-color;
+        border: 1px solid $o-gray-300;
+        border-radius: 8px;
+        padding: 1.5rem;
+    }
+
+    .o_rewind_incident_filters {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 1.25rem;
+        align-items: end;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .o_rewind_simple_list {
+        border: 1px solid $o-gray-300;
+        border-radius: 6px;
+        background-color: $o-gray-100;
+    }
+
+    .o_rewind_simple_row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid $o-gray-200;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+}
+
+
+
+

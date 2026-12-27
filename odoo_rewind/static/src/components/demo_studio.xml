@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_rewind.DemoStudio">
+        <div class="o_rewind_studio">
+            <!-- Header & Live Ledger Telemetry -->
+            <header class="o_rewind_studio_header">
+                <div class="o_rewind_header_top">
+                    <div>
+                        <h1 class="o_rewind_title">Rewind for Odoo 20</h1>
+                        <p class="o_rewind_subtitle">
+                            Laboratorio interactivo sobre PostgreSQL real: dispara fallos críticos de ERP y verifica cómo Rewind recupera datos o aplica compensaciones legales sin corromper estados.
+                        </p>
+                    </div>
+                    <div class="o_rewind_chain_pill" t-att-class="this.state.telemetry.chain_valid ? 'is-valid' : 'is-tampered'">
+                        <strong t-if="this.state.telemetry.chain_valid">
+                            Cadena SHA-256 íntegra (<t t-out="this.state.telemetry.chain_checked"/> commits)
+                        </strong>
+                        <strong t-else="">
+                            Alerta forense: manipulación SQL detectada (<t t-out="this.state.telemetry.tampered_ids.length"/> commit)
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="o_rewind_ledger_strip">
+                    <button class="o_rewind_metric_btn" t-on-click="() => this.openMenuAction('odoo_rewind.action_rewind_commits')">
+                        <span class="o_rewind_metric_val" t-out="this.state.telemetry.commit_count"/>
+                        <span class="o_rewind_metric_lbl">Commits sellados</span>
+                    </button>
+                    <button class="o_rewind_metric_btn" t-on-click="() => this.openMenuAction('odoo_rewind.action_rewind_config')">
+                        <span class="o_rewind_metric_val" t-out="this.state.telemetry.tracked_models_count"/>
+                        <span class="o_rewind_metric_lbl">Modelos ERP protegidos</span>
+                    </button>
+                    <button class="o_rewind_metric_btn" t-on-click="() => this.openMenuAction('odoo_rewind.action_rewind_trash')">
+                        <span class="o_rewind_metric_val" t-out="this.state.telemetry.trash_active_count"/>
+                        <span class="o_rewind_metric_lbl">En Papelera relacional</span>
+                    </button>
+                    <button class="o_rewind_metric_btn" t-on-click="() => this.openMenuAction('odoo_rewind.action_rewind_alert_events')">
+                        <span class="o_rewind_metric_val" t-out="this.state.telemetry.alert_count"/>
+                        <span class="o_rewind_metric_lbl">Alertas de Guardrail</span>
+                    </button>
+                    <div class="o_rewind_metric_static">
+                        <span class="o_rewind_metric_val" t-out="this.state.telemetry.ai_tools.length"/>
+                        <span class="o_rewind_metric_lbl">Herramientas IA / MCP activas</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Split Workbench -->
+            <div class="o_rewind_workbench">
+                <!-- Left Rail: 7 Scenarios -->
+                <nav class="o_rewind_rail" aria-label="Escenarios de demostración">
+                    <button
+                        t-foreach="this.scenarios"
+                        t-as="sc"
+                        t-key="sc.id"
+                        type="button"
+                        t-attf-class="o_rewind_rail_item {{ this.state.activeId === sc.id ? 'is-active' : '' }} {{ this.state.runs[sc.id]?.completed ? 'is-done' : '' }}"
+                        t-on-click="() => this.selectScenario(sc.id)"
+                    >
+                        <span class="o_rewind_rail_num" t-out="sc.num"/>
+                        <span class="o_rewind_rail_text">
+                            <strong t-out="sc.title"/>
+                            <small t-out="sc.subtitle"/>
+                        </span>
+                    </button>
+                </nav>
+
+                <!-- Right Stage: Active Scenario Execution -->
+                <main class="o_rewind_stage">
+                    <section class="o_rewind_brief">
+                        <h2 t-out="this.activeScenario.title"/>
+                        <p class="o_rewind_problem" t-out="this.activeScenario.realWorldProblem"/>
+
+                        <div class="o_rewind_contrast_grid">
+                            <div class="o_rewind_contrast_box is-competitor">
+                                <h3>Módulo convencional de historial</h3>
+                                <p t-out="this.activeScenario.competitorOutcome"/>
+                            </div>
+                            <div class="o_rewind_contrast_box is-rewind">
+                                <h3>Rewind for Odoo 20</h3>
+                                <p t-out="this.activeScenario.rewindGuarantee"/>
+                            </div>
+                        </div>
+
+                        <!-- Action Controls -->
+                        <div class="o_rewind_controls">
+                            <button
+                                type="button"
+                                class="btn btn-outline-dark"
+                                t-att-disabled="!!this.state.busyStep"
+                                t-on-click="() => this.runStep1()"
+                            >
+                                <t t-if="this.state.busyStep === 'setup'">Ejecutando en Odoo...</t>
+                                <t t-else="" t-out="this.activeScenario.step1Label"/>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                t-att-disabled="!this.activeRun || !!this.state.busyStep"
+                                t-on-click="() => this.runStep2()"
+                            >
+                                <t t-if="this.state.busyStep === 'resolve'">Verificando y aplicando...</t>
+                                <t t-else="" t-out="this.activeScenario.step2Label"/>
+                            </button>
+
+                            <button
+                                type="button"
+                                class="btn btn-link text-decoration-none"
+                                t-att-disabled="!!this.state.busyStep"
+                                t-on-click="() => this.runFullScenario()"
+                            >
+                                Ejecutar demostración completa en 1 clic
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Live PostgreSQL Execution Output -->
+                    <section t-if="!this.activeRun" class="o_rewind_empty_state">
+                        Pulsa «<t t-out="this.activeScenario.step1Label"/>» o «Ejecutar demostración completa en 1 clic» para crear registros reales en Odoo 20 y ver la prueba en vivo.
+                    </section>
+
+                    <section t-else="" class="o_rewind_results_grid">
+                        <!-- Incident Ledger -->
+                        <div class="o_rewind_ledger_card is-incident">
+                            <div class="o_rewind_card_head">
+                                <h3>Estado real en base de datos tras el paso 1</h3>
+                            </div>
+                            <p class="o_rewind_card_lead" t-out="this.activeRun.incidentTitle"/>
+                            <ul class="o_rewind_fact_list">
+                                <li t-foreach="this.activeRun.incidentFacts" t-as="fact" t-key="fact_index" t-out="fact"/>
+                            </ul>
+                            <div t-if="this.activeRun.recordLink" class="o_rewind_card_foot">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-secondary"
+                                    t-on-click="() => this.openRecord(this.activeRun.recordLink)"
+                                >
+                                    <t t-out="this.activeRun.recordLink.label"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Rewind Resolution Ledger -->
+                        <div class="o_rewind_ledger_card is-resolution" t-att-class="this.activeRun.completed ? 'is-ready' : 'is-pending'">
+                            <div class="o_rewind_card_head">
+                                <h3>Resultado verificado con Rewind (paso 2)</h3>
+                            </div>
+                            <t t-if="this.activeRun.completed">
+                                <p class="o_rewind_card_lead" t-out="this.activeRun.resolutionTitle"/>
+                                <ul class="o_rewind_fact_list">
+                                    <li t-foreach="this.activeRun.resolutionFacts" t-as="rfact" t-key="rfact_index" t-out="rfact"/>
+                                </ul>
+                                <div t-if="this.activeRun.resolvedLink" class="o_rewind_card_foot">
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-success"
+                                        t-on-click="() => this.openRecord(this.activeRun.resolvedLink)"
+                                    >
+                                        <t t-out="this.activeRun.resolvedLink.label"/>
+                                    </button>
+                                </div>
+                            </t>
+                            <p t-else="" class="text-muted mb-0">
+                                Incidente activo en PostgreSQL. Pulsa ahora «<t t-out="this.activeScenario.step2Label"/>» para ejecutar Rewind y comprobar la recuperación.
+                            </p>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </t>
+</templates>

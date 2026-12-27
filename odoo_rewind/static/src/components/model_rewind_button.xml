@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Layer 1: Universal Model-Level History & Recycle Bin button on EVERY tracked ListView & KanbanView -->
+    <t t-inherit="web.ListView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='control-panel-buttons']/t[@t-call='{{ this.props.buttonTemplate }}']" position="after">
+            <RewindModelHistoryBtn
+                t-if="!this.env.inDialog and this.props.resModel"
+                resModel="this.props.resModel"
+                recordCount="this.model.root.records.length"
+                onRestored="() => this.model.load()"
+            />
+        </xpath>
+    </t>
+
+    <t t-inherit="web.KanbanView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='control-panel-buttons']/t[@t-call='{{ this.props.buttonTemplate }}']" position="after">
+            <RewindModelHistoryBtn
+                t-if="!this.env.inDialog and this.props.resModel"
+                resModel="this.props.resModel"
+                recordCount="this.model.root.records.length"
+                onRestored="() => this.model.load()"
+            />
+        </xpath>
+    </t>
+
+    <t t-name="odoo_rewind.RewindModelHistoryBtn">
+        <div t-if="this.state.tracked" class="d-inline-flex align-items-center gap-1 ms-1">
+            <button
+                type="button"
+                class="btn btn-secondary d-inline-flex align-items-center gap-1"
+                title="Ver historial general y papelera de este modelo"
+                t-on-click="() => this.openModal(this.state.trashCount ? 'trash' : 'activity')"
+            >
+                <i class="fa fa-history"/>
+                <span>Historial</span>
+                <span
+                    t-if="this.state.trashCount > 0"
+                    class="badge text-bg-danger ms-1"
+                    title="Registros borrados recuperables en la papelera de este modelo"
+                    t-out="this.state.trashCount"
+                />
+            </button>
+
+            <!-- Native Odoo 20 Centered Modal for Model-Level Roadmap & Trash -->
+            <div
+                t-if="this.state.modalOpen"
+                class="o_rewind_modal_overlay"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Historial del modelo"
+                t-on-click.self="() => this.closeModal()"
+            >
+                <div class="modal-dialog modal-dialog-centered modal-lg o_rewind_modal_dialog">
+                    <div class="modal-content o_rewind_modal_content">
+                        <header class="modal-header o_rewind_modal_header">
+                            <div>
+                                <h4 class="modal-title mb-0">
+                                    Historial de <t t-out="this.state.modelLabel || this.props.resModel"/>
+                                </h4>
+                                <small class="text-muted">
+                                    Revisa todos los cambios recientes o recupera registros borrados sin salir de esta vista.
+                                </small>
+                            </div>
+                            <button type="button" class="btn-close" aria-label="Cerrar" t-on-click="() => this.closeModal()"/>
+                        </header>
+
+                        <main class="modal-body o_rewind_modal_body">
+                            <!-- Clean Centered Tabs: Activity vs Model Recycle Bin -->
+                            <div class="o_rewind_field_chips justify-content-center mb-3">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_rewind_chip_btn {{ this.state.activeTab === 'activity' ? 'is-active' : '' }}"
+                                    t-on-click="() => this.setTab('activity')"
+                                >
+                                    <i class="fa fa-clock-o me-1"/>
+                                    Actividad del modelo (<t t-out="this.state.commits.length"/>)
+                                </button>
+                                <button
+                                    type="button"
+                                    t-attf-class="o_rewind_chip_btn {{ this.state.activeTab === 'trash' ? 'is-active' : '' }}"
+                                    t-on-click="() => this.setTab('trash')"
+                                >
+                                    <i class="fa fa-trash-o me-1"/>
+                                    Papelera (<t t-out="this.state.trash.length"/>)
+                                </button>
+                            </div>
+
+                            <!-- Instant Search & Date Range Filter Bar -->
+                            <div class="o_rewind_filter_bar mb-4">
+                                <div class="o_filter_search">
+                                    <i class="fa fa-search o_filter_icon"/>
+                                    <input
+                                        type="text"
+                                        class="form-control form-control-sm"
+                                        placeholder="Buscar registro, campo, valor o usuario..."
+                                        t-model="this.searchQuery"
+                                    />
+                                </div>
+                                <div class="o_filter_dates">
+                                    <input type="date" class="form-control form-control-sm" title="Desde fecha" t-model="this.dateFrom"/>
+                                    <span class="text-muted small">–</span>
+                                    <input type="date" class="form-control form-control-sm" title="Hasta fecha" t-model="this.dateTo"/>
+                                    <button
+                                        t-if="this.hasFilters"
+                                        type="button"
+                                        class="btn btn-sm btn-link text-decoration-none px-2"
+                                        t-on-click="() => this.clearFilters()"
+                                    >
+                                        Limpiar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div t-if="this.state.loading" class="text-center text-muted py-4">
+                                Cargando historial del modelo...
+                            </div>
+
+                            <!-- TAB 1: Model-Wide Activity Roadmap -->
+                            <div t-elif="this.state.activeTab === 'activity'" class="o_rewind_roadmap">
+                                <div t-if="!this.filteredCommits.length" class="text-center text-muted small py-3">
+                                    No hay cambios registrados que coincidan con el filtro.
+                                </div>
+                                <div
+                                    t-foreach="this.filteredCommits"
+                                    t-as="mc"
+                                    t-key="mc.commit_id"
+                                    class="o_roadmap_node"
+                                    t-attf-style="animation-delay: {{ (mc_index &lt; 10 ? mc_index : 10) * 35 }}ms;"
+                                >
+                                    <div class="o_roadmap_rail">
+                                        <span class="o_roadmap_dot"/>
+                                        <span class="o_roadmap_line"/>
+                                    </div>
+                                    <div
+                                        class="o_roadmap_card"
+                                        style="cursor: pointer;"
+                                        t-on-click="() => this.toggleExpand(mc.commit_id)"
+                                    >
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="min-w-0">
+                                                <div class="o_roadmap_kicker">
+                                                    <span class="badge text-bg-secondary me-1" t-out="mc.operation.toUpperCase()"/>
+                                                    <t t-out="mc.user_name"/> · <t t-out="mc.relTime"/>
+                                                </div>
+                                                <div class="o_roadmap_value" t-out="mc.checkpoint_label || mc.record_name"/>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-secondary flex-shrink-0"
+                                                t-on-click.stop="() => this.toggleExpand(mc.commit_id)"
+                                            >
+                                                <t t-if="this.state.expandedCommitId === mc.commit_id">Ocultar</t>
+                                                <t t-else="">Ver detalle</t>
+                                            </button>
+                                        </div>
+
+                                        <div t-if="this.state.expandedCommitId === mc.commit_id" class="mt-3 pt-2 border-top" t-on-click.stop="">
+                                            <div t-foreach="mc.entries" t-as="ent" t-key="ent.id" class="mb-2 small">
+                                                <div class="fw-semibold mb-1" t-out="ent.display_name"/>
+                                                <div t-if="ent.fieldDiffs.length">
+                                                    <div t-foreach="ent.fieldDiffs" t-as="fd" t-key="fd.field" class="mb-1">
+                                                        <span class="text-muted me-1"><t t-out="fd.label"/>:</span>
+                                                        <del t-if="fd.oldDisplay" class="o_diff_old me-1" t-out="fd.oldDisplay"/>
+                                                        <ins class="o_diff_new" t-out="fd.newDisplay || '(vacío)'"/>
+                                                    </div>
+                                                </div>
+                                                <div t-else="" class="text-muted" t-out="ent.summary"/>
+                                            </div>
+
+                                            <div class="d-flex gap-2 mt-2">
+                                                <button
+                                                    t-if="mc.can_revert"
+                                                    type="button"
+                                                    class="btn btn-sm btn-primary"
+                                                    t-att-disabled="this.state.busy"
+                                                    t-on-click="() => this.undoCommit(mc.commit_id)"
+                                                >
+                                                    <i class="fa fa-undo me-1"/>
+                                                    Deshacer esta operación
+                                                </button>
+                                                <span t-elif="mc.state === 'reverted'" class="small text-muted">
+                                                    Esta operación ya fue revertida.
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TAB 2: Model-Specific Relational Recycle Bin -->
+                            <div t-else="" class="o_rewind_roadmap">
+                                <div t-if="!this.filteredTrash.length" class="text-center text-muted small py-3">
+                                    No hay registros eliminados en la papelera de este modelo.
+                                </div>
+                                <div
+                                    t-foreach="this.filteredTrash"
+                                    t-as="tr"
+                                    t-key="tr.id"
+                                    class="o_roadmap_node"
+                                    t-attf-style="animation-delay: {{ (tr_index &lt; 10 ? tr_index : 10) * 35 }}ms;"
+                                >
+                                    <div class="o_roadmap_rail">
+                                        <span class="o_roadmap_dot"/>
+                                        <span class="o_roadmap_line"/>
+                                    </div>
+                                    <div
+                                        class="o_roadmap_card"
+                                        style="cursor: pointer;"
+                                        t-on-click="() => this.toggleExpandTrash(tr.id)"
+                                    >
+                                        <div class="d-flex justify-content-between align-items-center gap-2">
+                                            <div class="min-w-0">
+                                                <div class="o_roadmap_kicker">
+                                                    Borrado por <t t-out="tr.user_name"/> · <t t-out="tr.relTime"/>
+                                                </div>
+                                                <div class="o_roadmap_value" t-out="tr.name"/>
+                                                <div class="o_roadmap_impact text-muted">
+                                                    <t t-out="tr.children"/> línea(s) protegida(s) · <t t-out="tr.incoming_refs"/> enlace(s) externo(s)
+                                                </div>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-secondary"
+                                                    t-on-click.stop="() => this.toggleExpandTrash(tr.id)"
+                                                >
+                                                    <t t-if="this.state.expandedTrashId === tr.id">Ocultar</t>
+                                                    <t t-else="">Ver todo</t>
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-primary px-3"
+                                                    t-att-disabled="this.state.busy"
+                                                    t-on-click.stop="() => this.restoreTrash(tr.id)"
+                                                >
+                                                    <i class="fa fa-undo me-1"/>
+                                                    Recuperar
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Expanded Full Snapshot + Previous History Inspector -->
+                                        <div t-if="this.state.expandedTrashId === tr.id" class="mt-3 pt-2 border-top small" t-on-click.stop="">
+                                            <div t-if="tr.header_preview.length" class="mb-3">
+                                                <div class="fw-semibold text-muted mb-1">Datos de cabecera guardados</div>
+                                                <div class="table-responsive">
+                                                    <table class="table table-sm mb-0">
+                                                        <tbody>
+                                                            <tr t-foreach="tr.header_preview" t-as="hp" t-key="hp.label">
+                                                                <td class="text-muted" style="width:42%;" t-out="hp.label"/>
+                                                                <td class="fw-semibold" t-out="hp.value"/>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+
+                                            <div t-if="tr.children_preview.length" class="mb-3">
+                                                <div class="fw-semibold text-muted mb-1">
+                                                    Líneas protegidas (<t t-out="tr.children_preview.length"/>)
+                                                </div>
+                                                <ul class="mb-0 ps-3">
+                                                    <li t-foreach="tr.children_preview" t-as="cp" t-key="cp_index">
+                                                        <strong t-out="cp.name"/>
+                                                        <span t-if="cp.meta" class="text-muted ms-1">(<t t-out="cp.meta"/>)</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+
+                                            <div t-if="tr.chatter_preview.length or tr.attachments.length" class="mb-3">
+                                                <div class="fw-semibold text-muted mb-1">Chatter y adjuntos salvados</div>
+                                                <ul t-if="tr.chatter_preview.length" class="mb-1 ps-3">
+                                                    <li t-foreach="tr.chatter_preview" t-as="cm" t-key="cm_index" t-out="cm"/>
+                                                </ul>
+                                                <div t-if="tr.attachments.length" class="text-muted">
+                                                    Adjuntos: <t t-out="tr.attachments.join(', ')"/>
+                                                </div>
+                                            </div>
+
+                                            <div t-if="tr.prev_history.length" class="mb-2">
+                                                <div class="fw-semibold text-muted mb-1">Historial previo del registro</div>
+                                                <ul class="mb-0 ps-3">
+                                                    <li t-foreach="tr.prev_history" t-as="ph" t-key="ph.id">
+                                                        <span class="badge text-bg-secondary me-1" t-out="ph.operation.toUpperCase()"/>
+                                                        <t t-out="ph.summary"/>
+                                                        <span class="text-muted"> · <t t-out="ph.user_name"/> (<t t-out="ph.relTime"/>)</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+
+                        <footer class="modal-footer o_rewind_modal_footer">
+                            <span class="small text-muted me-auto">
+                                Siempre disponible para recuperar borrados o deshacer cambios de este modelo.
+                            </span>
+                            <button type="button" class="btn btn-secondary" t-on-click="() => this.closeModal()">
+                                Cerrar
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_rewind.RecoveryHome">
+        <div class="o_rewind_home">
+            <div class="o_rewind_home_container">
+                <!-- Clean Top Header -->
+                <header class="o_rewind_home_header">
+                    <div>
+                        <h1 class="o_rewind_home_title">¿Qué necesitas arreglar?</h1>
+                        <p class="o_rewind_home_sub">
+                            Elige una de las 3 opciones. Rewind comprueba automáticamente la seguridad fiscal y de almacén antes de aplicar cambios.
+                        </p>
+                    </div>
+                    <div class="o_rewind_home_top_actions">
+                        <button
+                            t-if="!this.state.sandbox.active"
+                            type="button"
+                            class="btn btn-sm btn-primary"
+                            t-att-disabled="this.state.busy"
+                            t-on-click="() => this.startSandbox()"
+                        >
+                            <i class="fa fa-flask me-1"/>
+                            Activar Modo Prueba
+                        </button>
+                        <span t-else="" class="badge text-bg-warning py-2 px-3">
+                            <i class="fa fa-flask me-1"/>
+                            Modo Prueba activo (<t t-out="this.state.sandbox.commit_count || this.state.sandbox.change_count || 0"/>)
+                        </span>
+
+                        <label class="form-check form-switch mb-0 ms-2 d-flex align-items-center gap-2 small text-muted" style="cursor: pointer;">
+                            <input
+                                class="form-check-input mt-0"
+                                type="checkbox"
+                                t-att-checked="this.state.techMode"
+                                t-on-change="(ev) => this.toggleTechMode(ev)"
+                            />
+                            <span>Modo técnico / Auditoría</span>
+                        </label>
+                    </div>
+                </header>
+
+                <!-- Contextual Pending Approvals Banner (ONLY shown when > 0 pending Maker-Checker requests) -->
+                <div
+                    t-if="this.state.pendingRequests > 0"
+                    class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 p-3 rounded"
+                    style="border: 1.5px solid #D97706; background-color: rgba(217, 119, 6, 0.10);"
+                >
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="o_roadmap_bookmark_pill">
+                            <i class="fa fa-bell me-1"/>
+                            <t t-out="this.state.pendingRequests"/> pendiente(s)
+                        </span>
+                        <span class="small fw-semibold">
+                            Tienes solicitudes de aprobación de restauración enviadas por tu equipo.
+                        </span>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-primary"
+                        t-on-click="() => this.openMenu('odoo_rewind.action_rewind_requests')"
+                    >
+                        Revisar y aprobar
+                    </button>
+                </div>
+
+                <!-- 1. ALWAYS FIRST ABOVE THE FOLD: 3 Giant Human Choice Cards -->
+                <div class="o_rewind_choice_grid mb-4">
+                    <button
+                        type="button"
+                        t-attf-class="o_rewind_choice_card {{ this.state.activeCard === 'recent' ? 'is-selected' : '' }}"
+                        t-on-click="() => this.selectCard('recent')"
+                    >
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            <i class="fa fa-undo o_choice_icon mb-0"/>
+                            <span class="badge text-bg-secondary" t-out="this.state.recentMine.length"/>
+                        </div>
+                        <strong class="mt-2">1. Me equivoqué hace un momento</strong>
+                        <span>Revisa y deshaz tus últimos cambios viendo exactamente qué campo cambió.</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        t-attf-class="o_rewind_choice_card {{ this.state.activeCard === 'deleted' ? 'is-selected' : '' }}"
+                        t-on-click="() => this.selectCard('deleted')"
+                    >
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            <i class="fa fa-trash-o o_choice_icon mb-0"/>
+                            <span
+                                t-attf-class="badge {{ this.state.deletedItems.length ? 'text-bg-danger' : 'text-bg-secondary' }}"
+                                t-out="this.state.deletedItems.length"
+                            />
+                        </div>
+                        <strong class="mt-2">2. Alguien borró algo importante</strong>
+                        <span>Recupera documentos eliminados con todas sus líneas hijas y enlaces intactos.</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        t-attf-class="o_rewind_choice_card {{ this.state.activeCard === 'incident' ? 'is-selected' : '' }}"
+                        t-on-click="() => this.selectCard('incident')"
+                    >
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            <i class="fa fa-clock-o o_choice_icon mb-0"/>
+                            <span class="badge text-bg-secondary">Masivo</span>
+                        </div>
+                        <strong class="mt-2">3. Deshacer por persona, importación o IA</strong>
+                        <span>Vuelve atrás todo lo ocurrido en bloque desde una hora, usuario o agente IA.</span>
+                    </button>
+                </div>
+
+                <!-- 2. Active Card Workspace (Right below the 3 cards, with instant search) -->
+                <section class="o_rewind_home_panel mb-4">
+                    <!-- PANEL 1: Recent Changes -->
+                    <t t-if="this.state.activeCard === 'recent'">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <h2 class="h5 mb-0 fw-bold">Tus últimos cambios</h2>
+                                    <button
+                                        type="button"
+                                        t-attf-class="o_rewind_chip_btn {{ this.state.recentFilter === 'all' ? 'is-active' : '' }}"
+                                        t-on-click="() => this.setRecentFilter('all')"
+                                    >
+                                        Recientes (<t t-out="this.state.recentMine.length"/>)
+                                    </button>
+                                    <button
+                                        type="button"
+                                        t-attf-class="o_rewind_chip_btn {{ this.state.recentFilter === 'bookmarks' ? 'is-active' : '' }}"
+                                        t-on-click="() => this.setRecentFilter('bookmarks')"
+                                    >
+                                        <i class="fa fa-star me-1" style="color: #D97706;"/>
+                                        Puntos Seguros (<t t-out="this.state.bookmarks.length"/>)
+                                    </button>
+                                </div>
+                                <div class="small text-muted mt-1">
+                                    <t t-if="this.state.recentFilter === 'bookmarks'">
+                                        Todos los Puntos Seguros guardados por tu equipo para volver a un estado conocido en 1 clic.
+                                    </t>
+                                    <t t-else="">
+                                        Comprueba el campo exacto modificado antes de pulsar Deshacer o Abrir.
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <input
+                                    type="text"
+                                    class="form-control form-control-sm"
+                                    style="width: 240px;"
+                                    placeholder="Buscar pedido, punto seguro o campo..."
+                                    t-att-value="this.state.searchQuery"
+                                    t-on-input="(ev) => this.onSearchInput(ev)"
+                                />
+                                <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.loadHome()">
+                                    <i class="fa fa-refresh me-1"/>Actualizar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Sub-view A: Team Named Safe Points (Bookmarks) -->
+                        <t t-if="this.state.recentFilter === 'bookmarks'">
+                            <div t-if="!this.filteredBookmarks.length" class="text-muted py-4 text-center">
+                                Aún no hay Puntos Seguros guardados (puedes crear uno desde <strong>Historial → Guardar punto</strong> en cualquier documento).
+                            </div>
+                            <div t-else="" class="o_rewind_simple_list">
+                                <div
+                                    t-foreach="this.filteredBookmarks"
+                                    t-as="bm"
+                                    t-key="bm.id"
+                                    class="o_rewind_simple_row"
+                                    style="border-left: 3px solid #D97706;"
+                                >
+                                    <div class="flex-grow-1" style="min-width: 0;">
+                                        <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                            <span class="o_roadmap_bookmark_pill">
+                                                <i class="fa fa-star me-1"/>Punto Seguro
+                                            </span>
+                                            <strong t-out="bm.checkpoint_label"/>
+                                        </div>
+                                        <div class="small text-muted">
+                                            <span class="badge text-bg-secondary me-1" t-out="bm.model_label"/>
+                                            <strong t-out="bm.record_name"/> · <t t-out="bm.user"/> · <t t-out="bm.relTime"/>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2 flex-shrink-0">
+                                        <button
+                                            t-if="bm.model_name and bm.res_id"
+                                            type="button"
+                                            class="btn btn-sm btn-secondary"
+                                            t-on-click="() => this.openRecord(bm.model_name, bm.res_id)"
+                                        >
+                                            Abrir
+                                        </button>
+                                        <button
+                                            t-if="bm.model_name and bm.res_id"
+                                            type="button"
+                                            class="btn btn-sm btn-primary"
+                                            t-att-disabled="this.state.busy"
+                                            t-on-click="() => this.restoreToBookmark(bm)"
+                                        >
+                                            <i class="fa fa-undo me-1"/>Volver a este punto
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <!-- Sub-view B: Recent Changes -->
+                        <t t-else="">
+                        <div t-if="!this.filteredRecentMine.length" class="text-muted py-4 text-center">
+                            No hay cambios recientes que coincidan con el filtro.
+                        </div>
+                        <div t-else="" class="o_rewind_simple_list">
+                            <div
+                                t-foreach="this.filteredRecentMine"
+                                t-as="rc"
+                                t-key="rc.id"
+                                class="o_rewind_simple_row"
+                            >
+                                <div class="flex-grow-1" style="min-width: 0;">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                                        <span class="badge text-bg-secondary" t-out="rc.model_label || 'ERP'"/>
+                                        <strong t-out="rc.record_name || rc.label"/>
+                                        <span class="small text-muted">· <t t-out="rc.relTime"/></span>
+                                    </div>
+                                    <div t-if="rc.diffs and rc.diffs.length" class="d-flex flex-column gap-1 mt-1">
+                                        <div t-foreach="rc.diffs" t-as="d" t-key="d_index" class="small">
+                                            <span class="fw-semibold" t-out="d.label"/>:
+                                            <span class="o_diff_old mx-1" t-out="d.old"/>
+                                            <span class="text-muted">→</span>
+                                            <span class="o_diff_new ms-1" t-out="d.new"/>
+                                        </div>
+                                    </div>
+                                    <div t-elif="this.state.techMode" class="small text-muted mt-1">
+                                        <code t-out="rc.hash"/> · <t t-out="rc.summary"/>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 flex-shrink-0">
+                                    <button
+                                        t-if="rc.model_name and rc.res_id and rc.operation !== 'unlink'"
+                                        type="button"
+                                        class="btn btn-sm btn-secondary"
+                                        t-on-click="() => this.openRecord(rc.model_name, rc.res_id)"
+                                    >
+                                        Abrir
+                                    </button>
+                                    <button
+                                        t-if="this.state.techMode"
+                                        type="button"
+                                        class="btn btn-sm btn-secondary"
+                                        t-on-click="() => this.openCommit(rc.id)"
+                                    >
+                                        Auditoría
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-primary"
+                                        t-att-disabled="this.state.busy"
+                                        t-on-click="() => this.undoSingleCommit(rc.id)"
+                                    >
+                                        <i class="fa fa-undo me-1"/>Deshacer
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        </t>
+                    </t>
+
+                    <!-- PANEL 2: Deleted Items -->
+                    <t t-elif="this.state.activeCard === 'deleted'">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <h2 class="h5 mb-0 fw-bold">Papelera global de documentos eliminados</h2>
+                                <div class="small text-muted">Cada elemento incluye su cabecera, líneas en cascada, Chatter y enlaces externos.</div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <input
+                                    type="text"
+                                    class="form-control form-control-sm"
+                                    style="width: 240px;"
+                                    placeholder="Buscar documento borrado..."
+                                    t-att-value="this.state.searchQuery"
+                                    t-on-input="(ev) => this.onSearchInput(ev)"
+                                />
+                                <button
+                                    t-if="this.state.deletedItems.length > 1"
+                                    type="button"
+                                    class="btn btn-sm btn-primary"
+                                    t-att-disabled="this.state.busy"
+                                    t-on-click="() => this.restoreAllDeleted()"
+                                >
+                                    Recuperar todos (<t t-out="this.state.deletedItems.length"/>)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div t-if="!this.filteredDeletedItems.length" class="text-muted py-4 text-center">
+                            No hay ningún documento borrado pendiente de recuperación.
+                        </div>
+                        <div t-else="" class="o_rewind_simple_list">
+                            <div
+                                t-foreach="this.filteredDeletedItems"
+                                t-as="del"
+                                t-key="del.id"
+                                class="o_rewind_simple_row"
+                            >
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="badge text-bg-secondary" t-out="del.model_label"/>
+                                        <strong t-out="del.name"/>
+                                    </div>
+                                    <div class="small text-muted mt-1">
+                                        <t t-out="del.children"/> línea(s) protegida(s) · <t t-out="del.incoming_refs"/> enlace(s) externo(s) · <t t-out="del.relTime"/>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-primary flex-shrink-0"
+                                    t-att-disabled="this.state.busy"
+                                    t-on-click="() => this.restoreTrashOne(del.id)"
+                                >
+                                    <i class="fa fa-undo me-1"/>Recuperar completo
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- PANEL 3: Incident / Person / Timeframe Recovery -->
+                    <t t-else="">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <h2 class="h5 mb-0 fw-bold">Deshacer un incidente en bloque</h2>
+                                <div class="small text-muted">Elige quién y desde cuándo: verás primero qué es reversible y qué protege el Guardrail ERP.</div>
+                            </div>
+                            <input
+                                type="text"
+                                class="form-control form-control-sm"
+                                style="width: 240px;"
+                                placeholder="Filtrar resultados..."
+                                t-att-value="this.state.searchQuery"
+                                t-on-input="(ev) => this.onSearchInput(ev)"
+                            />
+                        </div>
+
+                        <div class="o_rewind_incident_filters mb-3">
+                            <div>
+                                <label class="form-label small fw-semibold mb-1">1. ¿Quién realizó los cambios?</label>
+                                <select
+                                    class="form-select form-select-sm"
+                                    t-att-value="this.state.whoFilter"
+                                    t-on-change="(ev) => this.onWhoChange(ev)"
+                                >
+                                    <option value="all">Cualquier persona o proceso</option>
+                                    <option value="origin:import">Importación Excel / CSV</option>
+                                    <option value="origin:ai_agent">Agente de IA</option>
+                                    <option
+                                        t-foreach="this.state.users"
+                                        t-as="u"
+                                        t-key="u.id"
+                                        t-att-value="'user:' + u.id"
+                                        t-out="u.name"
+                                    />
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="form-label small fw-semibold mb-1">2. ¿Desde qué momento?</label>
+                                <div class="d-flex flex-wrap gap-1">
+                                    <button type="button" t-attf-class="btn btn-sm {{ this.state.timeframe === '15m' ? 'btn-primary' : 'btn-secondary' }}" t-on-click="() => this.setTimeframe('15m')">
+                                        Últimos 15 min
+                                    </button>
+                                    <button type="button" t-attf-class="btn btn-sm {{ this.state.timeframe === '1h' ? 'btn-primary' : 'btn-secondary' }}" t-on-click="() => this.setTimeframe('1h')">
+                                        Última hora
+                                    </button>
+                                    <button type="button" t-attf-class="btn btn-sm {{ this.state.timeframe === 'today' ? 'btn-primary' : 'btn-secondary' }}" t-on-click="() => this.setTimeframe('today')">
+                                        Hoy
+                                    </button>
+                                    <button type="button" t-attf-class="btn btn-sm {{ this.state.timeframe === '24h' ? 'btn-primary' : 'btn-secondary' }}" t-on-click="() => this.setTimeframe('24h')">
+                                        Últimas 24 h
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div t-if="this.state.incidentPreview" class="o_rewind_incident_summary">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3 p-3 border rounded" style="background-color: var(--o-gray-100, transparent);">
+                                <div>
+                                    <strong>
+                                        Encontradas <t t-out="this.state.incidentPreview.commit_count"/> operación(es):
+                                    </strong>
+                                    <span class="ms-2">
+                                        <t t-out="this.state.incidentPreview.edited_count"/> editados ·
+                                        <t t-out="this.state.incidentPreview.created_count"/> creados ·
+                                        <t t-out="this.state.incidentPreview.deleted_count"/> borrados
+                                    </span>
+                                    <div class="small mt-1">
+                                        <span t-if="this.state.incidentPreview.guarded_count === 0" class="text-success fw-semibold">
+                                            Sin bloqueos fiscales ni de almacén: recuperación limpia disponible.
+                                        </span>
+                                        <span t-else="" class="text-warning fw-semibold">
+                                            <t t-out="this.state.incidentPreview.guarded_count"/> operación(es) protegida(s) por Guardrail fiscal/stock (se omitirán automáticamente).
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="btn btn-primary"
+                                    t-att-disabled="!this.state.incidentPreview.safe_commit_ids.length or this.state.busy"
+                                    t-on-click="() => this.executeIncidentUndo()"
+                                >
+                                    <i class="fa fa-undo me-1"/>
+                                    Deshacer incidente (<t t-out="this.state.incidentPreview.safe_commit_ids.length"/>)
+                                </button>
+                            </div>
+
+                            <div t-if="this.filteredIncidentItems.length" class="o_rewind_simple_list">
+                                <div
+                                    t-foreach="this.filteredIncidentItems"
+                                    t-as="it"
+                                    t-key="it.commit_id"
+                                    class="o_rewind_simple_row"
+                                >
+                                    <div>
+                                        <strong t-out="it.human_desc"/>
+                                        <div class="small text-muted">
+                                            <t t-out="it.user_name"/> · <t t-out="it.relTime"/>
+                                            <t t-if="this.state.techMode"> · <code t-out="it.commit_hash"/></t>
+                                        </div>
+                                    </div>
+                                    <span t-if="it.is_guarded" class="badge text-bg-danger flex-shrink-0">Protegido por Guardrail</span>
+                                    <span t-else="" class="badge text-bg-success flex-shrink-0">Reversible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </section>
+
+                <!-- 3. Technical / Audit Panel BELOW the main workspace (only when toggled ON) -->
+                <section t-if="this.state.techMode" class="o_rewind_home_panel">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pb-3 mb-3 border-bottom">
+                        <div>
+                            <h2 class="h5 mb-0 fw-bold">Panel Técnico y de Auditoría</h2>
+                            <div class="small text-muted">Salud ERP, Fotos de Configuración (Safe Studio) y consolas avanzadas.</div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-sm btn-primary" t-on-click="() => this.openMenu('odoo_rewind.action_rewind_demo_studio')">
+                                Interactive Demo Lab
+                            </button>
+                            <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.openMenu('odoo_rewind.action_rewind_config')">
+                                Modelos rastreados
+                            </button>
+                            <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.openMenu('odoo_rewind.action_rewind_commits')">
+                                Commits SHA-256
+                            </button>
+                            <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.openMenu('odoo_rewind.action_rewind_requests')">
+                                Aprobaciones
+                            </button>
+                            <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.openMenu('odoo_rewind.action_rewind_alert_events')">
+                                Alertas Guardrail
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Salud ERP -->
+                    <div t-if="this.state.healthReport" class="d-flex justify-content-between align-items-center flex-wrap gap-3 pb-3 mb-3 border-bottom">
+                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                            <div
+                                t-attf-class="badge px-3 py-2 fs-6 flex-shrink-0 {{ this.state.healthReport.score >= 90 ? 'text-bg-success' : (this.state.healthReport.score >= 70 ? 'text-bg-warning' : 'text-bg-danger') }}"
+                            >
+                                Salud ERP: <t t-out="this.state.healthReport.score"/>%
+                            </div>
+                            <div class="small">
+                                <div>
+                                    <strong>Cobertura Core ERP:</strong>
+                                    <t t-out="this.state.healthReport.protected_core_count"/> / <t t-out="this.state.healthReport.installed_core_count"/> modelos ·
+                                    <strong>Cadena SHA-256:</strong>
+                                    <span t-if="this.state.healthReport.chain_valid" class="text-success fw-semibold">Íntegra</span>
+                                    <span t-else="" class="text-danger fw-semibold">Comprometida</span> ·
+                                    <strong>AI Auto-Airbag:</strong>
+                                    <span t-if="this.state.healthReport.ai_airbag_active" class="text-success fw-semibold">Activo</span>
+                                    <span t-else="" class="text-muted">N/A</span>
+                                </div>
+                                <div t-if="this.state.healthReport.unprotected_custom_cascade.length" class="text-muted mt-1">
+                                    Modelos extra con hijos CASCADE detectados:
+                                    <code t-out="this.state.healthReport.unprotected_custom_cascade.slice(0, 5).join(', ')"/>
+                                    <t t-if="this.state.healthReport.unprotected_custom_cascade.length > 5">
+                                        (+<t t-out="this.state.healthReport.unprotected_custom_cascade.length - 5"/> más)
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 flex-shrink-0">
+                            <button
+                                t-if="this.state.healthReport.unprotected_core.length or this.state.healthReport.unprotected_custom_cascade.length"
+                                type="button"
+                                class="btn btn-sm btn-primary"
+                                t-att-disabled="this.state.busy"
+                                t-on-click="() => this.protectDiscoveredModels(true)"
+                            >
+                                <i class="fa fa-shield me-1"/>Proteger descubiertos
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-secondary"
+                                t-att-disabled="this.state.busy"
+                                t-on-click="() => this.loadHealthReport()"
+                            >
+                                Re-escanear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Safe Studio / Configuration Snapshot -->
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div class="small">
+                            <t t-if="!this.state.configSnapshot.has_snapshot">
+                                <strong>Foto de Configuración / Odoo Studio:</strong>
+                                <span class="text-muted ms-1">
+                                    Congela vistas, permisos, automatizaciones e impuestos antes de tocar nada.
+                                </span>
+                            </t>
+                            <t t-else="">
+                                <span class="badge text-bg-info me-2">Foto activa</span>
+                                <strong t-out="this.state.configSnapshot.name"/>
+                                <span class="text-muted ms-2">
+                                    <t t-out="this.state.configSnapshot.config_changes_since"/> cambio(s) de configuración ·
+                                    <t t-out="this.state.configSnapshot.untouched_business_changes"/> operación(es) de negocio intactas
+                                </span>
+                            </t>
+                        </div>
+                        <div class="d-flex gap-2 flex-shrink-0">
+                            <button
+                                t-if="!this.state.configSnapshot.has_snapshot"
+                                type="button"
+                                class="btn btn-sm btn-secondary"
+                                t-att-disabled="this.state.busy"
+                                t-on-click="() => this.createConfigSnapshot()"
+                            >
+                                <i class="fa fa-camera me-1"/>Crear foto de configuración
+                            </button>
+                            <t t-else="">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-warning"
+                                    t-att-disabled="this.state.busy"
+                                    t-on-click="() => this.restoreConfigSnapshot()"
+                                >
+                                    <i class="fa fa-undo me-1"/>Restaurar solo configuración
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-secondary"
+                                    t-att-disabled="this.state.busy"
+                                    t-on-click="() => this.createConfigSnapshot()"
+                                >
+                                    Nueva foto
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

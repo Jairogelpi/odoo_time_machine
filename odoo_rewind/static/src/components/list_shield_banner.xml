@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.ListView" t-inherit-mode="extension">
+        <xpath expr="//SelectionBox" position="after">
+            <span
+                t-if="this.props.resModel and !this.props.resModel.startsWith('rewind.')"
+                class="o_rewind_list_shield d-none d-lg-inline-flex align-items-center gap-1 px-2 py-1 small"
+                title="Cualquier modificación o borrado masivo sobre esta selección quedará protegido en un único lote reversible en Rewind"
+            >
+                <i class="fa fa-shield"/>
+                <span>Escudo Rewind activo (lote reversible)</span>
+            </span>
+        </xpath>
+    </t>
+</templates>

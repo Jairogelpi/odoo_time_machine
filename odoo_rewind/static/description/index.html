@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rewind for Odoo 20 — Demostración Interactiva y Arquitectura</title>
+    <style>
+        :root {
+            --bg-canvas: #F6F8FB;
+            --bg-sheet: #FFFFFF;
+            --bg-subtle: #EEF2F7;
+            --ink-primary: #141E28;
+            --ink-secondary: #4E5D6C;
+            --border-line: #D7DFE8;
+            --blue-main: #0F52BA;
+            --blue-wash: #EDF3FF;
+            --green-main: #137333;
+            --green-wash: #E6F4EA;
+            --red-main: #B3261E;
+            --red-wash: #FCE8E6;
+            --amber-main: #9A5400;
+            --amber-wash: #FEF7E0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        code, pre, .mono {
+            font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+        }
+
+        .wrap {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Top Navigation */
+        .topbar {
+            background: var(--bg-sheet);
+            border-bottom: 1px solid var(--border-line);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            gap: 16px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            color: var(--ink-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            background: var(--ink-primary);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            color: var(--ink-secondary);
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink-primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+            background: none;
+            color: var(--ink-primary);
+        }
+
+        .btn-primary {
+            background: var(--blue-main);
+            color: #FFFFFF;
+            border-color: var(--blue-main);
+        }
+
+        .btn-primary:hover {
+            background: #0B3F91;
+        }
+
+        .btn-outline {
+            background: var(--bg-sheet);
+            border-color: var(--border-line);
+            color: var(--ink-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--ink-primary);
+        }
+
+        .btn-success {
+            background: var(--green-main);
+            border-color: var(--green-main);
+            color: #FFFFFF;
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--bg-sheet);
+            border-bottom: 1px solid var(--border-line);
+            padding: 56px 0 48px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 2.55rem;
+            line-height: 1.14;
+            letter-spacing: -0.03em;
+            margin: 0 0 16px;
+        }
+
+        .hero p.lead {
+            font-size: 1.12rem;
+            color: var(--ink-secondary);
+            max-width: 64ch;
+            margin: 0 0 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .proof-panel {
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-line);
+            padding: 22px;
+        }
+
+        .proof-panel h2 {
+            font-size: 0.95rem;
+            margin: 0 0 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .proof-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #E5EBF2;
+        }
+
+        .proof-row:last-child {
+            border-bottom: 0;
+        }
+
+        .status-ok {
+            color: var(--green-main);
+            font-weight: 700;
+        }
+
+        /* Sections */
+        section.block {
+            padding: 52px 0;
+            border-bottom: 1px solid var(--border-line);
+        }
+
+        .section-head {
+            margin-bottom: 28px;
+            max-width: 72ch;
+        }
+
+        .section-head h2 {
+            font-size: 1.75rem;
+            letter-spacing: -0.02em;
+            margin: 0 0 8px;
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--ink-secondary);
+            font-size: 1rem;
+        }
+
+        /* Interactive Simulator */
+        .lab-shell {
+            display: grid;
+            grid-template-columns: 330px 1fr;
+            background: var(--bg-sheet);
+            border: 1px solid var(--border-line);
+        }
+
+        .lab-rail {
+            border-right: 1px solid var(--border-line);
+            background: #FAFBFD;
+        }
+
+        .rail-btn {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 16px;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid var(--border-line);
+            border-left: 3px solid transparent;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .rail-btn:hover {
+            background: var(--bg-subtle);
+        }
+
+        .rail-btn.active {
+            background: var(--blue-wash);
+            border-left-color: var(--blue-main);
+        }
+
+        .rail-num {
+            flex: 0 0 24px;
+            height: 24px;
+            border: 1px solid var(--border-line);
+            background: var(--bg-sheet);
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink-secondary);
+            margin-top: 2px;
+        }
+
+        .rail-btn.done .rail-num {
+            background: var(--green-main);
+            border-color: var(--green-main);
+            color: #FFFFFF;
+        }
+
+        .rail-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--ink-primary);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .rail-sub {
+            font-size: 0.78rem;
+            color: var(--ink-secondary);
+            display: block;
+        }
+
+        .lab-stage {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stage-header h3 {
+            font-size: 1.35rem;
+            margin: 0 0 8px;
+        }
+
+        .stage-header p {
+            margin: 0;
+            color: var(--ink-secondary);
+            max-width: 75ch;
+        }
+
+        .compare-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .compare-box {
+            padding: 16px;
+            border: 1px solid var(--border-line);
+            font-size: 0.88rem;
+        }
+
+        .compare-box h4 {
+            margin: 0 0 6px;
+            font-size: 0.9rem;
+        }
+
+        .compare-box p {
+            margin: 0;
+        }
+
+        .compare-box.bad {
+            background: var(--red-wash);
+            border-color: #F2B8B5;
+            color: #5C130E;
+        }
+
+        .compare-box.good {
+            background: var(--green-wash);
+            border-color: #A8DAB5;
+            color: #0D5224;
+        }
+
+        .step-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px 0;
+            border-top: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
+            align-items: center;
+        }
+
+        .console-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .ledger-pane {
+            border: 1px solid var(--border-line);
+            background: var(--bg-canvas);
+            padding: 16px;
+        }
+
+        .ledger-pane.incident {
+            border-top: 3px solid var(--amber-main);
+        }
+
+        .ledger-pane.dryrun {
+            border-top: 3px solid var(--blue-main);
+        }
+
+        .ledger-pane.resolved {
+            border-top: 3px solid var(--green-main);
+            grid-column: 1 / -1;
+            background: #F6FBF7;
+        }
+
+        .ledger-pane h4 {
+            margin: 0 0 8px;
+            font-size: 0.92rem;
+        }
+
+        .ledger-pane ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.86rem;
+        }
+
+        .ledger-pane li + li {
+            margin-top: 5px;
+        }
+
+        .code-strip {
+            margin-top: 10px;
+            background: #141E28;
+            color: #E6EDF3;
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            overflow-x: auto;
+        }
+
+        /* Architecture Pipeline */
+        .pipeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .pipe-step {
+            background: var(--bg-sheet);
+            border: 1px solid var(--border-line);
+            padding: 20px;
+        }
+
+        .pipe-num {
+            font-weight: 700;
+            color: var(--blue-main);
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .pipe-step h3 {
+            font-size: 1.02rem;
+            margin: 0 0 8px;
+        }
+
+        .pipe-step p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        /* Matrix Table */
+        .table-wrap {
+            background: var(--bg-sheet);
+            border: 1px solid var(--border-line);
+            overflow-x: auto;
+        }
+
+        table.matrix {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        table.matrix th,
+        table.matrix td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-line);
+            text-align: left;
+        }
+
+        table.matrix th {
+            background: #FAFBFD;
+            font-weight: 700;
+        }
+
+        .tag-fail {
+            color: var(--red-main);
+            font-weight: 600;
+        }
+
+        .tag-warn {
+            color: var(--amber-main);
+            font-weight: 600;
+        }
+
+        .tag-pass {
+            color: var(--green-main);
+            font-weight: 700;
+        }
+
+        /* AI & Pricing */
+        .ai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .tool-box {
+            background: var(--bg-sheet);
+            border: 1px solid var(--border-line);
+            padding: 18px;
+        }
+
+        .tool-box h3 {
+            font-size: 0.98rem;
+            margin: 0 0 6px;
+        }
+
+        .tool-box p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .tier {
+            background: var(--bg-sheet);
+            border: 1px solid var(--border-line);
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tier.featured {
+            border: 2px solid var(--blue-main);
+        }
+
+        .tier h3 {
+            margin: 0 0 4px;
+            font-size: 1.2rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 10px 0 16px;
+        }
+
+        .price span {
+            font-size: 0.88rem;
+            font-weight: 400;
+            color: var(--ink-secondary);
+        }
+
+        .tier ul {
+            padding-left: 18px;
+            margin: 0 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .tier li + li {
+            margin-top: 8px;
+        }
+
+        footer {
+            padding: 36px 0;
+            color: var(--ink-secondary);
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        /* Interactive Visual Odoo 20 Product Window */
+        .odoo-frame {
+            border: 1px solid #BFCAD6;
+            background: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .odoo-navbar {
+            background: #1B2430;
+            color: #FFFFFF;
+            height: 44px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.84rem;
+        }
+
+        .odoo-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .odoo-systray-pill {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .odoo-control-bar {
+            background: #F8FAFC;
+            border-bottom: 1px solid var(--border-line);
+            padding: 10px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .odoo-btn-sm {
+            padding: 6px 11px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: 1px solid var(--border-line);
+            background: #FFFFFF;
+            color: var(--ink-primary);
+            cursor: pointer;
+        }
+
+        .odoo-btn-sm:hover {
+            border-color: var(--ink-primary);
+        }
+
+        .odoo-btn-sm.is-active {
+            background: var(--blue-main);
+            border-color: var(--blue-main);
+            color: #FFFFFF;
+        }
+
+        .odoo-btn-sm.is-danger {
+            color: var(--red-main);
+            border-color: #F2B8B5;
+            background: #FFF8F7;
+        }
+
+        .odoo-workspace {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            min-height: 470px;
+            position: relative;
+        }
+
+        .odoo-sheet {
+            padding: 22px 26px;
+            border-right: 1px solid var(--border-line);
+            background: #FFFFFF;
+        }
+
+        .odoo-doc-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .odoo-doc-head h3 {
+            font-size: 1.5rem;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .odoo-status-badge {
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid var(--border-line);
+            background: var(--bg-subtle);
+        }
+
+        .odoo-status-badge.posted {
+            background: var(--green-wash);
+            border-color: #A8DAB5;
+            color: var(--green-main);
+        }
+
+        .odoo-fields-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 24px;
+            margin-bottom: 18px;
+            font-size: 0.88rem;
+        }
+
+        .odoo-field-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 8px;
+            border-bottom: 1px solid #EDF1F6;
+            align-items: center;
+        }
+
+        .odoo-field-lbl {
+            color: var(--ink-secondary);
+            font-weight: 500;
+        }
+
+        .odoo-field-val {
+            font-weight: 600;
+        }
+
+        .odoo-field-row.inspectable,
+        tr.inspectable-row td.inspect-cell {
+            outline: 2px dashed var(--blue-main);
+            outline-offset: -2px;
+            background: rgba(15, 82, 186, 0.07);
+            cursor: pointer;
+        }
+
+        .odoo-lines-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-bottom: 14px;
+        }
+
+        .odoo-lines-table th,
+        .odoo-lines-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-line);
+            text-align: left;
+        }
+
+        .odoo-lines-table th {
+            background: #F7F9FC;
+            color: var(--ink-secondary);
+            font-size: 0.78rem;
+        }
+
+        .odoo-totals {
+            margin-left: auto;
+            width: 250px;
+            font-size: 0.88rem;
+        }
+
+        .odoo-totals div {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+        }
+
+        .odoo-totals div.grand {
+            border-top: 2px solid var(--ink-primary);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 4px;
+            padding-top: 6px;
+        }
+
+        /* Right column: Chatter + Time Slider Drawer */
+        .odoo-side {
+            background: #FAFBFD;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .scrubber-card,
+        .chatter-card,
+        .micro-popup,
+        .guardrail-banner {
+            background: #FFFFFF;
+            border: 1px solid var(--border-line);
+            padding: 13px 15px;
+        }
+
+        .scrubber-card input[type="range"] {
+            width: 100%;
+            margin: 10px 0 6px;
+            accent-color: var(--blue-main);
+            cursor: pointer;
+        }
+
+        .version-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .v-chip {
+            padding: 3px 9px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            border: 1px solid var(--border-line);
+            background: #FFFFFF;
+            cursor: pointer;
+        }
+
+        .v-chip.active {
+            background: var(--blue-main);
+            border-color: var(--blue-main);
+            color: #FFFFFF;
+        }
+
+        .blast-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 0.76rem;
+        }
+
+        .blast-mini div {
+            border: 1px solid var(--border-line);
+            padding: 6px 8px;
+            background: #F7F9FC;
+        }
+
+        .blast-mini div.safe {
+            background: var(--green-wash);
+            border-color: #A8DAB5;
+            color: #0D5224;
+        }
+
+        .blast-mini div.warn {
+            background: var(--amber-wash);
+            border-color: #F5D47A;
+            color: #7A4100;
+        }
+
+        .chatter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 0;
+            border-bottom: 1px solid #EEF2F6;
+            font-size: 0.81rem;
+        }
+
+        .chatter-row:last-child {
+            border-bottom: 0;
+        }
+
+        .diff-del {
+            background: var(--red-wash);
+            color: var(--red-main);
+            text-decoration: line-through;
+            padding: 0 4px;
+        }
+
+        .diff-ins {
+            background: var(--green-wash);
+            color: var(--green-main);
+            font-weight: 600;
+            padding: 0 4px;
+        }
+
+        .micro-popup {
+            border-top: 3px solid var(--blue-main);
+            background: #F5F9FF;
+        }
+
+        .guardrail-banner {
+            border-top: 3px solid var(--red-main);
+            background: var(--red-wash);
+            color: #5C130E;
+            font-size: 0.84rem;
+        }
+
+        .gmail-toast-preview {
+            position: absolute;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            background: #16202A;
+            color: #FFFFFF;
+            padding: 11px 18px;
+            display: none;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.88rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 20;
+            white-space: nowrap;
+        }
+
+        .gmail-toast-preview.show {
+            display: flex;
+        }
+
+        @media (max-width: 960px) {
+            .hero-grid,
+            .lab-shell,
+            .compare-pair,
+            .console-grid,
+            .pipeline,
+            .ai-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .lab-rail {
+                border-right: 0;
+                border-bottom: 1px solid var(--border-line);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="wrap topbar-inner">
+        <a href="#" class="brand">
+            <span class="brand-mark">R</span>
+            <span>Rewind for Odoo 20</span>
+        </a>
+        <nav class="nav-links">
+            <a href="#interfaz-viva">Interfaz en vivo</a>
+            <a href="#simulador">7 escenarios</a>
+            <a href="#arquitectura">Arquitectura</a>
+            <a href="#comparativa">Benchmark real</a>
+            <a href="#ediciones">Ediciones</a>
+        </nav>
+        <a class="btn btn-primary" href="http://localhost:8070/web/login?db=rewind_test" target="_blank" rel="noopener">
+            Abrir Odoo 20 en vivo (localhost:8070)
+        </a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="wrap hero-grid">
+        <div>
+            <h1>Recupera cualquier error humano o de IA sin corromper tu ERP</h1>
+            <p class="lead">
+                Los módulos de historial convencionales pierden las líneas borradas en cascada y corrompen facturas publicadas o albaranes entregados con escrituras crudas. Rewind captura grafos relacionales completos, simula cada cambio en un savepoint real de PostgreSQL y aplica compensaciones legales de negocio.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#interfaz-viva">Tocar la interfaz interactiva</a>
+                <a class="btn btn-outline" href="http://localhost:8070/web/login?db=rewind_test" target="_blank" rel="noopener">
+                    Ejecutar sobre PostgreSQL real (admin / admin)
+                </a>
+            </div>
+        </div>
+        <aside class="proof-panel" aria-label="Estado de verificación">
+            <h2>Verificación técnica en Odoo 20 Enterprise</h2>
+            <div class="proof-row">
+                <span>Suite automatizada (Core + ERP + Sandbox + AI Airbag + Safe Studio + Forense)</span>
+                <span class="status-ok">46 / 46 tests en verde</span>
+            </div>
+            <div class="proof-row">
+                <span>Cascadas SQL + Referencias entrantes</span>
+                <span class="status-ok">100 % recuperadas</span>
+            </div>
+            <div class="proof-row">
+                <span>Guardrails contables y logísticos (Lotes)</span>
+                <span class="status-ok">0 corrupciones</span>
+            </div>
+            <div class="proof-row">
+                <span>Herramientas nativas IA / MCP (use_in_ai)</span>
+                <span class="status-ok">4 registradas</span>
+            </div>
+            <div class="proof-row">
+                <span>Integridad forense y multiempresa</span>
+                <span class="status-ok">SHA-256 + ir.access</span>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section id="interfaz-viva" class="block">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Pruébalo visualmente: así se siente dentro de un formulario real de Odoo 20</h2>
+            <p>
+                Mueve el deslizador temporal, activa «Campos modificados» para tocar una casilla en el formulario, revierte un cambio desde el Chatter, elimina el pedido para ver la barra estilo Gmail o prueba el escudo fiscal sobre una factura cobrada.
+            </p>
+        </div>
+
+        <div class="odoo-frame">
+            <!-- Simulated Odoo 20 Top Navbar -->
+            <div class="odoo-navbar">
+                <div class="odoo-nav-left">
+                    <strong>Odoo 20</strong>
+                    <span id="uiAppCrumb">Ventas / Pedidos / S00055</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="font-size:0.76rem;color:#93C5FD;">Escudo SHA-256 íntegro</span>
+                    <button type="button" class="odoo-systray-pill" id="uiSystrayBtn" title="Caja negra global en barra superior">
+                        ⟲ Rewind (Caja negra)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Simulated Odoo 20 Control Panel -->
+            <div class="odoo-control-bar">
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button type="button" class="odoo-btn-sm is-active" id="uiModeOrder">Documento: Pedido S00055</button>
+                    <button type="button" class="odoo-btn-sm" id="uiModeInvoice">Documento: Factura cobrada INV/2026/00005</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button type="button" class="odoo-btn-sm" id="uiBtnInspect">🔍 Campos modificados (3)</button>
+                    <button type="button" class="odoo-btn-sm" id="uiBtnClone">Clonar versión como nuevo borrador</button>
+                    <button type="button" class="odoo-btn-sm is-danger" id="uiBtnDelete">Eliminar documento</button>
+                </div>
+            </div>
+
+            <!-- Main Form Sheet + Right Time Machine & Reversible Chatter -->
+            <div class="odoo-workspace">
+                <div class="odoo-sheet" id="uiSheet">
+                    <div class="odoo-doc-head">
+                        <h3 id="uiDocTitle">S00055</h3>
+                        <span class="odoo-status-badge" id="uiDocState">Presupuesto</span>
+                    </div>
+
+                    <div class="odoo-fields-grid">
+                        <div class="odoo-field-row">
+                            <span class="odoo-field-lbl">Cliente</span>
+                            <span class="odoo-field-val">Industrias Iberia S.A.</span>
+                        </div>
+                        <div class="odoo-field-row" id="uiFieldRef" data-fname="ref">
+                            <span class="odoo-field-lbl">Referencia cliente</span>
+                            <span class="odoo-field-val" id="uiValRef">ERROR-V4</span>
+                        </div>
+                        <div class="odoo-field-row" id="uiFieldTerm" data-fname="term">
+                            <span class="odoo-field-lbl">Condiciones de pago</span>
+                            <span class="odoo-field-val" id="uiValTerm">60 días</span>
+                        </div>
+                        <div class="odoo-field-row">
+                            <span class="odoo-field-lbl" id="uiLockLbl">Linaje de identidad</span>
+                            <span class="odoo-field-val" id="uiLockVal">ID #55 activo</span>
+                        </div>
+                    </div>
+
+                    <table class="odoo-lines-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio ud.</th>
+                                <th>Dto. %</th>
+                                <th>Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="uiLinesBody"></tbody>
+                    </table>
+
+                    <div class="odoo-totals">
+                        <div><span>Base imponible</span><span id="uiUntaxed">0,00 €</span></div>
+                        <div><span>IVA (21 %)</span><span id="uiTax">0,00 €</span></div>
+                        <div class="grand"><span>Total</span><span id="uiTotal">0,00 €</span></div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Time Slider + Field Micro-Card / Guardrail + Reversible Chatter -->
+                <div class="odoo-side">
+                    <!-- Micro-History Card (appears when clicking an illuminated field) -->
+                    <div class="micro-popup" id="uiMicroCard" style="display:none;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                            <strong style="font-size:0.86rem;" id="uiMicroTitle">Evolución del campo</strong>
+                            <button type="button" class="odoo-btn-sm" id="uiMicroClose" style="padding:2px 7px;">Cerrar</button>
+                        </div>
+                        <div id="uiMicroBody" style="font-size:0.82rem;margin-bottom:8px;"></div>
+                        <button type="button" class="btn btn-success" id="uiMicroRestoreBtn" style="padding:6px 12px;font-size:0.8rem;width:100%;">
+                            Restaurar únicamente este campo
+                        </button>
+                    </div>
+
+                    <!-- Fiscal Guardrail Banner (appears on Paid Invoice revert attempt) -->
+                    <div class="guardrail-banner" id="uiGuardrailBox" style="display:none;">
+                        <strong>Bloqueado por Guardrail Fiscal (ACCOUNT_PAID_RECONCILED)</strong>
+                        <p style="margin:6px 0 10px;">
+                            INV/2026/00005 ya está publicada y cobrada (posted_before = Sí). Revertirla a Borrador destruiría la secuencia fiscal.
+                        </p>
+                        <button type="button" class="btn btn-primary" id="uiBtnCreditNote" style="padding:7px 12px;font-size:0.82rem;width:100%;">
+                            Emitir Nota de Crédito legal (RINV/2026/00001) en 1 clic
+                        </button>
+                    </div>
+
+                    <!-- Slide-over Time Slider -->
+                    <div class="scrubber-card" id="uiScrubberCard">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                            <div>
+                                <strong style="font-size:0.9rem;" id="uiStoryHeadline">Ana aplicó 20 % dto. y cambió ref.</strong>
+                                <div style="font-size:0.76rem;color:var(--ink-secondary);" id="uiStoryMeta">hace 2 min · V4 (c8f29a10)</div>
+                            </div>
+                            <span class="odoo-status-badge" id="uiVersionCount">4 / 4</span>
+                        </div>
+
+                        <input type="range" min="0" max="3" value="3" id="uiTimeSlider" aria-label="Línea temporal de versiones" />
+
+                        <div class="version-chips" id="uiVersionChips"></div>
+
+                        <div class="blast-mini" id="uiBlastMini"></div>
+                    </div>
+
+                    <!-- Native Odoo Chatter with Reversible Strip -->
+                    <div class="chatter-card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                            <strong style="font-size:0.85rem;">Chatter nativo de Odoo (reversible)</strong>
+                            <span style="font-size:0.74rem;color:var(--ink-secondary);">0 curva de aprendizaje</span>
+                        </div>
+                        <div id="uiChatterRows"></div>
+                    </div>
+                </div>
+
+                <!-- Gmail-style 12s Floating Undo Toast -->
+                <div class="gmail-toast-preview" id="uiGmailToast">
+                    <span><strong>S00055 eliminado</strong> (3 líneas, chatter y 2 enlaces protegidos)</span>
+                    <button type="button" class="btn btn-primary" id="uiGmailUndoBtn" style="padding:6px 12px;font-size:0.82rem;">
+                        ⟲ Deshacer ahora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="simulador" class="block">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Simulador interactivo de los 7 diferenciales</h2>
+            <p>
+                Selecciona cualquiera de los 7 casos críticos detectados en nuestra auditoría competitiva y recorre los 3 pasos: el incidente en base de datos, la simulación previa en savepoint y la resolución verificada.
+            </p>
+        </div>
+
+        <div class="lab-shell">
+            <div class="lab-rail" id="scenarioRail"></div>
+
+            <div class="lab-stage">
+                <div class="stage-header">
+                    <h3 id="scTitle"></h3>
+                    <p id="scProblem"></p>
+                </div>
+
+                <div class="compare-pair">
+                    <div class="compare-box bad">
+                        <h4>Qué ocurre en Change History Pro / módulos estándar</h4>
+                        <p id="scBad"></p>
+                    </div>
+                    <div class="compare-box good">
+                        <h4>Qué hace Rewind for Odoo 20</h4>
+                        <p id="scGood"></p>
+                    </div>
+                </div>
+
+                <div class="step-bar">
+                    <button type="button" class="btn btn-outline" id="btnStep1">1. Simular incidente en BD</button>
+                    <button type="button" class="btn btn-outline" id="btnStep2">2. Simular Dry-Run (Savepoint)</button>
+                    <button type="button" class="btn btn-success" id="btnStep3">3. Ejecutar Rewind / Compensación</button>
+                </div>
+
+                <div class="console-grid">
+                    <div class="ledger-pane incident" id="paneIncident">
+                        <h4>1. Estado tras el incidente</h4>
+                        <ul id="listIncident"></ul>
+                        <div class="code-strip mono" id="codeIncident"></div>
+                    </div>
+
+                    <div class="ledger-pane dryrun" id="paneDryRun">
+                        <h4>2. Informe Dry-Run (Savepoint PostgreSQL)</h4>
+                        <ul id="listDryRun"></ul>
+                        <div class="code-strip mono" id="codeDryRun"></div>
+                    </div>
+
+                    <div class="ledger-pane resolved" id="paneResolved">
+                        <h4>3. Resultado final verificado en Odoo 20</h4>
+                        <ul id="listResolved"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="arquitectura" class="block">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Cómo funciona el motor de 4 etapas</h2>
+            <p>Diseñado específicamente sobre la arquitectura de Odoo 20 (Owl 3, ir.access, ir.attachment.raw y PostgreSQL 17).</p>
+        </div>
+
+        <div class="pipeline">
+            <div class="pipe-step">
+                <span class="pipe-num">Etapa 1</span>
+                <h3>Captura pre-cascada y vectorizada</h3>
+                <p>Intercepta antes de MailThread.unlink y del ON DELETE CASCADE de PostgreSQL para congelar líneas hijas, chatter, adjuntos binarios y claves foráneas entrantes (SET NULL), escalando a lotes de 10.000+ registros sin queries N+1.</p>
+            </div>
+            <div class="pipe-step">
+                <span class="pipe-num">Etapa 2</span>
+                <h3>Colapso de delta neto y sello SHA-256</h3>
+                <p>Colapsa transiciones intermedias del mismo campo dentro de una transacción para eliminar falsos autoconflitos, enlaza líneas hijas al timeline del documento padre y encadena cada commit con firma criptográfica SHA-256.</p>
+            </div>
+            <div class="pipe-step">
+                <span class="pipe-num">Etapa 3</span>
+                <h3>Dry-Run en savepoint y Guardrails L1/L2</h3>
+                <p>Ejecuta la restauración dentro de un savepoint real de PostgreSQL, recalcula totales e impuestos, detecta dependencias semánticas (cantidad ↔ descuento) y bloquea estados cerrados contables, bancarios o logísticos.</p>
+            </div>
+            <div class="pipe-step">
+                <span class="pipe-num">Etapa 4</span>
+                <h3>Restauración sin escalada o Compensación</h3>
+                <p>Aplica cambios seguros respetando check_access y reglas multiempresa del usuario real, reconecta referencias entrantes, cose el linaje old_id ↔ new_id o emite Nota de Crédito / Devolución conservando lotes exactos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="comparativa" class="block">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Benchmark empírico frente al mercado actual</h2>
+            <p>Resultados obtenidos auditando en vivo la demo pública del competidor principal frente a la suite verificada de Rewind.</p>
+        </div>
+
+        <div class="table-wrap">
+            <table class="matrix">
+                <thead>
+                    <tr>
+                        <th>Escenario evaluado</th>
+                        <th>Change History Pro ($99)</th>
+                        <th>Rewind for Odoo 20</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Borrar y restaurar un pedido con 3 líneas (ON DELETE CASCADE)</td>
+                        <td class="tag-fail">Fallo crítico: 0 líneas recuperadas (100 % perdidas)</td>
+                        <td class="tag-pass">Recupera cabecera, 3 líneas, totales, chatter y adjuntos</td>
+                    </tr>
+                    <tr>
+                        <td>Referencias entrantes desde otros registros (ON DELETE SET NULL)</td>
+                        <td class="tag-fail">Quedan rotas permanentemente en NULL</td>
+                        <td class="tag-pass">Escaneo pre-borrado y reconexión automática sin pisar cambios nuevos</td>
+                    </tr>
+                    <tr>
+                        <td>Continuidad del historial tras restaurar un registro borrado</td>
+                        <td class="tag-fail">Rota: nuevo ID reinicia el historial a 1/1</td>
+                        <td class="tag-pass">Linaje lógico continuo (rewind.identity.map une ID antiguo y nuevo)</td>
+                    </tr>
+                    <tr>
+                        <td>Revertir publicación de factura oficial (account.move Posted / Paid)</td>
+                        <td class="tag-fail">Corrupción fiscal: pasa a Draft y borra posted_before</td>
+                        <td class="tag-pass">Bloqueo duro fiscal + emisión de Nota de Crédito en 1 clic</td>
+                    </tr>
+                    <tr>
+                        <td>Revertir validación de albarán entregado (stock.picking Done + Lotes)</td>
+                        <td class="tag-fail">Corrupción de stock: pasa a Ready y reactiva Validate</td>
+                        <td class="tag-pass">Bloqueo logístico + Albarán de Devolución con los mismos lotes</td>
+                    </tr>
+                    <tr>
+                        <td>Dependencia semántica (revertir cantidad tras descuento por volumen)</td>
+                        <td class="tag-fail">Deja descuento por volumen ilegal sin ningún aviso</td>
+                        <td class="tag-pass">Alerta semántica explícita + Point-in-Time Rewind multi-commit</td>
+                    </tr>
+                    <tr>
+                        <td>Transiciones múltiples del mismo campo en una transacción</td>
+                        <td class="tag-warn">Falso positivo de autoconflito ("Changed again later")</td>
+                        <td class="tag-pass">Colapso automático en un único delta neto</td>
+                    </tr>
+                    <tr>
+                        <td>Simulación previa antes de aplicar cambios</td>
+                        <td class="tag-warn">Tabla estática sin probar reglas ORM reales</td>
+                        <td class="tag-pass">Simulación real en savepoint de PostgreSQL con totales recalculados</td>
+                    </tr>
+                    <tr>
+                        <td>Control de permisos sobre el modelo restaurado y multiempresa</td>
+                        <td class="tag-warn">Sin aislamiento verificado por modelo destino</td>
+                        <td class="tag-pass">check_access real del usuario (cero escalada sudo) + ir.access multiempresa</td>
+                    </tr>
+                    <tr>
+                        <td>Detección de manipulación por SQL directo y Agentes IA Odoo 20</td>
+                        <td class="tag-fail">No detecta UPDATE SQL directo ni expone use_in_ai</td>
+                        <td class="tag-pass">Cadena SHA-256 verificable + 4 herramientas MCP/IA nativas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="ux-cotidiana" class="block">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Experiencia cotidiana tipo Figma y Git dentro de cada formulario</h2>
+            <p>A diferencia de las herramientas de auditoría pensadas solo para administradores, Rewind vive integrado en el flujo diario del usuario sin sacarlo de su pantalla.</p>
+        </div>
+
+        <div class="pipeline">
+            <div class="pipe-step">
+                <span class="pipe-num">Deshacer al instante</span>
+                <h3>Barra flotante tipo Gmail + Systray</h3>
+                <p>En cuanto borras cualquier pedido o contacto aparece abajo durante 12 segundos «Eliminado · Deshacer ahora» para recuperarlo con todas sus líneas en un clic, además de la caja negra permanente arriba a la derecha.</p>
+            </div>
+            <div class="pipe-step">
+                <span class="pipe-num">Inspector de campos</span>
+                <h3>Iluminación campo a campo en vivo</h3>
+                <p>Pulsa «Campos» en el formulario para iluminar qué casillas han cambiado. Haz clic directamente sobre cualquier campo (ej. Precio o Referencia) para ver solo su evolución y restaurar ese único campo.</p>
+            </div>
+            <div class="pipe-step">
+                <span class="pipe-num">Atajo Alt + Z y Puntos seguros</span>
+                <h3>Time Slider humano + Mapa de impacto</h3>
+                <p>Guarda hitos con nombre («Antes de negociar descuento»), desliza la barra temporal en lenguaje llano y revisa el Mapa de Radio de Impacto en 3 bloques visuales o clona cualquier versión como nuevo borrador.</p>
+            </div>
+            <div class="pipe-step">
+                <span class="pipe-num">Gobernanza en equipo</span>
+                <h3>Solicitud Maker-Checker en 1 clic</h3>
+                <p>Si un comercial necesita una restauración restringida o una Nota de Crédito, envía la solicitud con el informe Dry-Run adjunto para que su responsable la apruebe y ejecute con un clic.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="ia-mcp" class="block">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Red de seguridad nativa para Agentes IA y MCP en Odoo 20</h2>
+            <p>Cualquier agente configurado en Odoo 20 Enterprise (ai.agent / ai.skill / ai_mcp) dispone automáticamente de 4 herramientas oficiales con validación JSON Schema y ejecución sin privilegios elevados (su=False).</p>
+        </div>
+
+        <div class="ai-grid">
+            <div class="tool-box">
+                <h3 class="mono">rewind_ask_history</h3>
+                <p>Responde consultas de auditoría sobre quién modificó precios, qué registros están en la Papelera relacional o qué alertas de Guardrail se dispararon.</p>
+            </div>
+            <div class="tool-box">
+                <h3 class="mono">rewind_inspect_record_timeline</h3>
+                <p>Devuelve el timeline unificado padre-hijo completo (incluyendo líneas y linaje de IDs restaurados) de cualquier documento antes de que el agente actúe.</p>
+            </div>
+            <div class="tool-box">
+                <h3 class="mono">rewind_dry_run_commit</h3>
+                <p>Permite al agente simular en un savepoint de PostgreSQL qué ocurriría si revierte un commit, obteniendo nivel de riesgo, conflictos y totales recalculados sin tocar datos reales.</p>
+            </div>
+            <div class="tool-box">
+                <h3 class="mono">rewind_safe_revert_commit</h3>
+                <p>Ejecuta una reversión supervisada sujeta exactamente a los permisos ir.access del usuario y a todos los Guardrails contables, bancarios y de inventario.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="ediciones" class="block">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Estructura comercial propuesta</h2>
+            <p>Posicionado para partners e implantadores en Odoo.sh e instalaciones propias.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="tier">
+                <h3>Community Audit</h3>
+                <div class="price">Gratis <span>/ por versión</span></div>
+                <ul>
+                    <li>Historial transaccional con colapso de deltas</li>
+                    <li>Timeline unificado padre-hijo y vista Field Blame</li>
+                    <li>Comparador de versiones cabecera + líneas</li>
+                    <li>Verificación de integridad criptográfica SHA-256</li>
+                </ul>
+            </div>
+
+            <div class="tier featured">
+                <h3>Professional</h3>
+                <div class="price">149 € <span>/ licencia por versión</span></div>
+                <ul>
+                    <li>Todo Community + Restauración selectiva y Point-in-Time</li>
+                    <li>Papelera relacional pre-ON DELETE CASCADE (líneas, chatter, adjuntos)</li>
+                    <li>Reparación automática de referencias entrantes (SET NULL)</li>
+                    <li>Continuidad lógica de identidad y Centro de Bulk Undo</li>
+                </ul>
+            </div>
+
+            <div class="tier">
+                <h3>Enterprise Safe ERP</h3>
+                <div class="price">399 € <span>/ licencia por versión</span></div>
+                <ul>
+                    <li>Todo Professional + Simulador real Dry-Run en savepoint</li>
+                    <li>Guardrails L1/L2 (Facturas cobradas, Pagos, Compras, MRP y Lotes)</li>
+                    <li>Compensaciones en 1 clic (Notas de Crédito y Devoluciones con lote)</li>
+                    <li>4 herramientas nativas IA/MCP Odoo 20 + Checkpoints + Retención cron</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">
+        Rewind for Odoo 20 (v20.0.1.0.0) · Suite verificada con 46/46 tests automatizados sobre Odoo 20 Enterprise y PostgreSQL 17.
+    </div>
+</footer>
+
+<script>
+const DEMO_SCENARIOS = [
+    {
+        id: "s1",
+        num: "1",
+        title: "Borrado en cascada + referencias entrantes",
+        sub: "sale.order (3 líneas) + Holding con filiales",
+        problem: "Un empleado elimina por error el pedido S00055 (4.500 € en 3 líneas, con nota de chatter y contrato adjunto) y una empresa matriz con 2 filiales.",
+        bad: "PostgreSQL borra las 3 líneas por ON DELETE CASCADE sin pasar por unlink() del ORM: al restaurar vuelve un pedido vacío de 0,00 €, sin chatter, con enlaces externos en NULL y el historial roto en 1/1.",
+        good: "Captura el árbol completo antes del borrado físico, recrea las 3 líneas + chatter + binario raw, reconecta las 2 filiales automáticamente y une el ID 55 con el ID 56 en rewind.identity.map.",
+        incident: [
+            "Pedido S00055 (ID 55, 4.500,00 €) eliminado: quedan 0 filas en sale_order_line.",
+            "Filial Norte y Filial Sur quedan huérfanas con parent_id = NULL por ON DELETE SET NULL.",
+            "Snapshot pre-borrado retiene 3 hijos en cascada, 2 FKs entrantes, nota SLA y contrato binario."
+        ],
+        incidentCode: "DELETE FROM sale_order WHERE id = 55; -- Postgres CASCADE deletes 3 lines & NULLs 2 incoming FKs",
+        dryRun: [
+            "Savepoint PostgreSQL ejecutado: riesgo SAFE, 0 errores de validación.",
+            "Previsión verificada: recreará 1 cabecera + 3 líneas (base recalculada = 4.500,00 €) y reparará 2 FKs entrantes."
+        ],
+        dryRunCode: "SAVEPOINT rewind_dry_run -> amount_untaxed=4500.00, repaired_refs=2 -> ROLLBACK TO SAVEPOINT",
+        resolved: [
+            "Pedido S00055 restaurado (nuevo ID 56) con sus 3 líneas exactas y total 4.500,00 €.",
+            "Nota comercial en chatter y Contrato_Firmado.pdf (ir.attachment.raw) recuperados.",
+            "Filial Norte y Filial Sur reconectadas automáticamente a parent_id = 56 (respetando cualquier reasignación manual posterior).",
+            "Time Machine muestra el historial continuo uniendo ID 55 + ID 56 sin reiniciarse."
+        ]
+    },
+    {
+        id: "s2",
+        num: "2",
+        title: "Factura publicada y cobrada (Guardrail fiscal)",
+        sub: "account.move Posted + Paid + Nota de Crédito",
+        problem: "Un usuario intenta revertir desde el historial la publicación de la factura oficial INV/2026/00005 (1.200 €), ya cobrada y conciliada en banco.",
+        bad: "Ejecuta un write crudo que pasa la factura a Draft, borra posted_before = False y deja el número INV/2026/00005 editable, destruyendo la inmutabilidad fiscal y la conciliación bancaria.",
+        good: "Bloquea de raíz cualquier escritura cruda (ACCOUNT_PAID_RECONCILED), registra alerta crítica de auditoría y emite en 1 clic una Nota de Crédito rectificativa legal.",
+        incident: [
+            "Factura INV/2026/00005 emitida (state='posted', payment_state='paid', importe 1.200,00 €).",
+            "Candado legal posted_before = True activo.",
+            "Solicitud recibida: revertir commit 1d6b5f06 (publicación de factura)."
+        ],
+        incidentCode: "Target commit 1d6b5f06: state 'draft' -> 'posted', posted_before False -> True",
+        dryRun: [
+            "Veredicto Guardrail L2: COMPENSATION_REQUIRED (código ACCOUNT_PAID_RECONCILED).",
+            "Casillas de reversión cruda bloqueadas (is_locked=True); alerta crítica registrada en Security Alerts."
+        ],
+        dryRunCode: "GUARDRAIL BLOCK: Cannot raw-revert paid/posted entry INV/2026/00005 -> route: account_move_reversal",
+        resolved: [
+            "Corrupción evitada: INV/2026/00005 permanece Posted con posted_before = True intacto.",
+            "Ejecutada compensación nativa account.move.reversal dentro de un checkpoint auditable.",
+            "Creada Nota de Crédito oficial RINV/2026/00001 trazada en el commit de compensación."
+        ]
+    },
+    {
+        id: "s3",
+        num: "3",
+        title: "Albarán entregado con trazabilidad de lotes",
+        sub: "stock.picking Done + LOT-MED-9001",
+        problem: "Intentan deshacer la validación del albarán de salida WH/OUT/00027 donde ya salieron 2 unidades del lote sanitario LOT-MED-9001.",
+        bad: "Cambia state de Done a Ready por ORM crudo y reactiva el botón Validate sin tocar stock.quant, causando riesgo inmediato de doble salida de inventario.",
+        good: "Bloquea la reapertura del albarán (STOCK_PICKING_DONE_WITH_LOTS) y crea un Albarán de Devolución oficial asignando exactamente el lote LOT-MED-9001.",
+        incident: [
+            "Albarán WH/OUT/00027 validado (Done): 2,0 uds de Láser Quirúrgico [LOT-MED-9001] descontadas de almacén.",
+            "SMS/notificación de envío ya disparada al cliente.",
+            "Intento de revertir commit de validación c2b225d5."
+        ],
+        incidentCode: "stock.move state='done', stock.move.line lot_id='LOT-MED-9001', qty=2.0",
+        dryRun: [
+            "Veredicto Guardrail L2: COMPENSATION_REQUIRED (STOCK_PICKING_DONE_WITH_LOTS).",
+            "Mensaje explícito identifica el lote afectado [LOT-MED-9001] e impide mutar stock.move."
+        ],
+        dryRunCode: "GUARDRAIL BLOCK: Validated transfer tracked Lots [LOT-MED-9001] -> route: stock_return_picking",
+        resolved: [
+            "WH/OUT/00027 permanece cerrado en Done (cero descuadre en stock.quant).",
+            "Generada devolución nativa WH/IN/00014 mediante action_return() + _preserve_return_lots().",
+            "Líneas de devolución pre-asignadas exactamente con lot_id = LOT-MED-9001 y cantidad = 2,0 uds."
+        ]
+    },
+    {
+        id: "s4",
+        num: "4",
+        title: "Time Machine Point-in-Time y alerta semántica",
+        sub: "Rebobinado multi-commit V4 → V1",
+        problem: "En V1 el pedido tiene 10 uds × 100 € (1.000 €). En V2 suben por error a 100 uds. En V3 aplican un 20 % de descuento por superar 50 uds. En V4 cambian la referencia.",
+        bad: "Revertir solo V2 devuelve la cantidad a 10 uds pero conserva silenciosamente el 20 % de descuento por volumen (800 € en lugar de 1.000 €).",
+        good: "Detecta la dependencia semántica entre product_uom_qty y discount, y permite rebobinar el documento completo al punto exacto V1 atravesando V4, V3 y V2 en un solo paso.",
+        incident: [
+            "Estado actual en V4: 100 uds × 100 € con 20 % dto. = 8.000,00 € (Ref: V4-DESCUADRADO).",
+            "Inspección individual de V2 dispara SEMANTIC_WARNING: campo acoplado [discount] cambió después en V3."
+        ],
+        incidentCode: "V1(10x100, 0%) -> V2(100x100) -> V3(discount=20%) -> V4(ref='V4-DESCUADRADO')",
+        dryRun: [
+            "Reconstructor Point-in-Time calcula el estado exacto en V1 y netea los 3 commits posteriores.",
+            "Savepoint PostgreSQL confirma recálculo limpio: 10 uds, 0 % dto., base imponible = 1.000,00 €."
+        ],
+        dryRunCode: "rewind_to_point_in_time(sale.order, target=V1, dry_run=True) -> RISK: SAFE, total=1000.00",
+        resolved: [
+            "Pedido rebobinado atómicamente al instante V1 en un único commit auditable.",
+            "Cantidad = 10 uds, Descuento = 0 %, Referencia = V1-ORIGINAL y Total = 1.000,00 €."
+        ]
+    },
+    {
+        id: "s5",
+        num: "5",
+        title: "Agente IA descontrolado: MCP + Bulk Undo",
+        sub: "4 herramientas use_in_ai + reversión por lotes",
+        problem: "Un agente autónomo modifica 1.000 fichas de clientes en dos pasadas sucesivas con datos erróneos.",
+        bad: "Sin atribución de agente, sin herramientas MCP nativas y con falsos conflictos al intentar revertir dos lotes seguidos sobre los mismos campos.",
+        good: "Captura en modo batch vectorizado bajo rewind_checkpoint(origin='ai_agent'), permite al propio agente simular vía _ai_tool_run y deshace ambos lotes en orden inverso.",
+        incident: [
+            "Lote IA 1 y Lote IA 2 modifican 1.000 registros en menos de 2 segundos (captura vectorizada sin N+1).",
+            "Agente consulta su propio impacto invocando la herramienta nativa Odoo 20 'rewind_dry_run_commit'."
+        ],
+        incidentCode: "ir.actions.server(use_in_ai=True, ai_tool_name='rewind_dry_run_commit')._ai_tool_run(...)",
+        dryRun: [
+            "Centro Bulk Undo ordena automáticamente Lote 2 → Lote 1 (Newest First).",
+            "Motor descarta conflictos ya anulados por la reversión del lote posterior."
+        ],
+        dryRunCode: "(batch_1 | batch_2).action_bulk_undo_commits() -> order: [batch_2, batch_1]",
+        resolved: [
+            "Los 1.000 clientes recuperan exactamente sus valores previos a la intervención del agente IA.",
+            "Ambos checkpoints quedan marcados como Reverted con trazabilidad completa."
+        ]
+    },
+    {
+        id: "s6",
+        num: "6",
+        title: "Ataque SQL directo vs. Cadena SHA-256",
+        sub: "Verificación criptográfica anti-manipulación",
+        problem: "Un usuario con acceso SQL ejecuta un UPDATE directo en PostgreSQL sobre la tabla de historial para ocultar que cambió una cuenta bancaria.",
+        bad: "El módulo lee la fila modificada sin detectar que fue alterada fuera de Odoo.",
+        good: "Cada commit encadena prev_hash + payload en SHA-256. verify_hash_chain() detecta la discrepancia al instante y marca el commit exacto como Tampered.",
+        incident: [
+            "Ejecutado en PostgreSQL: UPDATE rewind_change SET changes_json = '{\"forged\": true}' WHERE id = 412.",
+            "La modificación nunca pasó por el ORM de Odoo."
+        ],
+        incidentCode: "expected_sha256 != recomputed_sha256 on commit 9f31c08a (prev_hash chain broken)",
+        dryRun: [
+            "Verificación criptográfica recorre toda la cadena en SQL directo.",
+            "Detectado 1 commit comprometido: estado global cambia inmediatamente a ALERTA FORENSE."
+        ],
+        dryRunCode: "verify_hash_chain() -> {'valid': False, 'tampered_ids': [84]}",
+        resolved: [
+            "Commit adulterado aislado e identificado con precisión quirúrgica para auditoría forense.",
+            "Tras restaurar la evidencia auténtica (o tras purgas legales de retención), la cadena vuelve a estado ÍNTEGRO."
+        ]
+    },
+    {
+        id: "s7",
+        num: "7",
+        title: "Seguridad anti-escalada y multiempresa",
+        sub: "ir.access nativo Odoo 20 sin bypass sudo()",
+        problem: "Un usuario con permiso para usar Rewind intenta revertir un parámetro de sistema (ir.config_parameter) o ver commits de otra empresa del grupo.",
+        bad: "Si el motor restaura con sudo() interno, el usuario consigue modificar tablas de sistema o datos de otra compañía sin tener permisos.",
+        good: "Exige check_access('write'/'create'/'unlink') con el usuario real sobre el modelo destino y aplica restricciones globales company_id en ir.access.csv.",
+        incident: [
+            "Admin modifica parámetro crítico 'rewind.api_limit' de 5000 a 100.",
+            "Operador comercial (con grupo Rewind / Restorer pero sin base.group_system) solicita revertir ese commit."
+        ],
+        incidentCode: "Engine.with_user(operador).execute_revert(sys_commit) -> target: ir.config_parameter",
+        dryRun: [
+            "Verificación de permisos previa evalúa env['ir.config_parameter'].check_access('write') con uid=operador.",
+            "Reglas globales multiempresa filtran cualquier commit fuera de company_ids del usuario."
+        ],
+        dryRunCode: "AccessError: You are not allowed to modify 'System Parameter' (ir.config_parameter) records.",
+        resolved: [
+            "Escalada de privilegios bloqueada en seco por el núcleo de seguridad de Odoo 20.",
+            "El parámetro crítico permanece intacto en 100 y los datos de otras empresas son 100 % invisibles."
+        ]
+    }
+];
+
+let currentIdx = 0;
+let currentStage = 3; // Show full story initially so the viewer understands everything at a glance
+const completedSet = new Set(["s1"]);
+
+function renderList(el, items) {
+    el.innerHTML = items.map((t) => `<li>${t}</li>`).join("");
+}
+
+function renderRail() {
+    const rail = document.getElementById("scenarioRail");
+    rail.innerHTML = DEMO_SCENARIOS.map((sc, idx) => `
+        <button type="button" class="rail-btn ${idx === currentIdx ? "active" : ""} ${completedSet.has(sc.id) ? "done" : ""}" data-idx="${idx}">
+            <span class="rail-num">${sc.num}</span>
+            <span>
+                <span class="rail-title">${sc.title}</span>
+                <span class="rail-sub">${sc.sub}</span>
+            </span>
+        </button>
+    `).join("");
+
+    rail.querySelectorAll(".rail-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            currentIdx = Number(btn.dataset.idx);
+            currentStage = 3;
+            renderStage();
+            renderRail();
+        });
+    });
+}
+
+function renderStage() {
+    const sc = DEMO_SCENARIOS[currentIdx];
+    document.getElementById("scTitle").textContent = `${sc.num}. ${sc.title}`;
+    document.getElementById("scProblem").textContent = sc.problem;
+    document.getElementById("scBad").textContent = sc.bad;
+    document.getElementById("scGood").textContent = sc.good;
+
+    renderList(document.getElementById("listIncident"), sc.incident);
+    document.getElementById("codeIncident").textContent = sc.incidentCode;
+
+    renderList(document.getElementById("listDryRun"), sc.dryRun);
+    document.getElementById("codeDryRun").textContent = sc.dryRunCode;
+
+    renderList(document.getElementById("listResolved"), sc.resolved);
+
+    document.getElementById("paneIncident").style.opacity = currentStage >= 1 ? "1" : "0.3";
+    document.getElementById("paneDryRun").style.opacity = currentStage >= 2 ? "1" : "0.3";
+    document.getElementById("paneResolved").style.opacity = currentStage >= 3 ? "1" : "0.3";
+}
+
+document.getElementById("btnStep1").addEventListener("click", () => {
+    currentStage = 1;
+    renderStage();
+});
+
+document.getElementById("btnStep2").addEventListener("click", () => {
+    currentStage = 2;
+    renderStage();
+});
+
+document.getElementById("btnStep3").addEventListener("click", () => {
+    currentStage = 3;
+    completedSet.add(DEMO_SCENARIOS[currentIdx].id);
+    renderStage();
+    renderRail();
+});
+
+renderRail();
+renderStage();
+
+/* =========================================================================
+   Interactive Visual Odoo 20 Live Form Controller
+   ========================================================================= */
+const ORDER_VERSIONS = [
+    {
+        v: "V1",
+        bookmark: "📌 Presupuesto aprobado",
+        story: "📌 Punto seguro: Presupuesto aprobado con dirección",
+        meta: "hace 25 min · V1 (f154d0fc)",
+        ref: "PEDIDO-APROBADO-001",
+        term: "Pago inmediato",
+        lines: [
+            { name: "Servidor Rack Xeon E-2488", qty: 1, price: 1500, disc: 0 },
+            { name: "Switch Fibra 40G Redundante", qty: 2, price: 500, disc: 0 },
+            { name: "Kit Cableado Óptico OM4", qty: 5, price: 100, disc: 0 }
+        ],
+        blast: { doc: "Estado original", lines: "3 líneas activas", riskCls: "safe", riskTxt: "Punto base íntegro" }
+    },
+    {
+        v: "V2",
+        bookmark: "",
+        story: "Carlos subió Cantidad de Servidor Rack de 1 a 10 uds (error)",
+        meta: "hace 14 min · V2 (8cf3ce66)",
+        ref: "PEDIDO-APROBADO-001",
+        term: "30 días",
+        lines: [
+            { name: "Servidor Rack Xeon E-2488", qty: 10, price: 1500, disc: 0 },
+            { name: "Switch Fibra 40G Redundante", qty: 2, price: 500, disc: 0 },
+            { name: "Kit Cableado Óptico OM4", qty: 5, price: 100, disc: 0 }
+        ],
+        blast: { doc: "1 pedido vuelve", lines: "0 líneas perdidas", riskCls: "warn", riskTxt: "Aviso semántico: dto. en V3" }
+    },
+    {
+        v: "V3",
+        bookmark: "",
+        story: "Ana aplicó 20 % dto. por volumen (>5 uds) y eliminó Kit Óptico",
+        meta: "hace 6 min · V3 (cbc61405)",
+        ref: "PEDIDO-APROBADO-001",
+        term: "60 días",
+        lines: [
+            { name: "Servidor Rack Xeon E-2488", qty: 10, price: 1500, disc: 20 },
+            { name: "Switch Fibra 40G Redundante", qty: 2, price: 500, disc: 0 }
+        ],
+        blast: { doc: "1 pedido vuelve", lines: "+1 línea recreada", riskCls: "safe", riskTxt: "Sin impacto contable" }
+    },
+    {
+        v: "V4",
+        bookmark: "",
+        story: "Carlos sobrescribió Referencia cliente por error",
+        meta: "hace 1 min · V4 (91fd66ce)",
+        ref: "ERROR-REF-V4",
+        term: "60 días",
+        lines: [
+            { name: "Servidor Rack Xeon E-2488", qty: 10, price: 1500, disc: 20 },
+            { name: "Switch Fibra 40G Redundante", qty: 2, price: 500, disc: 0 }
+        ],
+        blast: { doc: "Versión actual", lines: "2 líneas activas", riskCls: "safe", riskTxt: "Sin riesgo fiscal/stock" }
+    }
+];
+
+let uiMode = "order"; // 'order' | 'invoice'
+let uiIdx = 3;
+let uiInspect = false;
+let uiDeleted = false;
+let uiClonedCount = 0;
+let uiCreditCreated = false;
+let uiOverrides = {}; // single-field micro-restores
+
+function fmtEur(n) {
+    return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+}
+
+function renderVisualOdoo() {
+    const sheet = document.getElementById("uiSheet");
+    const toast = document.getElementById("uiGmailToast");
+    const guardBox = document.getElementById("uiGuardrailBox");
+    const scrubber = document.getElementById("uiScrubberCard");
+
+    document.getElementById("uiModeOrder").classList.toggle("is-active", uiMode === "order");
+    document.getElementById("uiModeInvoice").classList.toggle("is-active", uiMode === "invoice");
+    document.getElementById("uiBtnInspect").classList.toggle("is-active", uiInspect);
+
+    if (uiMode === "invoice") {
+        toast.classList.remove("show");
+        sheet.style.opacity = "1";
+        scrubber.style.display = "none";
+        guardBox.style.display = "block";
+        document.getElementById("uiAppCrumb").textContent = "Facturación / Facturas / INV/2026/00005";
+        document.getElementById("uiDocTitle").textContent = uiCreditCreated
+            ? "RINV/2026/00001 (Nota de Crédito emitida)"
+            : "INV/2026/00005";
+        const st = document.getElementById("uiDocState");
+        st.textContent = uiCreditCreated ? "Rectificada legalmente" : "Publicada y Cobrada";
+        st.className = "odoo-status-badge posted";
+        document.getElementById("uiValRef").textContent = "FACT-FISCAL-2026";
+        document.getElementById("uiValTerm").textContent = "Cobrada en Banco";
+        document.getElementById("uiLockLbl").textContent = "Candado posted_before";
+        document.getElementById("uiLockVal").textContent = "Sí (Protegido por Rewind)";
+
+        const sign = uiCreditCreated ? -1 : 1;
+        document.getElementById("uiLinesBody").innerHTML = `
+            <tr>
+                <td>Licencia Anual Infraestructura</td>
+                <td>2,00</td>
+                <td>600,00 €</td>
+                <td>0 %</td>
+                <td><strong>${fmtEur(1200 * sign)}</strong></td>
+            </tr>
+        `;
+        document.getElementById("uiUntaxed").textContent = fmtEur(1200 * sign);
+        document.getElementById("uiTax").textContent = fmtEur(252 * sign);
+        document.getElementById("uiTotal").textContent = fmtEur(1452 * sign);
+
+        document.getElementById("uiChatterRows").innerHTML = `
+            <div class="chatter-row">
+                <span><strong>Estado:</strong> <span class="diff-del">Borrador</span> <span class="diff-ins">Publicada y Cobrada</span></span>
+                <button type="button" class="odoo-btn-sm is-danger" onclick="triggerInvoiceRevertAttempt()">Intentar Revertir</button>
+            </div>
+            ${uiCreditCreated ? `<div class="chatter-row"><span class="tag-pass">Compensación creada: RINV/2026/00001 sin romper secuencia fiscal.</span></div>` : ""}
+        `;
+        return;
+    }
+
+    // Sales Order mode
+    guardBox.style.display = "none";
+    scrubber.style.display = "block";
+    const ver = ORDER_VERSIONS[uiIdx];
+    const effRef = uiOverrides.ref || ver.ref;
+    const effTerm = uiOverrides.term || ver.term;
+    const effQty0 = uiOverrides.qty0 || ver.lines[0].qty;
+
+    document.getElementById("uiAppCrumb").textContent = "Ventas / Pedidos / S00055";
+    document.getElementById("uiDocTitle").textContent = uiClonedCount > 0 ? `S0005${5 + uiClonedCount} [Nuevo borrador desde ${ver.v}]` : "S00055";
+    const st = document.getElementById("uiDocState");
+    st.textContent = uiDeleted ? "Eliminado (en Papelera)" : "Presupuesto";
+    st.className = "odoo-status-badge";
+
+    sheet.style.opacity = uiDeleted ? "0.18" : "1";
+    toast.classList.toggle("show", uiDeleted);
+
+    document.getElementById("uiValRef").textContent = effRef;
+    document.getElementById("uiValTerm").textContent = effTerm;
+    document.getElementById("uiLockLbl").textContent = "Continuidad de identidad";
+    document.getElementById("uiLockVal").textContent = "Linaje #55 activo (3 líneas + 2 FKs)";
+
+    document.getElementById("uiFieldRef").classList.toggle("inspectable", uiInspect);
+    document.getElementById("uiFieldTerm").classList.toggle("inspectable", uiInspect);
+
+    let untaxed = 0;
+    document.getElementById("uiLinesBody").innerHTML = ver.lines.map((ln, i) => {
+        const q = i === 0 ? effQty0 : ln.qty;
+        const sub = q * ln.price * (1 - ln.disc / 100);
+        untaxed += sub;
+        return `
+            <tr class="${uiInspect && i === 0 ? "inspectable-row" : ""}">
+                <td>${ln.name}</td>
+                <td class="${uiInspect && i === 0 ? "inspect-cell" : ""}" data-fname="qty0">${q},00</td>
+                <td>${fmtEur(ln.price)}</td>
+                <td>${ln.disc} %</td>
+                <td><strong>${fmtEur(sub)}</strong></td>
+            </tr>
+        `;
+    }).join("");
+
+    const tax = untaxed * 0.21;
+    document.getElementById("uiUntaxed").textContent = fmtEur(untaxed);
+    document.getElementById("uiTax").textContent = fmtEur(tax);
+    document.getElementById("uiTotal").textContent = fmtEur(untaxed + tax);
+
+    // Scrubber & Blast Radius
+    document.getElementById("uiStoryHeadline").textContent = ver.story;
+    document.getElementById("uiStoryMeta").textContent = ver.meta;
+    document.getElementById("uiVersionCount").textContent = `${uiIdx + 1} / ${ORDER_VERSIONS.length}`;
+    document.getElementById("uiTimeSlider").value = String(uiIdx);
+
+    document.getElementById("uiVersionChips").innerHTML = ORDER_VERSIONS.map((ov, i) => `
+        <button type="button" class="v-chip ${i === uiIdx ? "active" : ""}" onclick="setVisualVersion(${i})">
+            ${ov.bookmark || ov.v}
+        </button>
+    `).join("");
+
+    document.getElementById("uiBlastMini").innerHTML = `
+        <div><strong>1. Documento</strong><br/>${ver.blast.doc}</div>
+        <div><strong>2. Líneas/FKs</strong><br/>${ver.blast.lines}</div>
+        <div class="${ver.blast.riskCls}"><strong>3. Semáforo ERP</strong><br/>${ver.blast.riskTxt}</div>
+    `;
+
+    // Reversible Chatter rows
+    document.getElementById("uiChatterRows").innerHTML = `
+        <div class="chatter-row">
+            <span><strong>Referencia:</strong> <span class="diff-del">PEDIDO-APROBADO-001</span> <span class="diff-ins">${effRef}</span></span>
+            <button type="button" class="odoo-btn-sm" onclick="revertSingleFromUI('ref', 'PEDIDO-APROBADO-001')">⟲ Revertir</button>
+        </div>
+        <div class="chatter-row">
+            <span><strong>Servidor Rack · Cantidad:</strong> <span class="diff-del">1</span> <span class="diff-ins">${effQty0}</span></span>
+            <button type="button" class="odoo-btn-sm" onclick="setVisualVersion(0)">⟲ Volver a V1</button>
+        </div>
+        <div class="chatter-row">
+            <span><strong>Condiciones pago:</strong> <span class="diff-del">Pago inmediato</span> <span class="diff-ins">${effTerm}</span></span>
+            <button type="button" class="odoo-btn-sm" onclick="revertSingleFromUI('term', 'Pago inmediato')">⟲ Revertir</button>
+        </div>
+    `;
+
+    // Bind click on qty0 inspectable cell if active
+    const qtyCell = document.querySelector("td.inspect-cell[data-fname='qty0']");
+    if (qtyCell) {
+        qtyCell.onclick = () => openMicroField("qty0");
+    }
+}
+
+window.setVisualVersion = function (idx) {
+    uiDeleted = false;
+    uiClonedCount = 0;
+    uiOverrides = {};
+    uiIdx = idx;
+    renderVisualOdoo();
+};
+
+window.revertSingleFromUI = function (key, val) {
+    uiOverrides[key] = val;
+    document.getElementById("uiMicroCard").style.display = "none";
+    renderVisualOdoo();
+};
+
+window.triggerInvoiceRevertAttempt = function () {
+    const gb = document.getElementById("uiGuardrailBox");
+    gb.style.display = "block";
+    gb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+};
+
+let activeMicroField = null;
+function openMicroField(fname) {
+    if (!uiInspect) return;
+    activeMicroField = fname;
+    const card = document.getElementById("uiMicroCard");
+    const title = document.getElementById("uiMicroTitle");
+    const body = document.getElementById("uiMicroBody");
+    const btn = document.getElementById("uiMicroRestoreBtn");
+
+    if (fname === "ref") {
+        title.textContent = "Historial de «Referencia cliente»";
+        body.innerHTML = `<span class="diff-del">PEDIDO-APROBADO-001</span> → <span class="diff-ins">ERROR-REF-V4</span> · Carlos hace 1 min`;
+        btn.textContent = "Volver solo este campo a PEDIDO-APROBADO-001";
+        btn.onclick = () => revertSingleFromUI("ref", "PEDIDO-APROBADO-001");
+    } else if (fname === "term") {
+        title.textContent = "Historial de «Condiciones de pago»";
+        body.innerHTML = `<span class="diff-del">Pago inmediato</span> → <span class="diff-ins">60 días</span> · Ana hace 6 min`;
+        btn.textContent = "Volver solo este campo a Pago inmediato";
+        btn.onclick = () => revertSingleFromUI("term", "Pago inmediato");
+    } else {
+        title.textContent = "Historial de «Cantidad (Servidor Rack)»";
+        body.innerHTML = `<span class="diff-del">1,00 ud</span> → <span class="diff-ins">10,00 uds</span> · Carlos hace 14 min`;
+        btn.textContent = "Volver solo la cantidad a 1,00 ud";
+        btn.onclick = () => revertSingleFromUI("qty0", 1);
+    }
+    card.style.display = "block";
+}
+
+document.getElementById("uiFieldRef").addEventListener("click", () => openMicroField("ref"));
+document.getElementById("uiFieldTerm").addEventListener("click", () => openMicroField("term"));
+document.getElementById("uiMicroClose").addEventListener("click", () => {
+    document.getElementById("uiMicroCard").style.display = "none";
+});
+
+document.getElementById("uiTimeSlider").addEventListener("input", (e) => {
+    setVisualVersion(Number(e.target.value));
+});
+
+document.getElementById("uiModeOrder").addEventListener("click", () => {
+    uiMode = "order";
+    renderVisualOdoo();
+});
+
+document.getElementById("uiModeInvoice").addEventListener("click", () => {
+    uiMode = "invoice";
+    uiCreditCreated = false;
+    renderVisualOdoo();
+});
+
+document.getElementById("uiBtnCreditNote").addEventListener("click", () => {
+    uiCreditCreated = true;
+    renderVisualOdoo();
+});
+
+document.getElementById("uiBtnInspect").addEventListener("click", () => {
+    if (uiMode !== "order") uiMode = "order";
+    uiInspect = !uiInspect;
+    if (uiInspect) {
+        openMicroField("ref");
+    } else {
+        document.getElementById("uiMicroCard").style.display = "none";
+    }
+    renderVisualOdoo();
+});
+
+document.getElementById("uiBtnDelete").addEventListener("click", () => {
+    if (uiMode === "invoice") {
+        triggerInvoiceRevertAttempt();
+        return;
+    }
+    uiDeleted = true;
+    renderVisualOdoo();
+});
+
+document.getElementById("uiGmailUndoBtn").addEventListener("click", () => {
+    uiDeleted = false;
+    renderVisualOdoo();
+});
+
+document.getElementById("uiBtnClone").addEventListener("click", () => {
+    if (uiMode !== "order") uiMode = "order";
+    uiDeleted = false;
+    uiClonedCount += 1;
+    renderVisualOdoo();
+});
+
+document.getElementById("uiSystrayBtn").addEventListener("click", () => {
+    if (uiDeleted) {
+        uiDeleted = false;
+    } else {
+        setVisualVersion(0);
+    }
+    renderVisualOdoo();
+});
+
+renderVisualOdoo();
+</script>
+</body>
+</html>

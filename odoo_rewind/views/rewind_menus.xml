@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_rewind_root" name="Rewind" sequence="95"
+              groups="odoo_rewind.group_rewind_viewer" web_icon="odoo_rewind,static/description/icon.png"/>
+
+    <menuitem id="menu_rewind_recovery_home" name="Centro de Recuperación" parent="menu_rewind_root"
+              action="action_rewind_recovery_home" sequence="0"/>
+    <menuitem id="menu_rewind_demo_studio" name="Interactive Demo Lab" parent="menu_rewind_root"
+              action="action_rewind_demo_studio" sequence="5"/>
+    <menuitem id="menu_rewind_timeline" name="Timeline" parent="menu_rewind_root"
+              action="action_rewind_timeline" sequence="10"/>
+    <menuitem id="menu_rewind_commits" name="Commits" parent="menu_rewind_root"
+              action="action_rewind_commits" sequence="20"/>
+    <menuitem id="menu_rewind_bulk_undo" name="Bulk Undo &amp; AI Runs" parent="menu_rewind_root"
+              action="action_rewind_bulk_undo" sequence="25"/>
+    <menuitem id="menu_rewind_trash" name="Recycle Bin" parent="menu_rewind_root"
+              action="action_rewind_trash" sequence="30"/>
+    <menuitem id="menu_rewind_requests" name="Approval Requests" parent="menu_rewind_root"
+              action="action_rewind_requests" sequence="35"/>
+    <menuitem id="menu_rewind_ask" name="Ask the History" parent="menu_rewind_root"
+              action="action_rewind_ask" sequence="40"/>
+
+    <menuitem id="menu_rewind_security" name="Security" parent="menu_rewind_root" sequence="80"
+              groups="odoo_rewind.group_rewind_admin"/>
+    <menuitem id="menu_rewind_alert_events" name="Security Alerts" parent="menu_rewind_security"
+              action="action_rewind_alert_events" sequence="10"/>
+    <menuitem id="menu_rewind_verify" name="Verify Integrity Chain" parent="menu_rewind_security"
+              action="action_rewind_verify_integrity" sequence="20"/>
+
+    <menuitem id="menu_rewind_config_root" name="Configuration" parent="menu_rewind_root" sequence="90"
+              groups="odoo_rewind.group_rewind_admin"/>
+    <menuitem id="menu_rewind_config" name="Tracked Models" parent="menu_rewind_config_root"
+              action="action_rewind_config" sequence="10"/>
+    <menuitem id="menu_rewind_auto_discover" name="Auto-Configure ERP Models" parent="menu_rewind_config_root"
+              action="action_rewind_auto_discover" sequence="15"/>
+    <menuitem id="menu_rewind_alert_rules" name="Alert Rules" parent="menu_rewind_config_root"
+              action="action_rewind_alert_rules" sequence="20"/>
+</odoo>

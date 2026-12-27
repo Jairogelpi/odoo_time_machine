@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_rewind.FloatingUndoBar">
+        <!-- Live What-If Sandbox Floating Native Odoo 20 Pill Bar -->
+        <div t-if="this.state.sandboxActive" class="o_rewind_sandbox_ribbon" role="status">
+            <div class="o_rewind_sandbox_info">
+                <span class="o_sandbox_pulse_dot" aria-hidden="true"/>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <strong class="o_sandbox_title">Modo Prueba</strong>
+                    <button
+                        type="button"
+                        class="o_sandbox_counter_pill"
+                        title="Ver las acciones capturadas en esta sesión"
+                        t-on-click="() => this.openSandboxModal()"
+                    >
+                        <t t-out="this.state.sandboxCommits"/> acción(es)
+                        <i class="fa fa-angle-down ms-1"/>
+                    </button>
+                </div>
+            </div>
+            <div class="o_rewind_sandbox_actions">
+                <button
+                    type="button"
+                    class="btn btn-sm btn-secondary"
+                    t-att-disabled="this.state.sandboxBusy"
+                    t-on-click="() => this.keepSandboxChanges()"
+                >
+                    <i class="fa fa-check me-1"/>
+                    Guardar cambios
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-sm btn-danger"
+                    t-att-disabled="this.state.sandboxBusy"
+                    t-on-click="() => this.discardSandboxAll()"
+                >
+                    <i class="fa fa-undo me-1"/>
+                    <t t-if="this.state.sandboxBusy">Revirtiendo...</t>
+                    <t t-else="">Descartar todo</t>
+                </button>
+            </div>
+        </div>
+
+        <!-- Centered Native Odoo 20 Roadmap Modal for Sandbox Session Changes -->
+        <div
+            t-if="this.state.sandboxActive and this.state.sandboxModalOpen"
+            class="o_rewind_modal_overlay"
+            role="dialog"
+            aria-modal="true"
+            t-on-click.self="() => this.closeSandboxModal()"
+        >
+            <div class="o_rewind_modal_dialog">
+                <div class="o_rewind_modal_content">
+                    <div class="o_rewind_modal_header d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="o_roadmap_bookmark_pill">
+                                    <i class="fa fa-flask me-1"/>Modo Prueba activo
+                                </span>
+                                <h5 class="mb-0 fw-bold" t-out="this.state.sandboxName or 'Sesión de prueba'"/>
+                            </div>
+                            <div class="small text-muted mt-1">
+                                Todos los cambios realizados aquí se pueden descartar en 1 clic sin dejar rastro.
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            aria-label="Cerrar"
+                            t-on-click="() => this.closeSandboxModal()"
+                        />
+                    </div>
+
+                    <div class="o_rewind_modal_body">
+                        <div class="o_rewind_current_banner mb-3">
+                            <span class="o_banner_label">Acciones realizadas en esta sesión</span>
+                            <span class="o_banner_value">
+                                <t t-out="this.state.sandboxCommits"/> acción(es)
+                                <t t-if="this.state.sandboxChanges > this.state.sandboxCommits">
+                                    · <t t-out="this.state.sandboxChanges"/> reg. internos
+                                </t>
+                            </span>
+                        </div>
+
+                        <div t-if="!this.state.sandboxItems.length" class="text-center text-muted py-4">
+                            <i class="fa fa-flask fa-2x mb-2 opacity-50"/>
+                            <div class="fw-semibold">Aún no has hecho ningún cambio</div>
+                            <div class="small mt-1">
+                                Edita pedidos, contactos o productos con total libertad; aparecerán aquí al instante.
+                            </div>
+                        </div>
+
+                        <div t-else="" class="o_rewind_roadmap">
+                            <t t-foreach="this.state.sandboxItems" t-as="item" t-key="item.id">
+                                <div class="o_roadmap_node is-bookmark">
+                                    <div class="o_roadmap_rail">
+                                        <span class="o_roadmap_dot"/>
+                                        <span class="o_roadmap_line"/>
+                                    </div>
+                                    <div class="o_roadmap_card">
+                                        <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                                            <span class="o_roadmap_kicker mb-0">
+                                                <t t-out="item.model_label"/> · <t t-out="this.operationLabel(item.operation)"/>
+                                            </span>
+                                            <span class="small text-muted" t-out="this.formatTime(item.date_iso)"/>
+                                        </div>
+                                        <div class="o_roadmap_value" t-out="item.record_name"/>
+                                        <div t-if="item.diffs and item.diffs.length" class="o_systray_diffs mt-2">
+                                            <div
+                                                t-foreach="item.diffs"
+                                                t-as="d"
+                                                t-key="d_index"
+                                                class="o_systray_diff_line"
+                                            >
+                                                <span class="fw-semibold" t-out="d.label"/>:
+                                                <span class="o_systray_old" t-out="d.old"/>
+                                                <span class="mx-1 text-muted">→</span>
+                                                <span class="o_systray_new" t-out="d.new"/>
+                                            </div>
+                                        </div>
+                                        <details t-if="item.sub_changes and item.sub_changes.length" class="o_rewind_full_state mt-2">
+                                            <summary class="small text-muted">
+                                                +<t t-out="item.sub_changes.length"/> efecto(s) interno(s) asociado(s)
+                                            </summary>
+                                            <div class="mt-1 d-flex flex-column gap-1">
+                                                <div
+                                                    t-foreach="item.sub_changes"
+                                                    t-as="sc"
+                                                    t-key="sc.id"
+                                                    class="small text-muted"
+                                                >
+                                                    · <strong t-out="sc.model_label"/>: <t t-out="sc.record_name"/> (<t t-out="this.operationLabel(sc.operation)"/>)
+                                                </div>
+                                            </div>
+                                        </details>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="o_rewind_modal_footer d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-secondary"
+                            t-on-click="() => this.closeSandboxModal()"
+                        >
+                            Seguir probando
+                        </button>
+                        <div class="d-flex gap-2">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-primary"
+                                t-att-disabled="this.state.sandboxBusy"
+                                t-on-click="() => this.keepSandboxChanges()"
+                            >
+                                <i class="fa fa-check me-1"/>
+                                Guardar cambios
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-danger"
+                                t-att-disabled="this.state.sandboxBusy"
+                                t-on-click="() => this.discardSandboxAll()"
+                            >
+                                <i class="fa fa-undo me-1"/>
+                                <t t-if="this.state.sandboxBusy">Revirtiendo...</t>
+                                <t t-else="">Descartar todo</t>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

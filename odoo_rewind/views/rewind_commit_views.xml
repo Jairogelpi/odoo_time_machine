@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== COMMITS ===================== -->
+    <record id="view_rewind_commit_list" model="ir.ui.view">
+        <field name="name">rewind.commit.list</field>
+        <field name="model">rewind.commit</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-muted="state == 'reverted'" decoration-danger="integrity_status == 'tampered'">
+                <field name="create_date" string="Date"/>
+                <field name="commit_hash"/>
+                <field name="user_id"/>
+                <field name="origin" widget="badge"/>
+                <field name="checkpoint_label" optional="show"/>
+                <field name="summary"/>
+                <field name="change_count"/>
+                <field name="state" widget="badge" decoration-success="state == 'committed'" decoration-warning="state == 'partially_reverted'"/>
+                <field name="integrity_status" optional="hide"/>
+                <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+                <button name="action_open_restore_wizard" type="object" string="Safe Undo (Dry-Run)" icon="fa-undo"
+                        invisible="state == 'reverted'" groups="odoo_rewind.group_rewind_restorer"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rewind_commit_form" model="ir.ui.view">
+        <field name="name">rewind.commit.form</field>
+        <field name="model">rewind.commit</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_open_restore_wizard" type="object" string="Safe Restore (Dry-Run)"
+                            class="btn-primary" groups="odoo_rewind.group_rewind_restorer"/>
+                    <button name="action_verify_integrity" type="object" string="Verify Integrity Chain"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="commit_hash"/></h1>
+                        <h3><field name="summary"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="create_date" string="Date"/>
+                            <field name="origin"/>
+                            <field name="checkpoint_label" invisible="not checkpoint_label"/>
+                        </group>
+                        <group>
+                            <field name="reverts_commit_id" invisible="not reverts_commit_id"/>
+                            <field name="reverted_by_ids" widget="many2many_tags" invisible="not reverted_by_ids"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="integrity_status"/>
+                            <field name="chain_hash" groups="odoo_rewind.group_rewind_admin"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Changes" name="changes">
+                            <field name="change_ids">
+                                <list>
+                                    <field name="model_name"/>
+                                    <field name="res_id"/>
+                                    <field name="display_name_snapshot"/>
+                                    <field name="operation" widget="badge"/>
+                                    <field name="summary_text"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Recycle Bin Snapshots" name="trash" invisible="not trash_ids">
+                            <field name="trash_ids">
+                                <list>
+                                    <field name="root_model"/>
+                                    <field name="root_name"/>
+                                    <field name="child_count"/>
+                                    <field name="chatter_count"/>
+                                    <field name="attachment_count"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rewind_commit_search" model="ir.ui.view">
+        <field name="name">rewind.commit.search</field>
+        <field name="model">rewind.commit</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="commit_hash"/>
+                <field name="summary"/>
+                <field name="user_id"/>
+                <field name="checkpoint_label"/>
+                <filter name="f_ai" string="AI Agents" domain="[('origin', '=', 'ai_agent')]"/>
+                <filter name="f_import" string="Imports" domain="[('origin', '=', 'import')]"/>
+                <filter name="f_revert" string="Reverts" domain="[('origin', '=', 'revert')]"/>
+                <filter name="f_comp" string="Compensations" domain="[('origin', '=', 'compensation')]"/>
+                <filter name="f_bulk" string="Bulk &amp; AI Operations" domain="['|', ('change_count', '&gt;', 1), ('origin', 'in', ('import', 'ai_agent', 'automation', 'cron'))]"/>
+                <separator/>
+                <filter name="f_tampered" string="Tampered" domain="[('integrity_status', '=', 'tampered')]"/>
+                <group>
+                    <filter name="g_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="g_origin" string="Origin" context="{'group_by': 'origin'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

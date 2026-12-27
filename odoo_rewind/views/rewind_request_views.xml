@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_rewind_restore_request_list" model="ir.ui.view">
+        <field name="name">rewind.restore.request.list</field>
+        <field name="model">rewind.restore.request</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-warning="state == 'pending'" decoration-success="state == 'approved'" decoration-muted="state == 'rejected'">
+                <field name="create_date" string="Requested On"/>
+                <field name="requester_id"/>
+                <field name="target_name"/>
+                <field name="target_model" optional="show"/>
+                <field name="commit_id"/>
+                <field name="request_mode" widget="badge"/>
+                <field name="overall_risk" widget="badge" decoration-danger="overall_risk in ('blocked', 'compensation_required')" decoration-warning="overall_risk == 'warning'"/>
+                <field name="reason"/>
+                <field name="state" widget="badge"/>
+                <button name="action_approve_and_execute" type="object" string="Approve &amp; Execute" icon="fa-check"
+                        class="btn-primary" invisible="state != 'pending'" groups="odoo_rewind.group_rewind_admin"/>
+                <button name="action_reject" type="object" string="Reject" icon="fa-times"
+                        invisible="state != 'pending'" groups="odoo_rewind.group_rewind_admin"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rewind_restore_request_form" model="ir.ui.view">
+        <field name="name">rewind.restore.request.form</field>
+        <field name="model">rewind.restore.request</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_approve_and_execute" type="object" string="Approve &amp; Execute Restore"
+                            class="btn-primary" invisible="state != 'pending'" groups="odoo_rewind.group_rewind_admin"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            class="btn-secondary" invisible="state != 'pending'" groups="odoo_rewind.group_rewind_admin"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="requester_id"/>
+                            <field name="create_date" string="Requested On"/>
+                            <field name="request_mode" readonly="1"/>
+                            <field name="overall_risk"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="commit_id" readonly="1"/>
+                            <field name="target_model" readonly="1"/>
+                            <field name="target_name" readonly="1"/>
+                            <field name="reviewer_id" invisible="state == 'pending'"/>
+                            <field name="review_date" invisible="state == 'pending'"/>
+                            <field name="executed_commit_id" invisible="not executed_commit_id"/>
+                        </group>
+                    </group>
+                    <group string="Requester Reason">
+                        <field name="reason" nolabel="1" colspan="2" readonly="state != 'pending'"/>
+                    </group>
+                    <group string="PostgreSQL Savepoint Dry-Run Report">
+                        <field name="dry_run_summary" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Reviewer Note" invisible="state == 'pending' and not review_note">
+                        <field name="review_note" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_rewind_restore_request_search" model="ir.ui.view">
+        <field name="name">rewind.restore.request.search</field>
+        <field name="model">rewind.restore.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="target_name"/>
+                <field name="requester_id"/>
+                <filter name="f_pending" string="Pending Approval" domain="[('state', '=', 'pending')]"/>
+                <filter name="f_approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

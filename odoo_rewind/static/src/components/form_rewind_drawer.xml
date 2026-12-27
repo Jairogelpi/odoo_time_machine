@@ -1,0 +1,695 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Inject Rewind Pill + Field Inspector + Alt+Z shortcut directly into every tracked FormView header -->
+    <t t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="//CogMenu" position="after">
+            <RewindFormPill
+                t-if="!this.env.inDialog and this.model.root.resId"
+                resModel="this.props.resModel"
+                resId="this.model.root.resId"
+                recordState="this.model.root.data.state"
+                dirty="this.model.root.dirty"
+                onRewound="() => this.model.load()"
+            />
+        </xpath>
+    </t>
+
+    <t t-name="odoo_rewind.RewindFormPill">
+        <div t-if="this.state.tracked or this.state.isAiAgentForm" class="o_rewind_form_pill_wrap d-inline-flex align-items-center gap-1 ms-2">
+            <!-- Belay-Style Per-Agent Rollback Pill (on EVERY Odoo 20 native ai.agent form!) -->
+            <button
+                t-if="this.state.isAiAgentForm"
+                type="button"
+                class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1"
+                title="Belay Rollback: ver y deshacer los cambios ERP realizados por este agente IA"
+                t-on-click="() => this.openAgentBelayModal()"
+            >
+                <i class="fa fa-shield"/>
+                <span>Belay Rollback</span>
+                <span class="badge text-bg-light text-dark ms-1" t-out="this.state.agentActiveCount"/>
+            </button>
+
+            <!-- Main Alt+Z Time Machine Drawer Pill -->
+            <button
+                t-if="this.state.tracked"
+                type="button"
+                class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 o_rewind_pill_btn"
+                data-hotkey="z"
+                title="Abrir Time Machine lateral (Atajo: Alt+Z)"
+                t-on-click="() => this.toggleDrawer()"
+            >
+                <i class="fa fa-history"/>
+                <span>Historial</span>
+                <span class="badge text-bg-secondary ms-1" t-out="this.state.versionCount"/>
+            </button>
+
+            <!-- Google-Sheets-Style Field Micro-Inspector Toggle -->
+            <button
+                t-if="this.state.tracked and this.state.modifiedFieldCount > 0"
+                type="button"
+                t-attf-class="btn btn-sm d-inline-flex align-items-center gap-1 {{ this.state.inspectorActive ? 'btn-primary' : 'btn-outline-secondary' }}"
+                title="Ilumina en el formulario los campos que han cambiado para restaurar uno solo con un clic"
+                t-on-click="() => this.toggleFieldInspector()"
+            >
+                <i class="fa fa-crosshairs"/>
+                <span class="d-none d-xl-inline">Campos</span>
+                <span class="badge text-bg-light text-dark" t-out="this.state.modifiedFieldCount"/>
+            </button>
+
+            <!-- Belay-Style Per-Agent Centered Roadmap & Honest Saga Rollback Modal -->
+            <div
+                t-if="this.state.isAiAgentForm and this.state.agentLedgerOpen"
+                class="o_rewind_modal_overlay"
+                role="dialog"
+                aria-modal="true"
+                t-on-click.self="() => this.closeAgentBelayModal()"
+            >
+                <div class="o_rewind_modal_dialog">
+                    <div class="o_rewind_modal_content">
+                        <div class="o_rewind_modal_header d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="o_roadmap_bookmark_pill">
+                                        <i class="fa fa-shield me-1"/>Belay Agent Ledger
+                                    </span>
+                                    <h5 class="mb-0 fw-bold">Rollback de cambios de este Agente IA</h5>
+                                </div>
+                                <div class="small text-muted mt-1">
+                                    Ledger inmutable SHA-256 · Reversión Saga en orden inverso con reporte honesto (Belay §10) y 20 Guardrails ERP.
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                t-on-click="() => this.closeAgentBelayModal()"
+                            />
+                        </div>
+
+                        <div class="o_rewind_modal_body">
+                            <!-- Top Action Bar -->
+                            <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-primary"
+                                    t-att-disabled="this.state.busy or !this.state.agentActiveCount"
+                                    t-on-click="() => this.runAgentBelayRollback({ lastOnly: true, dryRun: false })"
+                                >
+                                    <i class="fa fa-undo me-1"/>Deshacer última acción
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-secondary"
+                                    t-att-disabled="this.state.busy or !this.state.agentActiveCount"
+                                    t-on-click="() => this.runAgentBelayRollback({ lastOnly: false, dryRun: true })"
+                                >
+                                    <i class="fa fa-flask me-1"/>Simular rollback completo (Dry-Run)
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-danger"
+                                    t-att-disabled="this.state.busy or !this.state.agentActiveCount"
+                                    t-on-click="() => this.runAgentBelayRollback({ lastOnly: false, dryRun: false })"
+                                >
+                                    <i class="fa fa-history me-1"/>Deshacer todo (<t t-out="this.state.agentActiveCount"/>)
+                                </button>
+                            </div>
+
+                            <!-- Belay §10 Honest 3-Bucket Report -->
+                            <div t-if="this.state.agentRollbackReport" class="o_rewind_blast_map mb-3" style="max-width: 560px; margin: 0 auto;">
+                                <div class="o_rewind_blast_grid">
+                                    <div class="o_rewind_blast_node">
+                                        <span class="o_blast_lbl">
+                                            <t t-if="this.state.agentRollbackReport.dry_run">1. Reversibles (Simulación)</t>
+                                            <t t-else="">1. Deshechos limpiamente</t>
+                                        </span>
+                                        <strong t-out="this.state.agentRollbackReport.undone.length"/>
+                                        <small>pasos en orden inverso</small>
+                                    </div>
+                                    <div class="o_rewind_blast_node">
+                                        <span class="o_blast_lbl">2. Protegidos por Guardrail</span>
+                                        <strong t-out="this.state.agentRollbackReport.guarded.length"/>
+                                        <small>facturas/stock irreversibles</small>
+                                    </div>
+                                    <div
+                                        t-attf-class="o_rewind_blast_node o_blast_verdict {{ this.state.agentRollbackReport.status === 'fully_rewound' ? 'is-safe' : (this.state.agentRollbackReport.status === 'partially_rewound' ? 'is-warn' : 'is-danger') }}"
+                                    >
+                                        <span class="o_blast_lbl">3. Veredicto Honesto (Belay §10)</span>
+                                        <strong>
+                                            <t t-if="this.state.agentRollbackReport.status === 'fully_rewound'">100 % Reversible / Rebobinado completo</t>
+                                            <t t-elif="this.state.agentRollbackReport.status === 'partially_rewound'">Rebobinado parcial (algunos pasos protegidos por Guardrail)</t>
+                                            <t t-elif="this.state.agentRollbackReport.status === 'blocked'">Bloqueado por Guardrail ERP (requiere compensación legal)</t>
+                                            <t t-else="">Sin operaciones pendientes de revertir</t>
+                                        </strong>
+                                        <small t-if="this.state.agentRollbackReport.guarded.length" t-out="this.state.agentRollbackReport.guarded[0].reason"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Centered Roadmap of Agent Tool Calls -->
+                            <div t-if="!this.state.agentLedgerItems.length" class="text-center text-muted py-4">
+                                <i class="fa fa-shield fa-2x mb-2 opacity-50"/>
+                                <div class="fw-semibold">Este agente aún no ha modificado registros ERP</div>
+                                <div class="small mt-1">
+                                    Cada vez que este agente ejecute una herramienta (crear, editar o borrar), aparecerá aquí lista para deshacer en 1 clic.
+                                </div>
+                            </div>
+
+                            <div t-else="" class="o_rewind_roadmap">
+                                <div
+                                    t-foreach="this.state.agentLedgerItems"
+                                    t-as="ait"
+                                    t-key="ait.commit_id"
+                                    t-attf-class="o_roadmap_node {{ ait.is_reverted ? '' : 'is-bookmark' }}"
+                                >
+                                    <div class="o_roadmap_rail">
+                                        <span class="o_roadmap_dot"/>
+                                        <span class="o_roadmap_line"/>
+                                    </div>
+                                    <div class="o_roadmap_card">
+                                        <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-1">
+                                            <span class="o_roadmap_kicker mb-0">
+                                                <span class="badge text-bg-secondary me-1" t-out="ait.tool_name"/>
+                                                <t t-out="ait.model_label"/> · <t t-out="ait.relTime"/>
+                                            </span>
+                                            <span t-if="ait.is_reverted" class="badge text-bg-secondary">Ya deshecho</span>
+                                            <span t-else="" class="o_roadmap_bookmark_pill">Activo</span>
+                                        </div>
+                                        <div class="o_roadmap_value" t-out="ait.record_name"/>
+                                        <div t-if="ait.diffs and ait.diffs.length" class="o_systray_diffs mt-2">
+                                            <div t-foreach="ait.diffs" t-as="d" t-key="d_index" class="o_systray_diff_line">
+                                                <span class="fw-semibold" t-out="d.label"/>:
+                                                <span class="o_systray_old" t-out="d.old"/>
+                                                <span class="mx-1 text-muted">→</span>
+                                                <span class="o_systray_new" t-out="d.new"/>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-2 mt-2">
+                                            <button
+                                                t-if="ait.model_name and ait.res_id and ait.operation !== 'unlink'"
+                                                type="button"
+                                                class="btn btn-sm btn-secondary py-0 px-2"
+                                                t-on-click="() => this.openTargetFromBelay(ait.model_name, ait.res_id)"
+                                            >
+                                                Abrir registro
+                                            </button>
+                                            <button
+                                                t-if="!ait.is_reverted"
+                                                type="button"
+                                                class="btn btn-sm btn-primary py-0 px-2"
+                                                t-att-disabled="this.state.busy"
+                                                t-on-click="() => this.runAgentBelayRollback({ commitId: ait.commit_id, dryRun: false })"
+                                            >
+                                                <i class="fa fa-undo me-1"/>Deshacer esta acción
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="o_rewind_modal_footer d-flex justify-content-between align-items-center">
+                            <span class="small text-muted">
+                                Belay Policy §7 activa: ningún agente IA puede auto-aprobar solicitudes.
+                            </span>
+                            <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.closeAgentBelayModal()">
+                                Cerrar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Native Odoo 20 Centered Modal for Apple-Style Field Roadmap -->
+            <div
+                t-if="this.state.inspectorActive"
+                class="o_rewind_modal_overlay"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Historial por campo"
+                t-on-click.self="() => this.disableFieldInspector()"
+            >
+                <div class="modal-dialog modal-dialog-centered modal-lg o_rewind_modal_dialog">
+                    <div class="modal-content o_rewind_modal_content">
+                        <header class="modal-header o_rewind_modal_header">
+                            <div>
+                                <h4 class="modal-title mb-0">Evolución por campo</h4>
+                                <small class="text-muted">
+                                    El valor en verde es el activo ahora mismo. Pulsa «Restaurar» en cualquier punto para volver solo en ese campo.
+                                </small>
+                            </div>
+                            <button type="button" class="btn-close" aria-label="Cerrar" t-on-click="() => this.disableFieldInspector()"/>
+                        </header>
+
+                        <main class="modal-body o_rewind_modal_body">
+                            <!-- Clean Search & Date Range Filter Bar -->
+                            <div class="o_rewind_filter_bar mb-3">
+                                <div class="o_filter_search">
+                                    <i class="fa fa-search o_filter_icon"/>
+                                    <input
+                                        type="text"
+                                        class="form-control form-control-sm"
+                                        placeholder="Buscar campo, valor o usuario..."
+                                        t-model="this.fieldSearch"
+                                    />
+                                </div>
+                                <div class="o_filter_dates">
+                                    <input
+                                        type="date"
+                                        class="form-control form-control-sm"
+                                        title="Desde fecha"
+                                        t-model="this.fieldDateFrom"
+                                    />
+                                    <span class="text-muted small">–</span>
+                                    <input
+                                        type="date"
+                                        class="form-control form-control-sm"
+                                        title="Hasta fecha"
+                                        t-model="this.fieldDateTo"
+                                    />
+                                    <button
+                                        t-if="this.hasFieldFilters"
+                                        type="button"
+                                        class="btn btn-sm btn-link text-decoration-none px-2"
+                                        t-on-click="() => this.clearFieldFilters()"
+                                    >
+                                        Limpiar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Centered Segmented Field Switcher -->
+                            <div class="o_rewind_field_chips justify-content-center mb-4">
+                                <button
+                                    t-foreach="this.filteredFieldChips"
+                                    t-as="fh"
+                                    t-key="fh.field"
+                                    type="button"
+                                    t-attf-class="o_rewind_chip_btn {{ this.state.selectedFieldCard?.field === fh.field ? 'is-active' : '' }}"
+                                    t-on-click="() => this.selectInspectorField(fh.field)"
+                                >
+                                    <i t-if="fh.is_child" class="fa fa-list-ul me-1 opacity-75"/>
+                                    <t t-out="fh.label"/>
+                                </button>
+                                <span t-if="!this.filteredFieldChips.length" class="small text-muted">
+                                    Ningún campo coincide con el filtro.
+                                </span>
+                            </div>
+
+                            <!-- Subtle Summary Banner Showing Current Value in Odoo -->
+                            <div t-if="this.state.selectedFieldCard" class="o_rewind_current_banner mb-4">
+                                <span class="o_banner_label">
+                                    Valor actual en <strong t-out="this.state.selectedFieldCard.label"/>:
+                                </span>
+                                <span class="o_banner_value" t-out="this.state.selectedFieldCard.current_display || '(vacío)'"/>
+                            </div>
+
+                            <!-- Guardrail Banner with 1-Click Legal Compensation (if blocked on single-field restore) -->
+                            <div
+                                t-if="this.state.fieldGuardrail"
+                                class="o_rewind_blast_node o_blast_verdict is-danger mb-3"
+                                style="max-width: 560px; margin: 0 auto;"
+                            >
+                                <span class="o_blast_lbl">Protegido por Guardrail ERP</span>
+                                <strong t-out="this.state.fieldGuardrail.message"/>
+                                <div t-if="this.state.fieldGuardrail.comp" class="mt-2">
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-danger"
+                                        t-att-disabled="this.state.busy"
+                                        t-on-click="() => this.executeLegalCompensation(this.state.fieldGuardrail.comp)"
+                                    >
+                                        <i t-attf-class="fa {{ this.state.fieldGuardrail.comp.icon }} me-1"/>
+                                        <t t-out="this.state.fieldGuardrail.comp.label"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Centered Apple-Style Vertical Roadmap (Active Chosen Node Illuminated in Green!) -->
+                            <div t-if="this.state.selectedFieldCard" class="o_rewind_roadmap">
+                                <div t-if="!this.filteredMilestones.length" class="text-center text-muted small py-3">
+                                    No hay hitos en este rango de fechas o búsqueda.
+                                </div>
+                                <div
+                                    t-foreach="this.filteredMilestones"
+                                    t-as="ms"
+                                    t-key="ms.key"
+                                    t-attf-class="o_roadmap_node {{ ms.isCurrent ? 'is-current' : '' }}"
+                                    t-attf-style="animation-delay: {{ ms_index * 45 }}ms;"
+                                >
+                                    <div class="o_roadmap_rail">
+                                        <span class="o_roadmap_dot"/>
+                                        <span class="o_roadmap_line"/>
+                                    </div>
+                                    <div class="o_roadmap_card">
+                                        <div class="d-flex justify-content-between align-items-center gap-3">
+                                            <div class="min-w-0">
+                                                <div class="o_roadmap_kicker" t-out="ms.meta"/>
+                                                <div class="o_roadmap_value" t-out="ms.display"/>
+                                                <div class="o_roadmap_impact text-muted">
+                                                    <t t-if="ms.isCurrent">
+                                                        Este es el valor que tiene guardado Odoo ahora mismo.
+                                                    </t>
+                                                    <t t-else="">
+                                                        Cambiará solo este campo: <strong t-out="this.state.selectedFieldCard.current_display || '(vacío)'"/> → <strong t-out="ms.display"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                            <span t-if="ms.isCurrent" class="o_roadmap_active_pill flex-shrink-0">
+                                                <i class="fa fa-check-circle me-1"/>
+                                                Activo ahora
+                                            </span>
+                                            <button
+                                                t-else=""
+                                                type="button"
+                                                class="btn btn-sm btn-primary flex-shrink-0 px-3"
+                                                t-att-disabled="this.state.busy"
+                                                t-on-click="() => this.revertSingleFieldTo(this.state.selectedFieldCard.field, ms.val, ms.display)"
+                                            >
+                                                Restaurar
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+
+                        <footer class="modal-footer o_rewind_modal_footer">
+                            <span class="small text-muted me-auto">
+                                Ningún otro campo ni línea del documento se verá afectado.
+                            </span>
+                            <button type="button" class="btn btn-secondary" t-on-click="() => this.disableFieldInspector()">
+                                Cerrar
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Native Odoo 20 Centered Modal for Apple-Style Version History Roadmap (Alt+Z) -->
+            <div
+                t-if="this.state.drawerOpen"
+                class="o_rewind_modal_overlay"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Historial de versiones"
+                t-on-click.self="() => this.closeDrawer()"
+            >
+                <div class="modal-dialog modal-dialog-centered modal-lg o_rewind_modal_dialog">
+                    <div class="modal-content o_rewind_modal_content">
+                        <header class="modal-header o_rewind_modal_header">
+                            <div>
+                                <h4 class="modal-title mb-0">Historial de versiones</h4>
+                                <small class="text-muted">
+                                    Haz clic en cualquier hito del roadmap para ver qué cambió, simular el impacto o volver atrás (Alt+Z).
+                                </small>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-secondary"
+                                    title="Abrir Certificado Forense de Auditoría sellado con SHA-256 listo para imprimir o guardar en PDF"
+                                    t-on-click="() => this.openForensicCertificate()"
+                                >
+                                    <i class="fa fa-certificate me-1"/>
+                                    Certificado
+                                </button>
+                                <button type="button" class="btn-close" aria-label="Cerrar" t-on-click="() => this.closeDrawer()"/>
+                            </div>
+                        </header>
+
+                        <main class="modal-body o_rewind_modal_body">
+                            <!-- Clean Search, Date Range & Bookmarks Filter Bar -->
+                            <div class="o_rewind_filter_bar mb-3">
+                                <div class="o_filter_search">
+                                    <i class="fa fa-search o_filter_icon"/>
+                                    <input
+                                        type="text"
+                                        class="form-control form-control-sm"
+                                        placeholder="Buscar campo, valor, persona o versión..."
+                                        t-model="this.historySearch"
+                                    />
+                                </div>
+                                <div class="o_filter_dates">
+                                    <input
+                                        type="date"
+                                        class="form-control form-control-sm"
+                                        title="Desde fecha"
+                                        t-model="this.historyDateFrom"
+                                    />
+                                    <span class="text-muted small">–</span>
+                                    <input
+                                        type="date"
+                                        class="form-control form-control-sm"
+                                        title="Hasta fecha"
+                                        t-model="this.historyDateTo"
+                                    />
+                                    <button
+                                        type="button"
+                                        t-attf-class="btn btn-sm {{ this.historyBookmarksOnly() ? 'btn-primary' : 'btn-secondary' }}"
+                                        title="Mostrar solo Puntos Seguros"
+                                        t-on-click="() => this.toggleBookmarksOnly()"
+                                    >
+                                        <i class="fa fa-bookmark"/>
+                                    </button>
+                                    <button
+                                        t-if="this.hasHistoryFilters"
+                                        type="button"
+                                        class="btn btn-sm btn-link text-decoration-none px-2"
+                                        t-on-click="() => this.clearHistoryFilters()"
+                                    >
+                                        Limpiar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Clean Centered Safe Point Bookmark Bar -->
+                            <div class="o_rewind_current_banner mb-4">
+                                <div class="input-group input-group-sm">
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        placeholder="Guardar punto seguro (ej. Antes de negociar descuento)"
+                                        t-model="this.bookmarkInput"
+                                    />
+                                    <button
+                                        type="button"
+                                        class="btn btn-primary"
+                                        t-att-disabled="this.state.busy"
+                                        t-on-click="() => this.saveNamedBookmark()"
+                                    >
+                                        <i class="fa fa-bookmark me-1"/>
+                                        Guardar punto
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div t-if="this.state.loading" class="text-center text-muted py-4">
+                                Reconstruyendo línea temporal...
+                            </div>
+                            <div t-elif="!this.state.commits.length" class="text-center text-muted py-4">
+                                Aún no hay versiones registradas para este documento.
+                            </div>
+
+                            <!-- Centered Apple-Style Vertical Version Roadmap -->
+                            <div t-else="" class="o_rewind_roadmap">
+                                <div t-if="!this.filteredCommitsNewestFirst.length" class="text-center text-muted small py-3">
+                                    Ninguna versión coincide con tu búsqueda o rango de fechas.
+                                </div>
+                                <div
+                                    t-foreach="this.filteredCommitsNewestFirst"
+                                    t-as="vc"
+                                    t-key="vc.commit_id"
+                                    t-attf-class="o_roadmap_node {{ vc.is_bookmark ? 'is-bookmark' : '' }} {{ vc.isSelected ? 'is-selected' : '' }}"
+                                    t-attf-style="animation-delay: {{ vc_index * 45 }}ms;"
+                                >
+                                    <div class="o_roadmap_rail">
+                                        <span class="o_roadmap_dot"/>
+                                        <span class="o_roadmap_line"/>
+                                    </div>
+                                    <div
+                                        class="o_roadmap_card"
+                                        style="cursor: pointer;"
+                                        t-on-click="() => this.selectSliderIndex(vc.origIdx)"
+                                    >
+                                        <div class="d-flex justify-content-between align-items-start gap-2">
+                                            <div class="min-w-0">
+                                                <div class="o_roadmap_kicker">
+                                                    <span t-if="vc.is_bookmark" class="o_roadmap_bookmark_pill me-2">
+                                                        <i class="fa fa-bookmark me-1"/>
+                                                        Punto seguro
+                                                    </span>
+                                                    <span t-if="vc.isLatest" class="badge text-bg-secondary me-1">Actual</span>
+                                                    <strong class="me-1" t-out="vc.vLabel"/>
+                                                    · <t t-out="vc.user_name"/> · <t t-out="vc.relative_time"/>
+                                                </div>
+                                                <div class="o_roadmap_value" t-out="vc.humanStory"/>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-secondary flex-shrink-0"
+                                                t-on-click.stop="() => this.selectSliderIndex(vc.origIdx)"
+                                            >
+                                                <t t-if="vc.isSelected">Ocultar</t>
+                                                <t t-else="">Ver detalle</t>
+                                            </button>
+                                        </div>
+
+                                        <!-- Compact inline diffs preview (always visible for selected node) -->
+                                        <div t-if="vc.isSelected" class="mt-3 pt-2 border-top" t-on-click.stop="">
+                                            <!-- Diffs -->
+                                            <div t-if="!vc.is_bookmark and vc.entries.length" class="mb-3">
+                                                <div t-foreach="vc.entries" t-as="ent" t-key="ent.id" class="mb-2 small">
+                                                    <div class="fw-semibold mb-1">
+                                                        <t t-out="ent.display_name"/>
+                                                        <span class="badge text-bg-secondary ms-1" t-out="ent.operation"/>
+                                                    </div>
+                                                    <div t-if="ent.fieldDiffs.length">
+                                                        <div t-foreach="ent.fieldDiffs" t-as="fd" t-key="fd.field" class="mb-1">
+                                                            <span class="text-muted me-1"><t t-out="fd.label"/>:</span>
+                                                            <del t-if="fd.oldDisplay" class="o_diff_old me-1" t-out="fd.oldDisplay"/>
+                                                            <ins class="o_diff_new" t-out="fd.newDisplay || '(vacío)'"/>
+                                                        </div>
+                                                    </div>
+                                                    <div t-else="" class="text-muted" t-out="ent.summary"/>
+                                                </div>
+                                            </div>
+
+                                            <!-- Ordered Full-State Preview (what will be restored or cloned) -->
+                                            <details t-if="this.state.snapshot" class="o_rewind_full_state mb-3">
+                                                <summary class="small fw-semibold">
+                                                    <i class="fa fa-eye me-1"/>
+                                                    Ver datos completos en <t t-out="vc.vLabel"/> (cabecera y líneas que se clonarán/restaurarán)
+                                                </summary>
+                                                <div class="mt-2">
+                                                    <div t-if="this.state.snapshot.header_fields.length" class="table-responsive mb-2">
+                                                        <table class="table table-sm small mb-0">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Campo</th>
+                                                                    <th>Valor en <t t-out="vc.vLabel"/></th>
+                                                                    <th>Ahora</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr
+                                                                    t-foreach="this.state.snapshot.header_fields"
+                                                                    t-as="hf"
+                                                                    t-key="hf.field"
+                                                                    t-att-class="hf.changed_since ? 'fw-semibold' : 'text-muted'"
+                                                                >
+                                                                    <td t-out="hf.label"/>
+                                                                    <td t-out="hf.historical_display || '(vacío)'"/>
+                                                                    <td t-out="hf.current_display || '(vacío)'"/>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div t-if="this.state.snapshot.children.length" class="small">
+                                                        <div class="fw-semibold text-muted mb-1">
+                                                            Líneas en <t t-out="vc.vLabel"/> (<t t-out="this.state.snapshot.children.length"/>):
+                                                        </div>
+                                                        <ul class="mb-0 ps-3">
+                                                            <li
+                                                                t-foreach="this.state.snapshot.children"
+                                                                t-as="ch"
+                                                                t-key="ch.res_id"
+                                                                t-out="ch.display_name"
+                                                            />
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </details>
+
+                                            <!-- 3-Block Blast-Radius Map (when Dry-Run simulated) -->
+                                            <div t-if="this.state.dryRun and this.blastRadiusTrafficLight" class="o_rewind_blast_map mb-3">
+                                                <div class="o_rewind_blast_grid">
+                                                    <div class="o_rewind_blast_node">
+                                                        <span class="o_blast_lbl">1. Documento</span>
+                                                        <strong><t t-out="this.state.dryRun.will_modify"/> registro(s)</strong>
+                                                        <small>vuelven a <t t-out="vc.vLabel"/></small>
+                                                    </div>
+                                                    <div class="o_rewind_blast_node">
+                                                        <span class="o_blast_lbl">2. Líneas y enlaces</span>
+                                                        <strong>+<t t-out="this.state.dryRun.will_create"/> / -<t t-out="this.state.dryRun.will_delete"/></strong>
+                                                        <small>líneas recreadas o limpiadas</small>
+                                                    </div>
+                                                    <div t-attf-class="o_rewind_blast_node o_blast_verdict {{ this.blastRadiusTrafficLight.cls }}">
+                                                        <span class="o_blast_lbl">3. Contabilidad y Stock</span>
+                                                        <strong t-out="this.blastRadiusTrafficLight.title"/>
+                                                        <small t-out="this.blastRadiusTrafficLight.detail"/>
+                                                        <div t-if="this.legalCompensation" class="mt-2">
+                                                            <button
+                                                                type="button"
+                                                                class="btn btn-sm btn-danger"
+                                                                t-att-disabled="this.state.busy"
+                                                                t-on-click="() => this.executeLegalCompensation()"
+                                                            >
+                                                                <i t-attf-class="fa {{ this.legalCompensation.icon }} me-1"/>
+                                                                <t t-out="this.legalCompensation.label"/>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Action Buttons for this Milestone -->
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <button
+                                                    t-if="!vc.isLatest"
+                                                    type="button"
+                                                    class="btn btn-sm btn-primary"
+                                                    t-att-disabled="this.state.busy or this.isRestoreBlocked"
+                                                    t-att-title="this.isRestoreBlocked ? 'Bloqueado por Guardrail ERP: usa la compensación legal o clona como borrador' : ''"
+                                                    t-on-click="() => this.executeRewindHere()"
+                                                >
+                                                    <i class="fa fa-undo me-1"/>
+                                                    Restaurar a <t t-out="vc.vLabel"/>
+                                                </button>
+                                                <button
+                                                    t-if="!vc.isLatest"
+                                                    type="button"
+                                                    class="btn btn-sm btn-secondary"
+                                                    t-att-disabled="this.state.busy"
+                                                    t-on-click="() => this.runDryRun()"
+                                                >
+                                                    Simular impacto
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-secondary"
+                                                    t-att-disabled="this.state.busy"
+                                                    t-on-click="() => this.cloneAsNewDraft()"
+                                                >
+                                                    Clonar como nuevo borrador
+                                                </button>
+                                                <button
+                                                    t-if="!vc.isLatest"
+                                                    type="button"
+                                                    class="btn btn-sm btn-outline-secondary"
+                                                    t-att-disabled="this.state.busy"
+                                                    t-on-click="() => this.requestManagerApproval()"
+                                                >
+                                                    Pedir aprobación
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+
+                        <footer class="modal-footer o_rewind_modal_footer">
+                            <span class="small text-muted me-auto">
+                                <t t-out="this.state.commits.length"/> versión(es) selladas con cadena SHA-256.
+                            </span>
+                            <button type="button" class="btn btn-secondary" t-on-click="() => this.closeDrawer()">
+                                Cerrar
+                            </button>
+                        </footer>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

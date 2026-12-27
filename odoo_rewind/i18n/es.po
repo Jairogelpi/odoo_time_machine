@@ -1,0 +1,127 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#   * odoo_rewind
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 10:00+0000\n"
+"PO-Revision-Date: 2026-12-16 10:00+0000\n"
+"Last-Translator: Rewind for Odoo\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_root
+msgid "Rewind"
+msgstr "Rewind"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_recovery_home
+msgid "Centro de Recuperación"
+msgstr "Centro de Recuperación"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_demo_studio
+msgid "Interactive Demo Lab"
+msgstr "Laboratorio de Demo Interactivo"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_timeline
+msgid "Timeline"
+msgstr "Línea de Tiempo"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_commits
+msgid "Commits"
+msgstr "Operaciones (Commits)"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_bulk_undo
+msgid "Bulk Undo & AI Runs"
+msgstr "Deshacer Masivo e IA"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_trash
+msgid "Recycle Bin"
+msgstr "Papelera Relacional"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_requests
+msgid "Approval Requests"
+msgstr "Solicitudes de Aprobación"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_ask
+msgid "Ask the History"
+msgstr "Consultar al Historial"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_security
+msgid "Security"
+msgstr "Seguridad"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_alert_events
+msgid "Security Alerts"
+msgstr "Alertas de Seguridad"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_verify
+msgid "Verify Integrity Chain"
+msgstr "Verificar Cadena SHA-256"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_config_root
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_config
+msgid "Tracked Models"
+msgstr "Modelos Rastreados"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_auto_discover
+msgid "Auto-Configure ERP Models"
+msgstr "Auto-Configurar Modelos ERP"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_alert_rules
+msgid "Alert Rules"
+msgstr "Reglas de Alerta"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_commit
+msgid "Rewind Transaction Commit"
+msgstr "Operación Rewind (Commit)"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_change
+msgid "Rewind Field Change"
+msgstr "Cambio de Campo Rewind"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_trash
+msgid "Rewind Relational Recycle Bin"
+msgstr "Papelera Relacional Rewind"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_sandbox_session
+msgid "Rewind Live What-If Sandbox Session"
+msgstr "Sesión de Modo Prueba en Vivo Rewind"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_restore_request
+msgid "Rewind Restore Approval Request"
+msgstr "Solicitud de Aprobación de Restauración"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_model_config
+msgid "Rewind Tracked Model Configuration"
+msgstr "Configuración de Modelos Rastreados"

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Rewind for Odoo 20 — Arquitectura Técnica (Edición Final · 8/8 Verificado)</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm 18mm; }
+  :root {
+    --ink: #141A23;
+    --muted: #4E5B6B;
+    --border: #D7DFE8;
+    --surface: #F6F8FB;
+    --brand: #714B67;
+    --teal: #017E84;
+    --green: #16A34A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 9.8pt;
+    line-height: 1.52;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cover {
+    min-height: 252mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    padding: 8mm 0;
+  }
+  .cover-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 14px;
+  }
+  .cover-brand { display: flex; align-items: center; gap: 12px; }
+  .cover-brand img { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border); }
+  .eyebrow { font-size: 8.2pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+  .cover-main { margin: 22mm 0 auto; }
+  .cover-main h1 { font-size: 26pt; line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px 0; }
+  .cover-lead { font-size: 11.4pt; color: var(--muted); max-width: 154mm; margin: 0 0 22px 0; }
+  .toc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 6px;
+    padding: 14px 18px;
+  }
+  .toc-box h3 { margin: 0 0 8px 0; font-size: 8.8pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); }
+  .toc-box ol { margin: 0; padding-left: 18px; font-size: 9.2pt; }
+  .toc-box li { margin-bottom: 4px; }
+  .cover-foot {
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.3pt;
+    color: var(--muted);
+  }
+  h2 {
+    font-size: 14pt;
+    letter-spacing: -0.02em;
+    margin: 18px 0 8px 0;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--teal);
+    page-break-after: avoid;
+  }
+  h3 { font-size: 10.6pt; margin: 12px 0 5px 0; page-break-after: avoid; }
+  p { margin: 0 0 8px 0; }
+  ul { margin: 0 0 9px 0; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 8.4pt;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.5px 4px;
+    border-radius: 3px;
+  }
+  .page-break { page-break-before: always; }
+  .diagram-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 10px 0 14px;
+    break-inside: avoid;
+  }
+  .diagram-cap { font-size: 8.2pt; color: var(--muted); margin-top: 6px; text-align: center; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px 0; font-size: 8.6pt; }
+  th {
+    text-align: left;
+    background: var(--surface);
+    border-bottom: 1.5px solid var(--border);
+    padding: 6px 8px;
+    font-size: 7.8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  td { border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: top; }
+  tr { break-inside: avoid; }
+  .adr {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 10px 0;
+    break-inside: avoid;
+  }
+  .adr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+  .adr-id { font-family: "Cascadia Code", Consolas, monospace; font-size: 8pt; font-weight: 700; color: var(--brand); }
+  .adr p { font-size: 8.9pt; margin: 0 0 4px 0; }
+  .adr p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="cover-top">
+      <div class="cover-brand">
+        <img src="../odoo_rewind/static/description/icon.png" alt="Rewind logo" />
+        <div>
+          <div class="eyebrow">Arquitectura Técnica · Documento Progresivo</div>
+          <strong>Rewind for Odoo 20 (<code>odoo_rewind</code>)</strong>
+        </div>
+      </div>
+      <div style="text-align:right; font-size:8.4pt; color:#4E5B6B;">
+        Edición Final Completa (8/8 puntos verificados)<br/>Odoo 20.0+e · PostgreSQL 17 · 46/46 tests OK
+      </div>
+    </div>
+
+    <div class="cover-main">
+      <h1>Ingeniería del Punto 1: Captura Universal, Modales Roadmap, Clonado y Certificado Forense</h1>
+      <p class="cover-lead">
+        Explicación paso a paso únicamente de las piezas de código que intervienen en el
+        <strong>Punto 1</strong> de nuestras pruebas en vivo sobre <code>prueba_real</code>, los diagramas
+        de flujo exactos y el porqué técnico de cada decisión tomada durante la validación.
+      </p>
+
+      <div class="toc-box">
+        <h3>Piezas documentadas en esta entrega</h3>
+        <ol>
+          <li>Diagrama de flujo del Punto 1 (Formulario Owl 3 → Controlador → Motor → PostgreSQL)</li>
+          <li>Mapa exacto de archivos que participan en el Punto 1</li>
+          <li>Decisiones técnicas del Punto 1 (ADR-1.1 a ADR-1.6)</li>
+          <li><strong>Capítulo 2 (Punto 2):</strong> Capa 1 Nivel Modelo (Lista/Kanban), Papelera pre-CASCADE y ADRs 2.1 a 2.3</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <span>Rewind for Odoo 20 · Arquitectura Técnica (Edición Final)</span>
+    <span>Se amplía tras cada punto verificado en prueba_real</span>
+  </div>
+</section>
+
+<h2>1. Diagrama de Flujo del Punto 1</h2>
+<p>
+  Este diagrama muestra exactamente qué módulos intervienen cuando un usuario edita un formulario,
+  abre <strong>Campos</strong> o <strong>Historial (Alt+Z)</strong>, clona una versión como borrador o
+  descarga el <strong>Certificado Forense</strong>.
+</p>
+
+<div class="diagram-box">
+  <svg viewBox="0 0 760 225" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, Segoe UI, sans-serif;">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#4E5B6B"/>
+      </marker>
+    </defs>
+
+    <!-- Row 1: UI -->
+    <rect x="18" y="14" width="210" height="58" rx="8" fill="#F4EFF3" stroke="#714B67" stroke-width="1.5"/>
+    <text x="30" y="34" font-size="10" font-weight="700" fill="#714B67">form_rewind_drawer.js / .xml</text>
+    <text x="30" y="50" font-size="8.6" fill="#141A23">Píldoras Historial + Campos</text>
+    <text x="30" y="63" font-size="8.3" fill="#4E5B6B">Escucha dirty (true→false) y state</text>
+
+    <rect x="268" y="14" width="215" height="58" rx="8" fill="#EEF6F7" stroke="#017E84" stroke-width="1.5"/>
+    <text x="280" y="34" font-size="10" font-weight="700" fill="#017E84">controllers/main.py</text>
+    <text x="280" y="50" font-size="8.6" fill="#141A23">/form_pill_meta · /field_histories</text>
+    <text x="280" y="63" font-size="8.3" fill="#4E5B6B">/timeline · /clone_draft · /forensic</text>
+
+    <rect x="522" y="14" width="220" height="58" rx="8" fill="#EDF3FF" stroke="#0F52BA" stroke-width="1.5"/>
+    <text x="534" y="34" font-size="10" font-weight="700" fill="#0F52BA">rewind_engine.py &amp; forensic.py</text>
+    <text x="534" y="50" font-size="8.6" fill="#141A23">get_record_field_histories (padre+hijos)</text>
+    <text x="534" y="63" font-size="8.3" fill="#4E5B6B">clone_version_as_draft · Savepoint</text>
+
+    <!-- Row 2: Hooks & Storage -->
+    <rect x="18" y="108" width="210" height="58" rx="8" fill="#ECFDF3" stroke="#16A34A" stroke-width="1.5"/>
+    <text x="30" y="128" font-size="10" font-weight="700" fill="#16A34A">rewind_hooks.py + config.py</text>
+    <text x="30" y="144" font-size="8.6" fill="#141A23">BaseModel.write/create (universal)</text>
+    <text x="30" y="157" font-size="8.3" fill="#4E5B6B">_register_hook() + caché env.cr</text>
+
+    <rect x="268" y="108" width="474" height="58" rx="8" fill="#F6F8FB" stroke="#4E5B6B" stroke-width="1.4"/>
+    <text x="280" y="128" font-size="10" font-weight="700" fill="#141A23">Almacenamiento: rewind.commit (SHA-256) · rewind.change · rewind.identity.map</text>
+    <text x="280" y="144" font-size="8.6" fill="#141A23">Vincula padre e hijos (parent_model, parent_res_id) y colapsa deltas netos en la misma transacción</text>
+    <text x="280" y="157" font-size="8.3" fill="#4E5B6B">Variables SCSS nativas ($o-view-background-color, $o-gray-100, $o-brand-odoo) → Light &amp; Dark Mode sólido</text>
+
+    <!-- Arrows -->
+    <line x1="228" y1="43" x2="266" y2="43" stroke="#4E5B6B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="483" y1="43" x2="520" y2="43" stroke="#4E5B6B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="632" y1="72" x2="632" y2="106" stroke="#4E5B6B" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="228" y1="137" x2="266" y2="137" stroke="#16A34A" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Footer bar -->
+    <rect x="18" y="184" width="724" height="28" rx="6" fill="#141A23"/>
+    <text x="380" y="202" font-size="9.2" font-weight="600" text-anchor="middle" fill="#FFFFFF">PostgreSQL 17 · SAVEPOINT nativo para Dry-Run · ACL check_access() sin sudo() sobre el modelo destino</text>
+  </svg>
+  <div class="diagram-cap">Diagrama 1. Flujo real de las piezas de código ejercitadas durante el Punto 1.</div>
+</div>
+
+<h2>2. Qué parte del código hace cada cosa (Punto 1)</h2>
+<table>
+  <thead>
+    <tr><th style="width:30%;">Archivo</th><th>Qué hace exactamente en el Punto 1</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>models/rewind_config.py</code></td><td>Auto-detecta y protege los modelos ERP en <code>_register_hook()</code> al terminar de cargar cualquier app nueva. Cachea el mapa de modelos rastreados en <code>env.cr._rewind_config_map</code> (O(1) y seguro con múltiples workers).</td></tr>
+    <tr><td><code>models/rewind_hooks.py</code></td><td>Intercepta <code>BaseModel.create/write</code> de forma 100 % universal y guarda cada delta en <code>rewind.change</code> enlazando líneas hijas a su cabecera (<code>parent_model</code>, <code>parent_res_id</code>).</td></tr>
+    <tr><td><code>models/rewind_commit.py</code></td><td>Agrupa los cambios de una transacción en un commit sellado con SHA-256 y expone <code>rewind_checkpoint()</code> (sellando la cadena solo si la transacción termina sin excepciones).</td></tr>
+    <tr><td><code>models/rewind_engine.py</code></td><td>Implementa <code>get_record_field_histories()</code> (cabecera + líneas editables, filtrando totales calculados), <code>revert_single_field()</code>, <code>reconstruct_state_at()</code> (datos completos en <code>Vx</code>), <code>dry_run_revert()</code> (SAVEPOINT) y <code>clone_version_as_draft()</code> (con soporte de registros legacy vía <code>copy_data()</code> + líneas base).</td></tr>
+    <tr><td><code>models/rewind_forensic.py</code></td><td>Genera el Certificado Forense HTML/PDF con formato de Roadmap centrado, tabla de metadatos y doble sello criptográfico SHA-256.</td></tr>
+    <tr><td><code>controllers/main.py</code></td><td>Expone <code>/form_pill_meta</code> (con paridad 1:1 respecto a <code>get_record_field_histories</code>), <code>/field_histories</code>, <code>/revert_single_field</code>, <code>/timeline</code>, <code>/snapshot_at</code>, <code>/bookmark</code>, <code>/clone_draft</code> y <code>/forensic/certificate/&lt;model&gt;/&lt;id&gt;</code>.</td></tr>
+    <tr><td><code>static/src/components/form_rewind_drawer.js/.xml</code></td><td>Inyecta las píldoras <code>Historial</code> y <code>Campos</code> en <code>FormController</code>, actualiza contadores al pasar <code>dirty: true → false</code>, y renderiza ambos modales centrados con buscador instantáneo, rango de fechas y Roadmap estilo Apple.</td></tr>
+    <tr><td><code>static/src/scss/rewind.scss</code></td><td>Estilos nativos con variables SCSS compiladas de Odoo 20 (<code>$o-view-background-color</code>, <code>$o-gray-100</code>, <code>$o-gray-300</code>, <code>$o-brand-odoo</code>) + animaciones de 200 ms con soporte <code>prefers-reduced-motion</code>.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="page-break">3. Por qué se tomó cada decisión técnica (ADRs del Punto 1)</h2>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-1.1 · Auto-protección en <code>_register_hook()</code> + caché por cursor</strong><span class="adr-id">UNIVERSALIDAD</span></div>
+  <p><strong>Problema real detectado:</strong> al instalar <code>sale_management</code> junto con <code>odoo_rewind</code>, <code>post_init_hook</code> corrió antes de cargar Ventas y dejó <code>sale.order</code> sin activar.</p>
+  <p><strong>Por qué esta solución:</strong> <code>_register_hook()</code> se ejecuta cuando TODOS los módulos han terminado de cargar y solo añade modelos que no tengan ninguna fila (con <code>active_test=False</code>, respetando si un admin desactivó alguno). La caché en <code>env.cr</code> elimina desincronizaciones entre workers HTTP.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-1.2 · Detección de guardado por transición <code>dirty: true → false</code> + <code>state</code></strong><span class="adr-id">REACTIVIDAD</span></div>
+  <p><strong>Problema real detectado:</strong> usar <code>write_date</code> fallaba en vistas XML como <code>sale.order</code> donde <code>write_date</code> no está declarado en el formulario.</p>
+  <p><strong>Por qué esta solución:</strong> <code>model.root.dirty</code> existe en el 100 % de los formularios de Odoo 20; detectar su paso de <code>true</code> a <code>false</code> (más cambios de <code>state</code>) actualiza <code>Historial</code> y <code>Campos</code> al instante en cualquier modelo.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-1.3 · Campos editables de cabecera + líneas <code>One2many</code> con paridad 1:1</strong><span class="adr-id">EXACTITUD</span></div>
+  <p><strong>Problema real detectado:</strong> en Odoo 20, <code>product_uom_qty</code> y <code>price_unit</code> son campos <code>compute</code> con <code>readonly=False</code>; filtrar por <code>compute and not inverse</code> los ocultaba por error.</p>
+  <p><strong>Por qué esta solución:</strong> se mantiene <code>compute and not inverse and readonly</code>, se excluyen explícitamente solo totales calculados (<code>margin</code>, <code>amount_total</code>…) y <code>/form_pill_meta</code> cuenta directamente el resultado de <code>get_record_field_histories()</code> para garantizar paridad exacta entre el número del botón y las píldoras.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-1.4 · Clonar registros legacy desde <code>copy_data()</code> + líneas base</strong><span class="adr-id">ROBUSTEZ</span></div>
+  <p><strong>Problema real detectado:</strong> clonar un pedido creado antes de activar Rewind fallaba por <code>partner_id = NULL</code> o se clonaba sin sus líneas base no modificadas.</p>
+  <p><strong>Por qué esta solución:</strong> <code>clone_version_as_draft()</code> inicializa el borrador con <code>copy_data()</code> del registro vivo, superpone encima el estado histórico reconstruido de <code>Vx</code> y clona las líneas base <code>ondelete='cascade'</code> excluyendo cualquier línea creada después de <code>Vx</code>.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-1.5 · Variables SCSS compiladas nativas de Odoo 20 (Light + Dark Mode)</strong><span class="adr-id">DISEÑO</span></div>
+  <p><strong>Problema real detectado:</strong> usar CSS <code>var(--o-view-background-color)</code> dejaba los modales transparentes en el Modo Oscuro de Odoo 20 porque Odoo compila sus temas en tiempo de SCSS.</p>
+  <p><strong>Por qué esta solución:</strong> usar directamente <code>$o-view-background-color</code>, <code>$o-gray-100</code>, <code>$o-gray-300</code> y <code>$o-brand-odoo</code> garantiza fondos 100 % sólidos e idénticos a los modales nativos de Odoo 20 en ambos temas.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-1.6 · Roadmap centrado con verde solo en el valor activo de <code>Campos</code> y plegado en <code>Historial</code></strong><span class="adr-id">UX</span></div>
+  <p><strong>Por qué:</strong> en <code>Campos</code>, iluminar en verde esmeralda el hito elegido (sin botón Restaurar) y refrescar el modal en vivo al restaurar hace evidente qué valor tiene Odoo en cada instante. En <code>Historial</code>, abrir todos los hitos plegados en tono neutro con buscador, rango de fechas y vista ordenada de datos completos evita sobrecarga visual en historiales de años.</p>
+</div>
+
+<h2 class="page-break">4. Capítulo 2 (Punto 2): Capa 1 Nivel Modelo y Papelera Pre-CASCADE</h2>
+<p>
+  Piezas de código que entran en juego al borrar un documento con líneas hijas (<code>ON DELETE CASCADE</code>)
+  y recuperarlo desde el botón universal <strong>Historial</strong> de cualquier vista Lista o Kanban:
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:32%;">Archivo</th><th>Qué hace exactamente en el Punto 2</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>models/rewind_hooks.py</code> (<code>RewindMailThreadHook</code>)</td><td>Intercepta <code>mail.thread.unlink()</code> <strong>antes</strong> de que Odoo borre <code>mail.message</code> y <code>ir.attachment</code>, deduplicando por transacción en <code>env.cr._rewind_captured</code>.</td></tr>
+    <tr><td><code>models/rewind_trash.py</code></td><td>Captura recursivamente el subgrafo pre-<code>ON DELETE CASCADE</code> (cabecera, hijos <code>One2many</code>, <code>Many2many</code>, Chatter y <code>ir.attachment.raw</code>), escanea claves foráneas entrantes que PostgreSQL pondrá en <code>NULL</code> y las reconecta al nuevo ID al restaurar (aplicando <code>check_access('create')</code> sin <code>sudo()</code>).</td></tr>
+    <tr><td><code>models/rewind_identity.py</code></td><td>Registra el vínculo <code>old_res_id ↔ new_res_id</code> en <code>rewind.identity.map</code> para unir el historial previo al registro restaurado.</td></tr>
+    <tr><td><code>controllers/main.py</code></td><td>Expone <code>/odoo_rewind/model_pill_meta</code> (conteo de borrados del modelo) y <code>/odoo_rewind/model_history</code> (actividad agregada del modelo + papelera filtrada a <code>root_model</code>).</td></tr>
+    <tr><td><code>static/src/components/model_rewind_button.js/.xml</code></td><td>Extiende <code>web.ListView</code> y <code>web.KanbanView</code> (slot <code>control-panel-buttons</code>) inyectando el botón universal <code>Historial</code> con badge rojo reactivo (escucha <code>recordCount</code> y <code>rewind:record-deleted</code>) y el modal centrado con pestañas <em>Actividad</em> y <em>Papelera</em>.</td></tr>
+  </tbody>
+</table>
+
+<h3>Decisiones técnicas del Punto 2</h3>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-2.1 · Capa 1 permanente en Lista y Kanban en lugar de Toast temporal de 12 s</strong><span class="adr-id">ACCESIBILIDAD</span></div>
+  <p><strong>Por qué:</strong> un aviso flotante de 12 segundos solo sirve si el usuario detecta el error al instante y añade ruido visual. Un botón permanente <code>Historial</code> con contador rojo en todas las vistas <code>ListView</code> y <code>KanbanView</code> permite deshacer o recuperar borrados hoy o dentro de un mes sin salir de la app.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-2.2 · Pre-captura en <code>MailThread.unlink()</code> antes de <code>BaseModel.unlink()</code></strong><span class="adr-id">INTEGRIDAD</span></div>
+  <p><strong>Por qué:</strong> en Odoo 20, <code>MailThread.unlink()</code> elimina los mensajes del Chatter y adjuntos antes de invocar <code>super().unlink()</code>. Adelantar la captura a <code>MailThread.unlink()</code> es lo único que garantiza recuperar notas y adjuntos completos junto al pedido.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-2.3 · Reactividad instantánea del badge rojo sin recargar la página</strong><span class="adr-id">UX EN VIVO</span></div>
+  <p><strong>Por qué:</strong> <code>RewindModelHistoryBtn</code> observa tanto el evento global <code>rewind:record-deleted</code> (emitido en <code>ORM.prototype.call</code>) como la prop reactiva <code>recordCount="this.model.root.records.length"</code>, actualizando el contador rojo en el mismo instante del borrado.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-2.4 · Registro dinámico en subclases Owl 3 vía <code>patch(Ctrl.prototype.setup)</code></strong><span class="adr-id">ODOO 20 OWL</span></div>
+  <p><strong>Problema real detectado:</strong> subclases de Odoo 20 como <code>DashboardListController</code> copian <code>ListController.components</code> al cargarse antes de que nuestro módulo extienda el controlador base, provocando <code>OwlError: Cannot find the definition of component</code>.</p>
+  <p><strong>Por qué esta solución:</strong> parchear <code>setup()</code> en <code>ListController</code>, <code>KanbanController</code> y <code>FormController</code> inyecta el componente en <code>this.constructor.components</code> antes del primer render de cualquier subclase oficial o de terceros.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-2.5 · Inspección completa de snapshots eliminados sin RPC adicional</strong><span class="adr-id">PAPELERA UX</span></div>
+  <p><strong>Por qué:</strong> <code>/odoo_rewind/model_history</code> pre-extrae de <code>snapshot_json</code> la cabecera legible, líneas hijas, Chatter, adjuntos y el historial previo del registro borrado, permitiendo desplegarlo al instante con <strong>Ver todo</strong> antes de pulsar <strong>Recuperar</strong>.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-2.6 · Codificación semántica de color en Roadmaps</strong><span class="adr-id">DISEÑO</span></div>
+  <p><strong>Por qué:</strong> cada color tiene un único significado: <strong>verde esmeralda (<code>#16A34A</code>)</strong> para el valor activo en <code>Campos</code>, <strong>ámbar dorado (<code>#D97706</code>)</strong> para Puntos Seguros creados por el usuario, y <strong>neutro plegado</strong> para versiones automáticas en <code>Historial</code>.</p>
+</div>
+
+<h2 class="page-break">5. Capítulo 3 (Punto 3): Modo Prueba en Vivo (What-If Sandbox) y Systray Buscable</h2>
+<p>
+  Componentes responsables de aislar sesiones temporales de prueba sobre producción, revertirlas en
+  bloque de forma segura y ofrecer un visor global buscable y desplegable en la barra superior de Odoo 20:
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:32%;">Archivo</th><th>Qué hace exactamente en el Punto 3</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>models/rewind_sandbox.py</code></td><td>Gestiona sesiones <code>rewind.sandbox.session</code> (<code>active</code> / <code>kept</code> / <code>discarded</code>) con caché O(1) por cursor (<code>env.cr._rewind_sandbox_cache</code>, segura en multi-worker). Agrupa el estado por <strong>acción humana</strong> (1 commit = 1 tarjeta), priorizando el registro de negocio sobre efectos secundarios de stock y ejecutando <code>action_discard_all()</code> en orden inverso pasando por Guardrails ERP.</td></tr>
+    <tr><td><code>models/rewind_engine.py</code> y <code>rewind_trash.py</code></td><td>Aplican <code>FORBIDDEN_WRITE_FIELDS_BY_MODEL</code> (<code>stock.move.product_qty</code>, <code>stock.move.line.quantity_product_uom</code>) para evitar <code>UserError</code> en campos con <code>inverse</code> de bloqueo al revertir pedidos con movimientos de almacén.</td></tr>
+    <tr><td><code>static/src/components/floating_undo_bar.js/.xml</code></td><td>Intercepta <code>ORM.prototype.call</code> en <code>web_save</code>, <code>write</code>, <code>create</code>, <code>unlink</code> y métodos <code>action_*</code>/<code>button_*</code> para refrescar al instante la píldora flotante nativa (<code>Modo Prueba · N acción(es)</code>) y su modal centrado con Roadmap.</td></tr>
+    <tr><td><code>controllers/main.py</code> y <code>rewind_systray.js/.xml</code></td><td>Exponen <code>/odoo_rewind/systray_feed</code> enriquecido (hasta 30 commits con modelo humano, diffs <code>old → new</code> y lista completa de sub-cambios) + buscador instantáneo compatible con Owl 3 (<code>t-att-value</code> + <code>t-on-input</code>), chips de filtro y tarjetas desplegables.</td></tr>
+  </tbody>
+</table>
+
+<h3>Decisiones técnicas del Punto 3</h3>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-3.1 · Interceptación de <code>web_save</code> en Odoo 20 para reactividad del Sandbox</strong><span class="adr-id">ODOO 20 RPC</span></div>
+  <p><strong>Problema real detectado:</strong> en Odoo 20 los formularios guardan vía <code>web_save</code> (no <code>write</code>/<code>create</code>), dejando el contador del Sandbox sin actualizar al guardar.</p>
+  <p><strong>Por qué esta solución:</strong> emitir <code>rewind:sandbox-ping</code> ante <code>web_save</code>, <code>write</code>, <code>create</code>, <code>unlink</code>, <code>action_*</code> y <code>button_*</code> garantiza sincronización inmediata en el 100 % de las vistas.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-3.2 · Protección frente a campos con <code>inverse</code> trampa (<code>stock.move.product_qty</code>)</strong><span class="adr-id">INTEGRIDAD ERP</span></div>
+  <p><strong>Problema real detectado:</strong> al descartar cambios sobre un pedido confirmado con albarán, <code>stock.move._set_product_qty()</code> lanza un <code>UserError</code> si cualquier motor intenta escribir <code>product_qty</code> en lugar de <code>product_uom_qty</code>.</p>
+  <p><strong>Por qué esta solución:</strong> filtrar <code>FORBIDDEN_WRITE_FIELDS_BY_MODEL</code> tanto en <code>plan_revert()</code> como en <code>action_restore_snapshot()</code> permite revertir limpiamente operaciones que dispararon movimientos de almacén en cascada.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-3.3 · Agrupación por acción humana en el Sandbox (cero ruido técnico)</strong><span class="adr-id">UX CLARA</span></div>
+  <p><strong>Problema real detectado:</strong> un solo guardado en un pedido con albarán genera 4–5 cambios internos en <code>stock.move</code>, confundiendo al usuario al ver «7 cambios» cuando solo tocó 2 pantallas.</p>
+  <p><strong>Por qué esta solución:</strong> el Sandbox cuenta y muestra <strong>1 tarjeta por acción humana (commit)</strong> priorizando el registro de negocio y plegando los efectos internos bajo <em>«+N efectos internos asociados»</em>.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-3.4 · Inputs Owl 3 sobre <code>proxy()</code> sin <code>t-model</code></strong><span class="adr-id">ODOO 20 OWL</span></div>
+  <p><strong>Problema real detectado:</strong> Owl 3 restringe <code>t-model</code> exclusivamente a <code>signal()</code> y lanza <code>OwlError</code> si se apunta a una propiedad de <code>proxy()</code>.</p>
+  <p><strong>Por qué esta solución:</strong> enlazar explícitamente <code>t-att-value</code> + <code>t-on-input</code> en componentes basados en <code>proxy()</code> elimina incompatibilidades en tiempo de compilación de plantillas.</p>
+</div>
+
+<h2 class="page-break">6. Capítulo 4 (Punto 4): Centro de Recuperación y Rollback por Incidente</h2>
+<p>
+  Arquitectura de la pantalla de entrada orientada a negocio y del motor de recuperación masiva por
+  ventana temporal, usuario u origen (UI, Importación Excel, Agente IA/MCP):
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:32%;">Archivo</th><th>Qué hace exactamente en el Punto 4</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>static/src/components/recovery_home.js/.xml</code></td><td>Acción cliente Owl 3 (<code>odoo_rewind.recovery_home</code>) con diseño nativo Light/Dark de 3 tarjetas grandes, selector temporal de incidentes, previsualización de impacto en vivo e interruptor <em>Modo técnico / Auditoría</em>.</td></tr>
+    <tr><td><code>controllers/main.py</code></td><td>Expone <code>/odoo_rewind/recovery/home</code> (feed inicial), <code>/odoo_rewind/incident/preview</code> (análisis agregado por ventana temporal, usuario y origen) y <code>/odoo_rewind/incident/undo</code> (ejecución segura en orden cronológico inverso).</td></tr>
+    <tr><td><code>models/rewind_engine.py</code></td><td>Evalúa cada commit del incidente con <code>plan_revert()</code>, separa automáticamente operaciones seguras de operaciones protegidas por Guardrails ERP y ejecuta la reversión respetando estrictamente los ACLs del usuario.</td></tr>
+  </tbody>
+</table>
+
+<h3>Decisiones técnicas del Punto 4</h3>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-4.1 · Divulgación progresiva: 3 tarjetas humanas + interruptor Técnico/Auditoría</strong><span class="adr-id">DISEÑO</span></div>
+  <p><strong>Por qué:</strong> un usuario de negocio nunca busca un hash SHA-256; piensa en «mi último error», «algo borrado» o «lo que rompió una importación hoy». Esconder las vistas técnicas tras un toggle reduce la fricción de adopción sin perder potencia para auditores.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-4.2 · Reversión de incidentes en orden inverso estricto con barrera de Guardrails</strong><span class="adr-id">SEGURIDAD ERP</span></div>
+  <p><strong>Por qué:</strong> revertir del commit más reciente al más antiguo evita conflictos de estado encadenados, y pasar cada commit por <code>rewind.guardrail.service</code> garantiza que un rollback masivo nunca rompa facturas publicadas ni movimientos de stock ya entregados.</p>
+</div>
+
+<h2 class="page-break">7. Capítulo 5 (Punto 5): Cerebro de Guardrails ERP y Compensación Legal en 1 clic</h2>
+<p>
+  Arquitectura de la capa de protección fiscal/legal y ejecución de compensaciones oficiales de Odoo 20
+  directamente desde los modales de <strong>Historial</strong> y <strong>Campos</strong>:
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:32%;">Archivo</th><th>Qué hace exactamente en el Punto 5</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>models/rewind_guardrail.py</code></td><td>Registro extensible <code>RewindGuardrailRegistry</code> con 15 guardrails especializados de Odoo 20 + guardrail universal por <code>inalterable_hash</code>/<code>posted_before</code>. Ejecuta 6 compensaciones legales oficiales (<code>account_move_reversal</code>, <code>stock_return_picking</code> con preservación de lotes, <code>account_payment_cancel</code>, <code>mrp_unbuild</code>, <code>pos_order_refund</code>, <code>hr_payslip_refund</code>) encapsuladas en commits con <code>origin='compensation'</code>.</td></tr>
+    <tr><td><code>controllers/main.py</code></td><td>Expone <code>/odoo_rewind/compensate</code> (ejecución directa en 1 clic devolviendo la acción de ventana de Odoo) y <code>/odoo_rewind/guardrail_check</code> (evaluación en vivo para bloqueos desde <code>Campos</code>).</td></tr>
+    <tr><td><code>static/src/components/form_rewind_drawer.js/.xml</code></td><td>Ejecuta el <em>Dry-Run</em> automáticamente en paralelo al abrir <em>Ver detalle</em>, deshabilita <em>Restaurar a Vx</em> si hay bloqueo y renderiza el botón de compensación legal correspondiente tanto en <strong>Historial</strong> como en <strong>Campos</strong>.</td></tr>
+  </tbody>
+</table>
+
+<h3>Decisiones técnicas del Punto 5</h3>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-5.1 · Dry-Run automático al desplegar cualquier versión histórica</strong><span class="adr-id">UX PROACTIVA</span></div>
+  <p><strong>Problema real detectado:</strong> exigir pulsar primero <em>Simular impacto</em> hacía que el usuario pulsara directamente <em>Restaurar</em> sobre una factura publicada, recibiendo solo un toast de error sin el botón de Nota de Crédito.</p>
+  <p><strong>Por qué esta solución:</strong> lanzar <code>point_in_time(dry_run=True)</code> en paralelo al pulsar <em>Ver detalle</em> (y también en <code>Campos</code> cuando un campo está protegido) muestra de inmediato la salida legal correcta en 1 clic.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-5.2 · Registro desacoplado de Guardrails + Compensaciones con auditoría SHA-256</strong><span class="adr-id">EXTENSIBILIDAD</span></div>
+  <p><strong>Por qué:</strong> usar un registro declarativo por modelo permite proteger 20 módulos Enterprise hoy y cualquier módulo custom mediante <code>rewind.model.config</code>, manteniendo cada Nota de Crédito o Devolución sellada en la cadena criptográfica bajo <code>origin='compensation'</code>.</p>
+</div>
+
+<h2 class="page-break">8. Capítulo 6 (Punto 6): Guardrails de Almacén, Lotes/Series y Cobertura Enterprise (20 Modelos)</h2>
+<p>
+  Verificación en vivo sobre <code>WH/OUT/00002</code> (<code>Done</code>) → generación automática de
+  <code>WH/IN/00001</code> (<code>assigned</code>, <code>return_id = 2</code>) y expansión del registro
+  de Guardrails hasta 20 modelos transaccionales de Odoo 20 Enterprise:
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:32%;">Archivo</th><th>Qué hace exactamente en el Punto 6</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>models/rewind_guardrail.py</code></td><td>Ejecuta <code>stock_return_picking</code> vía <code>picking.action_return()</code> + <code>action_return_all()</code> + <code>action_confirm()</code> + <code>_preserve_return_lots()</code> (reconstruyendo las <code>stock.move.line</code> con los <code>lot_id</code> exactos del albarán original). Incorpora los 5 guardrails Enterprise adicionales: <code>stock.landed.cost</code>, <code>stock.valuation.layer</code>, <code>account.asset</code>, <code>account.analytic.line</code> y <code>hr.leave</code> (total: 20).</td></tr>
+  </tbody>
+</table>
+
+<h3>Decisiones técnicas del Punto 6</h3>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-6.1 · Preservación explícita de <code>lot_id</code> en devoluciones de almacén</strong><span class="adr-id">TRAZABILIDAD</span></div>
+  <p><strong>Por qué:</strong> una devolución genérica de Odoo crea líneas sin lote asignado hasta la validación manual. Replicar automáticamente los <code>lot_id</code> y cantidades exactas del albarán original garantiza trazabilidad 1:1 sin error humano.</p>
+</div>
+
+<h2 class="page-break">9. Capítulo 7 (Punto 7): Salud ERP, AI Auto-Airbag y Safe Studio Config Snapshots</h2>
+<p>
+  Componentes de gobierno técnico y prevención de incidentes de configuración para partners y administradores:
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:32%;">Archivo</th><th>Qué hace exactamente en el Punto 7</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>models/rewind_health.py</code></td><td>Calcula la puntuación 0–100 de recuperabilidad (cobertura Core ERP 70 %, cadena SHA-256 15 %, cron de retención 5 %, AI Auto-Airbag 10 %) y escanea dinámicamente el registro de Odoo buscando modelos no rastreados con hijos <code>ondelete='cascade'</code> para blindarlos en 1 clic.</td></tr>
+    <tr><td><code>models/rewind_ai_airbag.py</code></td><td>Envuelve automáticamente <code>ir.actions.server._ai_tool_run</code> (Odoo 20 AI/MCP) creando checkpoints etiquetados con <code>origin='ai_agent'</code> antes de cualquier escritura ejecutada por un agente de IA.</td></tr>
+    <tr><td><code>models/rewind_config_snapshot.py</code></td><td>Serializa y restaura de forma aislada metadatos de configuración (<code>ir.ui.view</code>, <code>ir.rule</code>, <code>ir.model.access</code>, <code>ir.actions.server</code>, <code>base.automation</code>, <code>account.tax</code>) sin alterar datos transaccionales de negocio.</td></tr>
+    <tr><td><code>static/src/components/recovery_home.xml/.js</code></td><td>Integra la tarjeta de Salud ERP (con badge <code>flex-shrink-0</code> sin recortes) y el lanzador en 1 clic de Fotos de Configuración únicamente cuando el interruptor <em>Modo técnico / Auditoría</em> está activo.</td></tr>
+  </tbody>
+</table>
+
+<h3>Decisiones técnicas del Punto 7</h3>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-7.1 · Separación estricta entre Snapshot de Configuración y Datos Transaccionales</strong><span class="adr-id">SAFE STUDIO</span></div>
+  <p><strong>Por qué:</strong> restaurar un backup completo de PostgreSQL tras un error en Odoo Studio destruye horas de pedidos y facturas. Aislar los metadatos de configuración en <code>rewind.config.snapshot</code> permite deshacer cambios de Studio/reglas/impuestos en segundos con cero pérdida de negocio.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-7.2 · Diagnóstico determinista de «Base Sana vs. No Sana» (4 vectores ponderados)</strong><span class="adr-id">OBSERVABILIDAD</span></div>
+  <p><strong>Por qué:</strong> la nota 0–100 no es decorativa; pondera 4 fallos reales de producción: <strong>Cobertura Core ERP (70 %)</strong> si se archiva un modelo crítico o se instala una app nueva sin rastreo; <strong>Integridad SHA-256 (15 %)</strong> ante alteraciones SQL fuera de Odoo; <strong>AI Auto-Airbag (10 %)</strong> para agentes IA/MCP; y <strong>Cron de retención (5 %)</strong> contra crecimiento descontrolado. Los umbrales <code>≥90</code> (verde), <code>70–89</code> (ámbar) y <code>&lt;70</code> (rojo) permiten remediar desviaciones en 1 clic con <code>protect_discovered_models()</code>.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-7.3 · Jerarquía operativa del Centro de Recuperación (<code>recovery_home</code>)</strong><span class="adr-id">UX OPERATIVA</span></div>
+  <p><strong>Problema real detectado:</strong> al activar el Modo técnico, la barra de accesos y la tarjeta de Salud ERP empujaban hacia abajo las 3 tarjetas principales, y «Tus últimos cambios» no mostraba el diff ni permitía buscar, filtrar Puntos Seguros o abrir el registro.</p>
+  <p><strong>Por qué esta solución:</strong> las 3 tarjetas numeradas y su panel de trabajo (con buscador instantáneo, selector <em>Recientes / ★ Puntos Seguros</em>, diffs <code>old → new</code>, botón <code>Abrir</code> y banner contextual de Aprobaciones pendientes solo cuando <code>pending_requests &gt; 0</code>) ocupan siempre el primer plano, situando el Panel Técnico y de Auditoría debajo en una sección dedicada.</p>
+</div>
+
+<h2 class="page-break">10. Capítulo 8 (Punto 8): Interactive Demo Lab y Certificación de la Suite (46 / 46 Tests)</h2>
+<p>
+  Cierre arquitectónico con el laboratorio interactivo de 7 escenarios ERP y la verificación automatizada
+  completa sobre Odoo 20.0 Enterprise (PostgreSQL 17, Owl 3, Python 3.12):
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:32%;">Archivo</th><th>Rol en el Punto 8 y Certificación</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>models/rewind_demo.py</code> y <code>static/src/components/demo_studio.js/.xml</code></td><td>Orquestan los 7 escenarios ERP interactivos paso a paso (borrado pre-CASCADE, Guardrail contable, Guardrail de almacén con lotes, ACL anti-escalada, Maker-Checker, clonado de borradores y cadena SHA-256) con telemetría en tiempo real.</td></tr>
+    <tr><td><code>tests/test_rewind_*.py</code> y <code>run_tests.ps1</code></td><td>Suite automatizada completa ejecutada sobre base de pruebas dedicada (<code>rewind_test</code>): <strong>46 / 46 tests superados (0 fallos, 0 errores, 21.551 consultas verificadas)</strong> cubriendo ORM hooks, papelera relacional, 20 Guardrails ERP, Sandbox, Safe Studio, Salud ERP, AI Auto-Airbag y Certificados Forenses SHA-256.</td></tr>
+  </tbody>
+</table>
+
+<h2 class="page-break">11. Capítulo 9: Maker-Checker, Chatter Reversible y Belay Rollback por Agente IA</h2>
+<p>
+  Arquitectura de las tres capas finales verificadas en vivo sobre <code>prueba_real</code>:
+</p>
+
+<table>
+  <thead>
+    <tr><th style="width:32%;">Archivo</th><th>Qué hace exactamente</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>models/rewind_request.py</code></td><td>Implementa el flujo <strong>Maker-Checker</strong> (<code>submit_request()</code> → <code>action_approve_and_execute()</code>) y aplica estructuralmente la <strong>Política Belay §7</strong> (impide que cualquier contexto <code>rewind_in_ai_tool=True</code> apruebe su propia solicitud).</td></tr>
+    <tr><td><code>static/src/components/chatter_rewind_strip.js/.xml</code></td><td>Extiende <code>mail.Chatter</code> (<code>@mail/chatter/web_portal_project/chatter</code>) inyectando la tira compacta reversible <code>RewindChatterStrip</code> con los últimos 3 cambios y reversión directa en 1 clic.</td></tr>
+    <tr><td><code>models/rewind_commit.py</code> y <code>models/rewind_ai_airbag.py</code></td><td>Atribuyen automáticamente cada llamada de herramienta IA en <code>ir.actions.server._ai_tool_run</code> con <code>ai_agent_id</code>, <code>ai_agent_name</code>, <code>ai_session_id</code> y <code>ai_tool_name</code>, generando un ledger append-only por agente sin poner ningún LLM en la ruta de seguridad.</td></tr>
+    <tr><td><code>models/rewind_ai.py</code> y <code>form_rewind_drawer.js/.xml</code></td><td>Exponen <strong>7 herramientas nativas de Odoo 20 AI/MCP</strong> en la skill <code>Rewind — Time Machine &amp; Safe Restore</code>, conectan <code>ask_history()</code> a <code>ai.session._get_direct_response()</code> (OpenRouter BYOK o cualquier proveedor configurado) y añaden el botón y modal <strong>Belay Rollback (N)</strong> dentro de cualquier vista formulario <code>ai.agent</code> con reversión Saga en orden inverso y reporte honesto en 3 bloques (Belay §10: <code>undone</code>, <code>guarded</code>, <code>skipped</code>).</td></tr>
+  </tbody>
+</table>
+
+<h3>Decisiones técnicas clave (Belay MCP × Odoo 20)</h3>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-8.1 · Reporte honesto en 3 bloques (Belay §10) + No-auto-aprobación estructural (Belay §7)</strong><span class="adr-id">AI SAFETY</span></div>
+  <p><strong>Por qué:</strong> un agente IA nunca debe reportar «todo revertido» si un Guardrail ERP bloqueó una factura publicada o albarán entregado, ni puede aprobar sus propias solicitudes. Separar explícitamente <code>undone</code>, <code>guarded</code> y <code>skipped</code> y bloquear <code>rewind_in_ai_tool</code> en <code>action_approve_and_execute()</code> hace determinista toda la ruta de seguridad.</p>
+</div>
+
+<div class="adr">
+  <div class="adr-head"><strong>ADR-8.2 · Parámetros directos requeridos en herramientas IA de Odoo 20 (<code>safe_eval</code> sin <code>locals()</code>)</strong><span class="adr-id">ODOO 20 AI</span></div>
+  <p><strong>Problema real detectado:</strong> al invocar <code>rewind_belay_rollback_agent</code> desde <code>deepseek/deepseek-v4-flash</code>, el sandbox <code>safe_eval</code> de Odoo 20 rechazó <code>locals().get(...)</code> con <code>NameError: name 'locals' is not defined</code>.</p>
+  <p><strong>Por qué esta solución:</strong> declarar <code>agent_id</code>, <code>last_only</code> y <code>dry_run</code> como parámetros requeridos en el esquema JSON de <code>ir.actions.server</code> hace que Odoo 20 los inyecte como variables de primer nivel en <code>safe_eval</code>, permitiendo que cualquier agente (estándar o custom) ejecute su propio rollback de <code>create</code>, <code>write</code> y <code>unlink</code> a la primera.</p>
+</div>
+
+</body>
+</html>

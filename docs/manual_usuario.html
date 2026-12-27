@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Rewind for Odoo 20 — Manual de Usuario (Edición Final · 8/8 Verificado)</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 20mm 18mm; }
+  :root {
+    --ink: #181C24;
+    --muted: #525D6D;
+    --border: #DCE1E8;
+    --surface: #F7F8FA;
+    --brand: #714B67;
+    --teal: #017E84;
+    --green: #16A34A;
+    --green-soft: #ECFDF3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.54;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cover {
+    min-height: 252mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    padding: 8mm 0;
+  }
+  .cover-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 14px;
+  }
+  .cover-brand { display: flex; align-items: center; gap: 12px; }
+  .cover-brand img { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--border); }
+  .cover-tag { font-size: 8.4pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+  .cover-main { margin: 22mm 0 auto; }
+  .cover-main h1 { font-size: 27pt; line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px 0; }
+  .cover-lead { font-size: 11.5pt; color: var(--muted); max-width: 152mm; margin: 0 0 22px 0; }
+  .status-box {
+    background: var(--green-soft);
+    border: 1px solid rgba(22, 163, 74, 0.35);
+    border-left: 3px solid var(--green);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 9.4pt;
+    margin-bottom: 18px;
+  }
+  .toc-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand);
+    border-radius: 6px;
+    padding: 14px 18px;
+  }
+  .toc-box h3 { margin: 0 0 8px 0; font-size: 8.8pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); }
+  .toc-box ol { margin: 0; padding-left: 18px; font-size: 9.4pt; }
+  .toc-box li { margin-bottom: 4px; }
+  .cover-foot {
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.4pt;
+    color: var(--muted);
+  }
+  h2 {
+    font-size: 14.5pt;
+    letter-spacing: -0.02em;
+    margin: 20px 0 8px 0;
+    padding-bottom: 5px;
+    border-bottom: 1.5px solid var(--brand);
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11pt; margin: 14px 0 6px 0; page-break-after: avoid; }
+  p { margin: 0 0 9px 0; }
+  ul, ol { margin: 0 0 10px 0; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  code {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 8.6pt;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  kbd {
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 8.4pt;
+    background: #FFFFFF;
+    border: 1px solid #B8C2CC;
+    border-bottom-width: 2px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .page-break { page-break-before: always; }
+  figure { margin: 12px 0 14px 0; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--border); border-radius: 6px; display: block; }
+  figcaption { font-size: 8.4pt; color: var(--muted); margin-top: 5px; }
+  .callout {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0 12px 0;
+    font-size: 9.4pt;
+    break-inside: avoid;
+  }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="cover-top">
+      <div class="cover-brand">
+        <img src="../odoo_rewind/static/description/icon.png" alt="Rewind logo" />
+        <div>
+          <div class="cover-tag">Manual de Usuario · Documento Progresivo</div>
+          <strong>Rewind for Odoo 20 Enterprise</strong>
+        </div>
+      </div>
+      <div style="text-align:right; font-size:8.4pt; color:#525D6D;">
+        Edición Final Completa (8/8 puntos verificados)<br/>Base: <code>prueba_real</code> · 46/46 tests OK
+      </div>
+    </div>
+
+    <div class="cover-main">
+      <h1>Guía Práctica: Trabajo Diario en un Formulario</h1>
+      <p class="cover-lead">
+        Instrucciones claras para cualquier usuario de Odoo sobre cómo revisar cambios de un registro,
+        restaurar un único campo, guardar puntos seguros, clonar versiones antiguas como borrador y
+        emitir un Certificado Forense de auditoría.
+      </p>
+
+      <div class="status-box">
+        <strong>Alcance verificado en esta entrega:</strong> este manual recoge únicamente las funciones ya
+        probadas en vivo sobre Odoo 20 Enterprise (<strong>Puntos 1 y 2</strong>). Se irá ampliando capítulo a
+        capítulo conforme validemos los puntos 3 a 8.
+      </div>
+
+      <div class="toc-box">
+        <h3>Secciones incluidas en esta entrega</h3>
+        <ol>
+          <li>Botones integrados en cualquier formulario de Odoo (<code>Historial</code> y <code>Campos</code>)</li>
+          <li>Evolución por campo (<code>Campos</code>): Roadmap centrado, buscador y restauración individual</li>
+          <li>Historial de versiones (<kbd>Alt+Z</kbd>): Puntos Seguros, datos completos, simulación y clonado</li>
+          <li>Certificado Forense de Trazabilidad sellado con SHA-256</li>
+          <li><strong>Capa 1 (Nivel Modelo):</strong> Historial general y Papelera Relacional (<code>ON DELETE CASCADE</code>) en cada vista Lista y Kanban</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <span>Rewind for Odoo 20 · Manual de Usuario (Edición Final)</span>
+    <span>100 % universal en cualquier módulo de Odoo rastreado</span>
+  </div>
+</section>
+
+<h2>1. Dónde aparecen los controles en Odoo</h2>
+<p>
+  Al abrir cualquier documento rastreado (por ejemplo un Presupuesto en Ventas, un Contacto, un
+  Producto o una Tarea), junto al menú de acciones superior aparecen dos botones nativos:
+  <strong>Historial [N]</strong> y <strong>Campos [M]</strong>.
+</p>
+<ul>
+  <li>Ambos contadores se actualizan <strong>automáticamente en vivo</strong> cada vez que guardas un cambio (<kbd>Ctrl+S</kbd>) o cambias el estado del documento.</li>
+  <li>Todo lo explicado en este documento es <strong>universal</strong>: funciona exactamente igual en Ventas, Compras, Contactos, Facturas, Albaranes, CRM, Proyectos y modelos creados con Odoo Studio.</li>
+</ul>
+
+<figure>
+  <img src="screenshots/04_form_time_machine_drawer.png" alt="Botones Historial y Campos en un formulario de Odoo 20" />
+  <figcaption>Figura 1. Integración de los botones de Rewind directamente en la cabecera de cualquier formulario de Odoo 20.</figcaption>
+</figure>
+
+<h2>2. Restaurar un solo campo (botón «Campos»)</h2>
+<p>
+  Usa <strong>Campos</strong> cuando has hecho varios cambios en un documento (por ejemplo, cambiaste
+  la referencia del cliente, la cantidad de una línea y el precio) pero solo quieres deshacer
+  <strong>uno de esos campos</strong> sin tocar el resto.
+</p>
+<ol>
+  <li>Pulsa el botón <strong>Campos [M]</strong> en la cabecera del formulario. Se abre un modal centrado con estética nativa de Odoo 20 (adaptado a Modo Claro y Modo Oscuro).</li>
+  <li>Arriba verás las píldoras de <strong>todos los campos editables modificados</strong>, tanto de la <strong>cabecera</strong> (p. ej. <em>Customer Reference</em>) como de las <strong>líneas</strong> (p. ej. <em>Quantity</em>, <em>Unit Price</em>).</li>
+  <li>Si el documento acumula muchos cambios a lo largo del tiempo, filtra al instante con el <strong>buscador</strong> (campo, valor o usuario) o acota por <strong>rango de fechas (Desde – Hasta)</strong>.</li>
+  <li>En el <strong>Roadmap centrado</strong> verás la evolución del campo elegido:
+    <ul>
+      <li>La franja superior indica el valor actual guardado en Odoo.</li>
+      <li>Dentro del Roadmap, el hito que coincide con el valor actual aparece <strong>iluminado en verde (Activo ahora)</strong> y sin botón de restaurar.</li>
+      <li>El resto de hitos muestran quién y cuándo hizo el cambio, el efecto exacto (<em>«Cambiará solo este campo: A → B»</em>) y el botón <strong>Restaurar</strong>.</li>
+    </ul>
+  </li>
+  <li>Al pulsar <strong>Restaurar</strong> en cualquier hito, el formulario se actualiza al instante y la iluminación verde salta en vivo al valor que acabas de elegir.</li>
+</ol>
+
+<h2 class="page-break">3. Historial de versiones (<kbd>Alt+Z</kbd>), Puntos Seguros y Clonar</h2>
+<p>
+  Pulsa <kbd>Alt+Z</kbd> (o el botón <strong>Historial [N]</strong>) para ver la evolución completa del
+  documento versión por versión.
+</p>
+<ol>
+  <li><strong>Vista limpia al abrir:</strong> todos los hitos del Roadmap aparecen plegados y en tono neutro para que puedas localizar rápido el momento que buscas usando el <strong>buscador</strong>, el <strong>rango de fechas</strong> o el filtro de <strong>Puntos seguros</strong>.</li>
+  <li><strong>Guardar un Punto Seguro:</strong> escribe un nombre descriptivo arriba (p. ej. <em>«Antes de negociar descuento»</em>) y pulsa <strong>Guardar punto</strong>. Quedará <strong>remarcado en ámbar dorado</strong> en el Roadmap (punto con halo ámbar, tarjeta destacada y píldora <code>Punto seguro</code>) para localizarlo al instante.</li>
+  <li><strong>Ver detalle y datos completos:</strong> pulsa <strong>Ver detalle</strong> en cualquier versión (<code>V1</code>, <code>V2</code>…) para ver:
+    <ul>
+      <li>Los cambios exactos de ese paso (<code>Antes → Después</code>).</li>
+      <li>El desplegable <strong>Ver datos completos en Vx</strong>, con una tabla ordenada de todos los campos de cabecera y la lista de líneas que se restaurarán o clonarán.</li>
+    </ul>
+  </li>
+  <li><strong>Acciones disponibles en cada versión:</strong>
+    <ul>
+      <li><strong>Simular impacto:</strong> prueba la restauración en PostgreSQL sin aplicar cambios reales y muestra el impacto en 3 bloques (Documento, Líneas/enlaces, Contabilidad y Stock).</li>
+      <li><strong>Restaurar a Vx:</strong> devuelve el documento completo a esa versión.</li>
+      <li><strong>Clonar como nuevo borrador:</strong> crea un documento nuevo en estado borrador idéntico a esa versión antigua (cabecera + todas sus líneas) sin tocar el documento actual.</li>
+      <li><strong>Pedir aprobación:</strong> si no tienes permisos sobre el modelo, envía la solicitud al administrador con el informe de simulación adjunto.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>4. Certificado Forense de Trazabilidad (SHA-256)</h2>
+<p>
+  Desde la cabecera del modal de <strong>Historial (<kbd>Alt+Z</kbd>)</strong>, pulsa el botón
+  <strong>Certificado</strong> para abrir en una nueva pestaña el informe oficial de auditoría del
+  documento, listo para imprimir o guardar como PDF (<strong>Imprimir / Guardar PDF</strong>).
+</p>
+<ul>
+  <li>Muestra los datos del documento, continuidad de IDs, verificación en vivo de la cadena criptográfica (<code>CADENA SHA-256 ÍNTEGRA VERIFICADA</code>) y la huella SHA-256 propia del informe.</li>
+  <li>Presenta toda la trazabilidad de cabecera y líneas en formato de <strong>Roadmap cronológico centrado</strong>, con el último estado verificado destacado en verde.</li>
+</ul>
+
+<figure>
+  <img src="screenshots/05_forensic_certificate.png" alt="Certificado Forense de Trazabilidad ERP" />
+  <figcaption>Figura 2. Certificado Forense imprimible sellado con doble verificación SHA-256.</figcaption>
+</figure>
+
+<h2 class="page-break">5. Historial General y Papelera Relacional en cada Modelo (Capa 1)</h2>
+<p>
+  Además del historial individual dentro de cada formulario, Rewind añade una <strong>capa anterior
+  universal a nivel de modelo</strong> directamente en las vistas <strong>Lista</strong> y
+  <strong>Kanban</strong> de cualquier app rastreada (Ventas, Contactos, Productos, CRM, Compras,
+  Facturas, Albaranes, Proyectos y modelos custom de Studio).
+</p>
+<ol>
+  <li><strong>Botón <code>Historial</code> junto a <code>New</code>:</strong> siempre visible y permanente (sin avisos temporales que desaparecen a los pocos segundos). Si existe algún registro borrado de ese modelo, muestra al instante un <strong>contador rojo</strong> (por ejemplo <code>Historial 1</code>).</li>
+  <li><strong>Pestaña «Actividad del modelo»:</strong> muestra el Roadmap cronológico de todos los cambios, creaciones y borrados recientes de ese modelo, con <strong>buscador instantáneo</strong>, <strong>rango de fechas</strong>, <strong>Ver detalle</strong> y botón <strong>Deshacer esta operación</strong>.</li>
+  <li><strong>Pestaña «Papelera (N)» con inspección previa («Ver todo»):</strong> lista todos los documentos eliminados de ese modelo junto al número de <strong>líneas <code>ON DELETE CASCADE</code></strong> y <strong>enlaces externos</strong> salvados. Al hacer clic en cualquier registro (o pulsar <strong>Ver todo</strong>) se despliega su contenido íntegro antes de recuperarlo: <strong>datos de cabecera</strong>, <strong>líneas protegidas</strong> (producto, cantidad y precio), <strong>Chatter y adjuntos</strong> e <strong>historial previo</strong> del documento.</li>
+  <li><strong>Recuperar completo en 1 clic:</strong> al pulsar <strong>Recuperar completo</strong>, Rewind restaura cabecera, todas las líneas eliminadas en cascada, los mensajes del Chatter y archivos adjuntos, reconecta enlaces externos y recarga automáticamente la lista para que el documento reaparezca al instante.</li>
+</ol>
+
+<h2 class="page-break">6. Modo Prueba en Vivo (What-If Sandbox) y Actividad Reciente</h2>
+<p>
+  El <strong>Modo Prueba en Vivo</strong> permite a cualquier usuario autorizado probar escenarios
+  reales en producción (cambiar precios, cantidades, clientes o configuraciones en varios módulos
+  a la vez) <strong>sin miedo a equivocarse y sin levantar entornos de staging</strong>.
+</p>
+<ol>
+  <li><strong>Activar en 1 clic:</strong> abre el menú superior derecho <strong>Rewind</strong> y pulsa <strong>Activar Modo Prueba (Sin riesgo)</strong>. Aparecerá arriba una píldora flotante nativa con punto ámbar pulsante (<code>Modo Prueba · 0 acción(es)</code>).</li>
+  <li><strong>Probar libremente en cualquier app:</strong> cada guardado que realices en Ventas, Contactos, Productos u otros módulos queda encapsulado automáticamente en tu sesión y suma al instante en el contador de acciones humanas.</li>
+  <li><strong>Revisar el Roadmap de la sesión:</strong> haz clic en la píldora ámbar <strong><code>N acción(es) ▾</code></strong> para abrir el modal centrado con cada acción agrupada (mostrando campo anterior → nuevo y, de forma desplegable, los efectos internos de almacén/sistema asociados).</li>
+  <li><strong>Decidir en 1 clic:</strong>
+    <ul>
+      <li><strong>Descartar todo:</strong> revierte en bloque todas las acciones de la sesión en orden inverso y devuelve el ERP exactamente al estado previo (respetando los Guardrails ERP y sin dejar ruido en tu Actividad reciente).</li>
+      <li><strong>Guardar cambios:</strong> cierra la sesión y conserva definitivamente todos los cambios realizados.</li>
+    </ul>
+  </li>
+</ol>
+
+<h3>Actividad Reciente buscable y desplegable (barra superior Rewind)</h3>
+<ul>
+  <li><strong>Buscador instantáneo + chips de filtro:</strong> filtra al vuelo por nombre de pedido, cliente, modelo, campo, valor o usuario, y alterna entre <strong>Todos</strong>, <strong>Editados</strong>, <strong>Borrados</strong> y <strong>★ Puntos Seguros</strong>.</li>
+  <li><strong>Vista previa sin recortes y desplegable:</strong> cada tarjeta muestra el <strong>modelo</strong>, la <strong>acción</strong>, el <strong>registro</strong> y los <strong>cambios exactos en color</strong> (<code>Antes → Después</code>). Al pulsar <strong>Ver detalle ▾</strong> se despliegan todos los registros y campos de la operación, y el botón <strong>Abrir</strong> salta directamente al documento real.</li>
+</ul>
+
+<h2 class="page-break">7. Centro de Recuperación y Recuperación por Incidente</h2>
+<p>
+  Cuando ocurre un problema que afecta a varios documentos a la vez (un error masivo, una importación
+  Excel equivocada o una ejecución de un agente IA), el <strong>Centro de Recuperación</strong> sustituye
+  la búsqueda técnica de commits por una pantalla hipersimple de <strong>3 tarjetas en lenguaje llano</strong>:
+</p>
+<ol>
+  <li><strong>«Me equivoqué hace un momento»:</strong> muestra tus últimas acciones personales con deshacer rápido en 1 clic.</li>
+  <li><strong>«Alguien borró algo importante»:</strong> acceso directo a la Papelera Relacional global para recuperar registros eliminados junto con sus líneas y enlaces.</li>
+  <li><strong>«Deshacer cambios de una persona, importación o IA» (Recuperación por Incidente):</strong>
+    <ul>
+      <li>Selecciona la ventana temporal (<strong>Últimos 15 min</strong>, <strong>Última hora</strong>, <strong>Hoy</strong> o <strong>Fecha exacta</strong>) y filtra opcionalmente por <strong>Persona</strong> u <strong>Origen</strong> (UI, Importación Excel, Agente IA/MCP).</li>
+      <li>Al instante muestra el resumen humano del impacto (documentos editados, registros borrados y posibles bloqueos de Guardrails ERP) antes de tocar nada.</li>
+      <li>Permite revertir el incidente completo en bloque en 1 clic, simulando antes en PostgreSQL y respetando las reglas contables y de almacén.</li>
+    </ul>
+  </li>
+</ol>
+<p>
+  Toda la jerga técnica (commits, hashes SHA-256, salud ERP y snapshots de configuración) permanece oculta
+  tras el interruptor discreto <strong>Modo técnico / Auditoría</strong> reservado a administradores y auditores.
+</p>
+
+<h2 class="page-break">8. Guardrail Contable y Compensación Legal en 1 clic</h2>
+<p>
+  A diferencia de cualquier herramienta de auditoría genérica, Rewind incorpora un <strong>Cerebro de
+  Guardrails ERP</strong> que impide corromper documentos con validez fiscal o legal (facturas
+  publicadas, asientos con secuencia fiscal o pagos conciliados) y ofrece la <strong>compensación legal
+  oficial en 1 clic</strong> directamente en la misma pantalla.
+</p>
+<ol>
+  <li><strong>Detección automática al abrir cualquier versión:</strong> dentro de una factura publicada (p. ej. <code>INV/2026/00001</code>), al abrir <strong>Historial (<kbd>Alt+Z</kbd>) → Ver detalle</strong> en una versión anterior (o al intentar restaurar un campo en <strong>Campos</strong>), Rewind evalúa automáticamente el impacto contable.</li>
+  <li><strong>Bloqueo seguro en rojo:</strong> el bloque <em>3. Contabilidad y Stock</em> se marca como <strong>Protegido por Guardrail ERP</strong> y deshabilita <strong>Restaurar a Vx</strong> para impedir alterar la secuencia fiscal.</li>
+  <li><strong>Nota de Crédito legal en 1 clic:</strong> justo dentro de la tarjeta roja aparece el botón <strong>Emitir Nota de Crédito legal (1 clic)</strong>. Al pulsarlo, Rewind crea la factura rectificativa oficial (<code>out_refund</code>) vinculada a la factura original, la abre al instante y registra la operación como commit de tipo <code>compensation</code> sellado con SHA-256.</li>
+  <li><strong>Alternativa no destructiva:</strong> si solo necesitas rehacer un borrador basado en una versión antigua sin rectificar la factura cerrada, siempre dispones de <strong>Clonar como nuevo borrador</strong>.</li>
+</ol>
+<div class="callout">
+  <strong>Cobertura multi-módulo (no solo Facturación):</strong> este mismo motor de Guardrails y compensación guiada cubre <strong>15 modelos críticos de Odoo 20 Enterprise</strong> (Facturas, Pagos, Extractos, Albaranes y Stock con Lotes/Series, Ventas, Compras, Fabricación MRP, Reparaciones, TPV/POS, Nóminas, Gastos y Firma), más un <strong>Guardrail Universal</strong> para cualquier módulo de terceros con <code>inalterable_hash</code>/<code>posted_before</code> y políticas configurables sin código en cualquier modelo.
+</div>
+
+<h2 class="page-break">9. Guardrail de Almacén, Trazabilidad de Lotes y Cobertura Total (20 Guardrails ERP)</h2>
+<p>
+  Al igual que en Facturación, si un usuario intenta rebobinar un <strong>albarán ya entregado
+  (<code>Done</code>)</strong> o un pedido con mercancía ya expedida, Rewind impide cualquier escritura
+  directa que desincronizaría <code>stock.quant</code> o rompería la trazabilidad de Lotes/Series.
+</p>
+<ol>
+  <li><strong>Bloqueo automático en el albarán entregado:</strong> al abrir <strong>Historial (<kbd>Alt+Z</kbd>) → Ver detalle</strong> en una versión anterior de un albarán <code>Done</code> (p. ej. <code>WH/OUT/00002</code>), aparece la tarjeta roja <strong>Protegido por Guardrail ERP</strong> con <strong>Restaurar</strong> deshabilitado.</li>
+  <li><strong>Devolución oficial en 1 clic:</strong> al pulsar <strong>Crear Devolución de Almacén (1 clic)</strong>, Rewind genera y confirma automáticamente el albarán inverso oficial (<code>WH/IN/00001</code> · <em>Return of WH/OUT/00002</em>), vinculado al albarán original, conservando los <strong>Lotes y Números de Serie exactos</strong> y dejando registrado el commit forense de tipo <code>compensation</code>.</li>
+  <li><strong>Cobertura de 20 Guardrails ERP especializados + Universal:</strong>
+    <ul>
+      <li><strong>Contabilidad y Tesorería:</strong> <code>account.move</code>, <code>account.move.line</code>, <code>account.payment</code>, <code>account.bank.statement.line</code>, <code>account.asset</code>.</li>
+      <li><strong>Inventario y Valoración:</strong> <code>stock.picking</code>, <code>stock.move</code>, <code>stock.scrap</code>, <code>stock.landed.cost</code>, <code>stock.valuation.layer</code>.</li>
+      <li><strong>Operaciones y Fabricación:</strong> <code>sale.order</code>, <code>purchase.order</code>, <code>mrp.production</code>, <code>repair.order</code>.</li>
+      <li><strong>TPV, RRHH, Proyectos y Legal:</strong> <code>pos.order</code>, <code>hr.payslip</code>, <code>hr.expense.sheet</code>, <code>hr.leave</code>, <code>account.analytic.line</code> (partes facturados), <code>sign.request</code>.</li>
+      <li><strong>+ Guardrail Universal automático</strong> (<code>inalterable_hash</code> / <code>posted_before</code>) y <strong>políticas sin código</strong> en cualquier modelo custom.</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 class="page-break">10. Modo Técnico / Auditoría: Salud ERP y Foto de Configuración (Safe Studio)</h2>
+<p>
+  Al activar el interruptor discreto <strong>Modo técnico / Auditoría</strong> en la cabecera del
+  <strong>Centro de Recuperación</strong>, los administradores y partners desbloquean dos herramientas
+  de gobierno preventivo:
+</p>
+<ol>
+  <li><strong>Panel de Salud ERP (<code>Salud ERP: 0–100%</code>):</strong>
+    <ul>
+      <li><strong>Cobertura Core ERP (70 pts):</strong> verifica que el 100 % de los modelos críticos instalados (Ventas, Facturas, Albaranes, Contactos, Productos…) estén rastreados. Si alguien desactiva un modelo crítico, la puntuación cae de inmediato.</li>
+      <li><strong>Cadena SHA-256 (15 pts):</strong> comprueba en vivo que ningún registro del historial forense ha sido manipulado o borrado directamente en PostgreSQL (<code>Íntegra</code> en verde; <code>Comprometida</code> en rojo si detecta alteración SQL).</li>
+      <li><strong>AI Auto-Airbag (10 pts):</strong> confirma que el airbag automático de Odoo 20 está activo para crear un punto de recuperación antes de cualquier acción de agentes IA o herramientas MCP.</li>
+      <li><strong>Cron de retención (5 pts):</strong> comprueba que la política automática de purga está activa para evitar crecimiento ilimitado de la base de datos.</li>
+      <li><strong>Semáforo de estado:</strong> <strong>Verde (90–100 %)</strong> = base sana y blindada; <strong>Ámbar (70–89 %)</strong> = requiere revisar cobertura o cron; <strong>Rojo (&lt; 70 % o cadena rota)</strong> = riesgo operativo o alteración forense.</li>
+      <li><strong>Descubrimiento de modelos con hijos <code>ON DELETE CASCADE</code>:</strong> escanea modelos de configuración, OCA o Studio aún no protegidos; al pulsar <strong>Proteger modelos descubiertos</strong> los blinda todos en 1 clic y el aviso desaparece.</li>
+    </ul>
+  </li>
+  <li><strong>Foto de Configuración (<em>Safe Studio Snapshot</em>):</strong>
+    <ul>
+      <li>Con 1 clic en <strong>Crear foto de configuración</strong> se congela el estado exacto de vistas XML de Odoo Studio, permisos, reglas de registro, automatizaciones, acciones de servidor e impuestos.</li>
+      <li><strong>Prueba verificada en vivo sobre <code>prueba_real</code>:</strong> tras activar la foto, se modificó el impuesto de ventas del <code>15 %</code> al <code>99 %</code>, se creó una vista heredada de Studio sobre <code>sale.view_order_form</code> y se editó el pedido <code>S00001</code> (<code>NO-TOCAR-NEGOCIO</code>). Al pulsar <strong>Restaurar solo configuración</strong>, el impuesto volvió automáticamente al <code>15 %</code> y la vista de Studio quedó eliminada con la caché limpia, mientras <code>S00001</code> conservó <code>NO-TOCAR-NEGOCIO</code> 100 % intacto.</li>
+    </ul>
+  </li>
+</ol>
+<p>
+  <strong>Diseño operativo del Centro de Recuperación:</strong> las 3 tarjetas de acción numeradas
+  (<code>1. Me equivoqué</code>, <code>2. Alguien borró</code>, <code>3. Incidente masivo</code>)
+  permanecen siempre arriba visibles con buscador instantáneo, vista previa exacta de campos
+  (<code>Antes → Después</code>), selector rápido <strong>Recientes / ★ Puntos Seguros</strong> para
+  acceder en 1 clic a todos los puntos seguros del equipo (con <strong>Abrir</strong> y
+  <strong>Volver a este punto</strong>) y un <strong>banner contextual de Aprobaciones pendientes</strong>
+  que solo aparece cuando existen solicitudes Maker-Checker por revisar. El
+  <strong>Panel Técnico y de Auditoría</strong> aparece ordenado debajo al activar el interruptor.
+</p>
+
+<h2 class="page-break">11. Interactive Demo Lab y Certificación Final (46 / 46 Tests)</h2>
+<p>
+  Para demostraciones comerciales, formación interna o validación previa a producción, el botón
+  <strong>Interactive Demo Lab</strong> (en el Panel Técnico del Centro de Recuperación) incluye
+  <strong>7 escenarios ERP ejecutables en vivo</strong> con un solo clic:
+</p>
+<ol>
+  <li><strong>Borrado en cascada (<code>ON DELETE CASCADE</code>):</strong> elimina un pedido con líneas, Chatter y adjuntos y lo recupera íntegro reconectando enlaces externos.</li>
+  <li><strong>Factura publicada + Nota de Crédito legal en 1 clic:</strong> demuestra el bloqueo contable del Guardrail ERP y la rectificativa automática.</li>
+  <li><strong>Albarán entregado con Lotes/Series + Devolución en 1 clic:</strong> demuestra el bloqueo de stock y la devolución conservando lotes exactos.</li>
+  <li><strong>Seguridad ACL anti-escalada:</strong> comprueba que ningún usuario puede restaurar registros o campos sobre los que no tiene permisos en Odoo.</li>
+  <li><strong>Flujo Maker-Checker (Aprobaciones):</strong> solicitud de restauración con informe Dry-Run adjunto y aprobación en 1 clic por el responsable.</li>
+  <li><strong>Clonar versión histórica como nuevo borrador:</strong> reconstruye una versión antigua de un documento cerrado sin alterar contabilidad ni stock.</li>
+  <li><strong>Cadena forense SHA-256 + AI Auto-Airbag:</strong> verifica la integridad criptográfica y la protección automática ante agentes IA/MCP.</li>
+</ol>
+<h2 class="page-break">12. Maker-Checker, Chatter Reversible y Belay Rollback dentro de cualquier Agente IA</h2>
+<p>
+  Completando el 100 % de las capacidades del módulo, Rewind incorpora tres capas de control
+  verificadas en vivo sobre <code>prueba_real</code>:
+</p>
+<ol>
+  <li><strong>Flujo Maker-Checker con 2 usuarios (<em>Pedir aprobación</em>):</strong>
+    <ul>
+      <li>Cuando un usuario sin permisos de restauración (p. ej. un comercial) pulsa <strong>Pedir aprobación</strong> desde el historial de un documento, Rewind crea una solicitud <code>rewind.restore.request</code> en estado <code>pending</code> con el informe de simulación Dry-Run adjunto.</li>
+      <li>En el <strong>Centro de Recuperación</strong> del administrador aparece automáticamente el <strong>banner contextual ámbar</strong> (<em>«1 pendiente(s) · Revisar y aprobar»</em>) para aprobar y ejecutar la restauración en 1 clic.</li>
+      <li><strong>Política Belay §7 (No auto-aprobación):</strong> ningún agente de IA puede aprobar estructuralmente su propia solicitud de restauración.</li>
+    </ul>
+  </li>
+  <li><strong>Tira reversible integrada en el Chatter nativo (<code>RewindChatterStrip</code>):</strong>
+    <ul>
+      <li>Dentro del propio Chatter de cada formulario rastreado aparece el bloque compacto desplegable <strong>Cambios recientes reversibles (N)</strong> mostrando los últimos cambios (<code>Antes → Después</code>) y un botón directo <strong>Revertir</strong> en 1 clic sin salir del hilo de mensajes.</li>
+    </ul>
+  </li>
+  <li><strong>Odoo 20 AI Nativo (OpenRouter BYOK / cualquier LLM) + Belay Rollback por Agente:</strong>
+    <ul>
+      <li><strong>Skill nativa automática:</strong> Rewind registra <strong>7 herramientas nativas</strong> en <code>ir.actions.server</code> (<code>use_in_ai=True</code>) agrupadas en la skill <strong><code>Rewind — Time Machine &amp; Safe Restore</code></strong>, vinculada a <code>Odoo AI</code> y seleccionable en cualquier agente nativo de Odoo 20.</li>
+      <li><strong><code>Ask History</code> potenciado por IA real:</strong> conectado directamente a <code>ai.session</code> nativo de Odoo 20 (verificado en vivo con OpenRouter BYOK), con fallback determinista automático si la instancia opera sin API key.</li>
+      <li><strong>Belay Rollback dentro de cualquier <code>ai.agent</code> (CREATE + WRITE + UNLINK):</strong> inspirado en <em>Belay MCP</em> (<code>Jairogelpi/belay-mcp</code>), cada herramienta ejecutada por cualquier agente IA queda etiquetada con <code>ai_agent_id</code>, <code>ai_session_id</code> y <code>ai_tool_name</code>. Funciona para <strong>creaciones</strong> (elimina lo creado), <strong>ediciones</strong> (revierte campos) y <strong>borrados</strong> (resucita el registro con sus líneas <code>ON DELETE CASCADE</code>). Al abrir la ficha de cualquier agente (estándar como <code>Odoo AI</code> o custom como <code>Agente Comercial Prueba</code>), el botón <strong>Belay Rollback (N)</strong> abre su ledger inmutable en Roadmap y permite ejecutar <strong>Deshacer última acción</strong>, <strong>Simular rollback completo (Dry-Run)</strong> o <strong>Deshacer todo</strong> con <strong>reporte honesto en 3 bloques (Belay §10)</strong>: <em>Deshechos</em>, <em>Protegidos por Guardrail ERP</em> y <em>Omitidos</em>. Además, el propio agente puede invocar <code>rewind_belay_rollback_agent</code> cuando se lo pides en el chat (verificado en vivo con <code>deepseek/deepseek-v4-flash</code> en OpenRouter BYOK).</li>
+    </ul>
+  </li>
+</ol>
+<div class="callout">
+  <strong>Certificación final de calidad:</strong> todos los escenarios de este manual (100 % de las funcionalidades) han sido validados en vivo en <code>prueba_real</code> sobre Odoo 20.0 Enterprise y certificados mediante la suite automatizada completa: <strong>46 / 46 tests superados · 0 fallos · 0 errores</strong>.
+</div>
+
+</body>
+</html>

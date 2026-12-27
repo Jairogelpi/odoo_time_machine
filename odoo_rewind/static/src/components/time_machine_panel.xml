@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_rewind.TimeMachinePanel">
+        <div class="o_rewind_panel p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-3">
+                <div>
+                    <h2 class="mb-0">Rewind Time Machine</h2>
+                    <small class="text-muted" t-if="this.state.modelName">
+                        Unified Lineage &amp; Point-in-Time Reconstructor ·
+                        <strong t-out="this.state.modelName"/> #<t t-out="this.state.resId"/>
+                    </small>
+                </div>
+                <label class="form-check-label d-flex align-items-center gap-2">
+                    <input
+                        type="checkbox"
+                        class="form-check-input"
+                        t-att-checked="this.includeChildren()"
+                        t-on-change="(ev) => this.toggleChildren(ev)"
+                    />
+                    <span>Unified Parent + Child Lines</span>
+                </label>
+            </div>
+
+            <div class="input-group mb-3">
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Ask the History (e.g. Who changed price? Show deleted records or blocked guardrails)"
+                    t-model="this.question"
+                />
+                <button class="btn btn-outline-primary" t-on-click="() => this.onAskHistory()">
+                    Ask History
+                </button>
+            </div>
+
+            <div t-if="this.state.aiAnswer" class="alert alert-info mb-3 o_rewind_ai_answer">
+                <pre class="mb-0" t-out="this.state.aiAnswer"/>
+            </div>
+
+            <div t-if="this.state.loading" class="text-muted">Loading unified timeline...</div>
+
+            <div t-elif="!this.state.entries.length" class="alert alert-secondary">
+                No tracked history entries found for this record yet.
+            </div>
+
+            <div t-else="" class="row g-4">
+                <!-- Left Column: Unified Timeline -->
+                <div class="col-lg-6">
+                    <h5 class="mb-2">Commit Timeline</h5>
+                    <div class="list-group o_rewind_timeline_list">
+                        <div
+                            t-foreach="this.state.entries"
+                            t-as="entry"
+                            t-key="entry.id"
+                            t-attf-class="list-group-item list-group-item-action {{ this.state.selectedCommitId === entry.commit_id ? 'active' : '' }}"
+                            t-on-click="() => this.inspectPointInTime(entry.commit_id, entry.commit_hash)"
+                        >
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="badge bg-dark me-2" t-out="entry.commit_hash"/>
+                                    <span class="badge bg-info text-dark me-2" t-if="entry.is_child">Child Line</span>
+                                    <strong t-out="entry.operation.toUpperCase()"/>
+                                    <div class="mt-1 small" t-out="entry.summary"/>
+                                </div>
+                                <button
+                                    class="btn btn-sm btn-light ms-2"
+                                    t-on-click.stop="() => this.openSafeRestoreWizard(entry.commit_id)"
+                                >
+                                    Commit Wizard
+                                </button>
+                            </div>
+                            <small class="opacity-75">
+                                <t t-out="entry.user_name"/> · <t t-out="entry.origin"/> · <t t-out="entry.create_date"/>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Reconstructed Point-in-Time Snapshot & Savepoint Dry-Run -->
+                <div class="col-lg-6">
+                    <div t-if="this.state.snapshot" class="card shadow-sm">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>State at Commit </strong>
+                                <span class="badge bg-secondary" t-out="this.state.selectedCommitHash"/>
+                                <small class="text-muted ms-2" t-if="this.state.snapshot.post_commits_count">
+                                    (<t t-out="this.state.snapshot.post_commits_count"/> newer commit(s))
+                                </small>
+                            </div>
+                            <div class="d-flex gap-2" t-if="this.state.snapshot.post_commits_count > 0">
+                                <button class="btn btn-sm btn-outline-primary" t-on-click="() => this.simulatePointInTime()">
+                                    Dry-Run Rewind Here
+                                </button>
+                                <button
+                                    t-if="this.state.dryRun and this.state.dryRun.can_execute"
+                                    class="btn btn-sm btn-primary"
+                                    t-att-disabled="this.state.rewinding"
+                                    t-on-click="() => this.executePointInTimeRewind()"
+                                >
+                                    Confirm Rewind
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <!-- Savepoint Dry-Run Banner -->
+                            <div t-if="this.state.dryRun" class="mb-3">
+                                <div t-attf-class="alert mb-2 {{ this.state.dryRun.overall_risk === 'safe' ? 'alert-success' : (this.state.dryRun.overall_risk === 'warning' ? 'alert-warning' : 'alert-danger') }}">
+                                    <strong>PostgreSQL Savepoint Dry-Run: <t t-out="this.state.dryRun.overall_risk.toUpperCase()"/></strong>
+                                    <div class="small mt-1">
+                                        Modify: <t t-out="this.state.dryRun.will_modify"/> ·
+                                        Restore/Create: <t t-out="this.state.dryRun.will_create"/> ·
+                                        Delete: <t t-out="this.state.dryRun.will_delete"/> ·
+                                        Blocked/Compensation: <t t-out="this.state.dryRun.blocked_count + this.state.dryRun.compensation_count"/>
+                                    </div>
+                                    <ul class="small mb-0 mt-1" t-if="this.state.dryRun.recomputed_preview.length">
+                                        <li t-foreach="this.state.dryRun.recomputed_preview" t-as="p" t-key="p_index" t-out="p"/>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Reconstructed Header Fields -->
+                            <h6>Header Fields at This Point vs. Now</h6>
+                            <div class="table-responsive o_rewind_snapshot_table">
+                                <table class="table table-sm table-hover mb-3">
+                                    <thead>
+                                        <tr>
+                                            <th>Field</th>
+                                            <th>At <t t-out="this.state.selectedCommitHash"/></th>
+                                            <th>Current</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr
+                                            t-foreach="this.state.snapshot.header_fields"
+                                            t-as="f"
+                                            t-key="f.field"
+                                            t-att-class="f.changed_since ? 'table-warning' : ''"
+                                        >
+                                            <td t-out="f.label"/>
+                                            <td><strong t-out="f.historical_display"/></td>
+                                            <td class="text-muted" t-out="f.current_display"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Reconstructed Child Lines -->
+                            <div t-if="this.state.snapshot.children.length">
+                                <h6>Child Lines Active at This Point (<t t-out="this.state.snapshot.children.length"/>)</h6>
+                                <ul class="list-group list-group-flush small">
+                                    <li
+                                        t-foreach="this.state.snapshot.children"
+                                        t-as="child"
+                                        t-key="child.res_id"
+                                        class="list-group-item px-0"
+                                    >
+                                        <strong t-out="child.display_name"/>
+                                        <span class="text-muted ms-1">(<t t-out="child.model"/> #<t t-out="child.res_id"/>)</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

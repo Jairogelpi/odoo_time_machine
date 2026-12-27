@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_rewind_purge_expired_history" model="ir.cron">
+            <field name="name">Rewind: Purge Expired Change History</field>
+            <field name="model_id" ref="odoo_rewind.model_rewind_model_config"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_purge_expired_history()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

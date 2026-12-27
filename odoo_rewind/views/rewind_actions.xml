@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_rewind_commits" model="ir.actions.act_window">
+        <field name="name">Commits</field>
+        <field name="res_model">rewind.commit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_rewind_bulk_undo" model="ir.actions.act_window">
+        <field name="name">Bulk Undo &amp; AI Runs</field>
+        <field name="res_model">rewind.commit</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|', ('change_count', '&gt;', 1), ('origin', 'in', ('import', 'ai_agent', 'automation', 'cron'))]</field>
+    </record>
+
+    <record id="action_server_bulk_undo_selected" model="ir.actions.server">
+        <field name="name">Rewind: Safe Bulk Undo Selected Commits (Newest First)</field>
+        <field name="model_id" ref="odoo_rewind.model_rewind_commit"/>
+        <field name="binding_model_id" ref="odoo_rewind.model_rewind_commit"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_bulk_undo_commits()</field>
+    </record>
+
+    <record id="action_rewind_timeline" model="ir.actions.act_window">
+        <field name="name">Timeline</field>
+        <field name="res_model">rewind.change</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_rewind_trash" model="ir.actions.act_window">
+        <field name="name">Recycle Bin</field>
+        <field name="res_model">rewind.trash.snapshot</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_rewind_requests" model="ir.actions.act_window">
+        <field name="name">Approval Requests</field>
+        <field name="res_model">rewind.restore.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_f_pending': 1}</field>
+    </record>
+
+    <record id="action_rewind_config" model="ir.actions.act_window">
+        <field name="name">Tracked Models</field>
+        <field name="res_model">rewind.model.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="action_rewind_alert_rules" model="ir.actions.act_window">
+        <field name="name">Alert Rules</field>
+        <field name="res_model">rewind.alert.rule</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="action_rewind_alert_events" model="ir.actions.act_window">
+        <field name="name">Security Alerts</field>
+        <field name="res_model">rewind.alert.event</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="action_rewind_ask" model="ir.actions.act_window">
+        <field name="name">Ask the History</field>
+        <field name="res_model">rewind.ai.query.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_rewind_recovery_home" model="ir.actions.client">
+        <field name="name">¿Qué quieres arreglar?</field>
+        <field name="tag">odoo_rewind.recovery_home</field>
+    </record>
+
+    <record id="action_rewind_demo_studio" model="ir.actions.client">
+        <field name="name">Interactive Demo Lab</field>
+        <field name="tag">odoo_rewind.demo_studio</field>
+    </record>
+
+    <record id="action_rewind_time_machine_panel" model="ir.actions.client">
+        <field name="name">Time Machine</field>
+        <field name="tag">odoo_rewind.time_machine_panel</field>
+    </record>
+
+    <record id="action_rewind_verify_integrity" model="ir.actions.server">
+        <field name="name">Verify Integrity Chain</field>
+        <field name="model_id" ref="odoo_rewind.model_rewind_commit"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_verify_integrity()</field>
+    </record>
+
+    <record id="action_rewind_auto_discover" model="ir.actions.server">
+        <field name="name">Auto-Configure Installed ERP Models</field>
+        <field name="model_id" ref="odoo_rewind.model_rewind_model_config"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_auto_configure_erp()</field>
+    </record>
+</odoo>

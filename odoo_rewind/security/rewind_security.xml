@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="group_rewind_viewer" model="res.groups">
+            <field name="name">Rewind / Viewer</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="group_rewind_restorer" model="res.groups">
+            <field name="name">Rewind / Restorer</field>
+            <field name="implied_ids" eval="[(4, ref('group_rewind_viewer'))]"/>
+        </record>
+
+        <record id="group_rewind_admin" model="res.groups">
+            <field name="name">Rewind / Administrator</field>
+            <field name="implied_ids" eval="[(4, ref('group_rewind_restorer'))]"/>
+        </record>
+
+        <!-- System administrators are Rewind administrators -->
+        <record id="base.group_system" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_rewind_admin'))]"/>
+        </record>
+    </data>
+</odoo>
