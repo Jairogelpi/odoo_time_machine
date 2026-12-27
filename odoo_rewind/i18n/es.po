@@ -1,90 +1,444 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#   * odoo_rewind
+# 	* odoo_rewind
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 20.0+e\n"
+"Project-Id-Version: Odoo Server 20.0+e-20261226\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 10:00+0000\n"
-"PO-Revision-Date: 2026-12-16 10:00+0000\n"
-"Last-Translator: Rewind for Odoo\n"
-"Language-Team: Spanish\n"
-"Language: es\n"
+"POT-Creation-Date: 2026-12-27 04:09+0000\n"
+"PO-Revision-Date: 2026-12-27 04:09+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_root
-msgid "Rewind"
-msgstr "Rewind"
+#: model:ir.module.module,description:base.module_odoo_rewind
+msgid ""
+"\n"
+"Rewind for Odoo 20 (odoo_rewind)\n"
+"================================\n"
+"The enterprise Time Machine, Safe Restore & AI Safety Layer built natively for Odoo 20.0 Enterprise:\n"
+"\n"
+"- Hyper-Simple 3-Button Recovery Home (\"What do you need to fix?\") with zero technical jargon\n"
+"- Live What-If Sandbox Mode: test changes safely in production and Discard All or Keep in 1 click\n"
+"- Relational Recycle Bin capturing full pre-ON DELETE CASCADE subgraphs (lines, M2M, chatter, attachments)\n"
+"- Automatic Incoming Reference Repair (relinks CRM/Project/other FK references after restore)\n"
+"- Logical identity continuity stitching pre- and post-restoration history seamlessly\n"
+"- Hard ERP Domain Guardrails (L1 & L2) preventing silent corruption of posted/paid invoices, reconciled payments, and Done/lotted deliveries — with 1-click legal compensation (Credit Notes & Lot-Preserving Returns)\n"
+"- Real PostgreSQL Savepoint Dry-Run Impact Simulation before committing any restore\n"
+"- Zero-Config AI & MCP Auto-Airbag automatically checkpointing every Odoo 20 AI Agent tool call\n"
+"- Safe Studio / Configuration Snapshot: roll back broken views, access rules, or automations without touching live orders or invoices\n"
+"- 1-Click Printable Forensic Audit Certificate sealed with SHA-256 cryptographic proof\n"
+"- Partner Recoverability Health Score with 1-click auto-protection for core and custom CASCADE models\n"
+"- Native Owl 3 Form Time Machine drawer (Alt+Z), Field Micro-Inspector, Named Safe Points, Clone as Draft, and Maker-Checker Approval Workflow\n"
+msgstr ""
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_recovery_home
-msgid "Centro de Recuperación"
-msgstr "Centro de Recuperación"
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "(cabecera y líneas que se clonarán/restaurarán)"
+msgstr ""
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_demo_studio
-msgid "Interactive Demo Lab"
-msgstr "Laboratorio de Demo Interactivo"
+#: model:ir.model.fields,help:odoo_rewind.field_rewind_model_config__keep_days
+msgid "0 = keep indefinitely."
+msgstr ""
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_timeline
-msgid "Timeline"
-msgstr "Línea de Tiempo"
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "1. Deshechos limpiamente"
+msgstr ""
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_commits
-msgid "Commits"
-msgstr "Operaciones (Commits)"
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "1. Documento"
+msgstr ""
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_bulk_undo
-msgid "Bulk Undo & AI Runs"
-msgstr "Deshacer Masivo e IA"
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "1. Me equivoqué hace un momento"
+msgstr ""
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_trash
-msgid "Recycle Bin"
-msgstr "Papelera Relacional"
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "1. Reversibles (Simulación)"
+msgstr ""
 
 #. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "1. ¿Quién realizó los cambios?"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "100 % Reversible / Rebobinado completo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "2. Alguien borró algo importante"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "2. Líneas y enlaces"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "2. Protegidos por Guardrail"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "2. ¿Desde qué momento?"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "3. Contabilidad y Stock"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "3. Deshacer por persona, importación o IA"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "3. Veredicto Honesto (Belay §10)"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__ai_agent_name
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__ai_agent
+msgid "AI Agent"
+msgstr "Agente de IA"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__ai_agent_id
+msgid "AI Agent ID"
+msgstr "ID del agente de IA"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_search
+msgid "AI Agents"
+msgstr "Agentes de IA"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "AI Auto-Airbag:"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__ai_session_id
+msgid "AI Session ID"
+msgstr "ID de la sesión de IA"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__ai_tool_name
+msgid "AI Tool"
+msgstr "Herramienta de IA"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Abrir"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid ""
+"Abrir Certificado Forense de Auditoría sellado con SHA-256 listo para "
+"imprimir o guardar en PDF"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Abrir Time Machine lateral (Atajo: Alt+Z)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Abrir registro"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "Acciones realizadas en esta sesión"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Accounting reversal wizard is not available."
+msgstr "El asistente de rectificación contable no está disponible."
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_alert_event_list
+msgid "Acknowledge"
+msgstr "Marcar como revisada"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__acknowledged
+msgid "Acknowledged"
+msgstr "Revisada"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__action_blame_id
+msgid "Action Blame"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__action_compare_id
+msgid "Action Compare"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__action_time_machine_id
+msgid "Action Time Machine"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Activar Modo Prueba"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Activar Modo Prueba (Sin riesgo)"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__active
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__active
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_config_snapshot__state__active
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_sandbox_session__state__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Actividad del modelo ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Actividad reciente"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Activo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Activo ahora"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Actual"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Actualizando actividad..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Actualizar"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Adjuntos:"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__new_display
+msgid "After"
+msgstr "Después"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Agente de IA"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Ahora"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_alert_rules
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_alert_rules
+msgid "Alert Rules"
+msgstr "Reglas de Alerta"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Alerta forense: manipulación SQL detectada ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Alertas Guardrail"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Alertas de Guardrail"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__field_mode__all
+msgid "All fields"
+msgstr "Todos los campos"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__field_mode__exclude
+msgid "All fields except selected"
+msgstr "Todos los campos salvo los elegidos"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_query_wizard__answer
+msgid "Answer"
+msgstr "Respuesta"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/wizard/rewind_restore_wizard.py:0
+msgid "Approval Requested"
+msgstr "Aprobación solicitada"
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_requests
 #: model:ir.ui.menu,name:odoo_rewind.menu_rewind_requests
 msgid "Approval Requests"
 msgstr "Solicitudes de Aprobación"
 
 #. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "Approval requested from Rewind interface."
+msgstr "Aprobación solicitada desde Rewind."
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_list
+msgid "Approve & Execute"
+msgstr "Aprobar y ejecutar"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_form
+msgid "Approve & Execute Restore"
+msgstr "Aprobar y restaurar"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_search
+msgid "Approved"
+msgstr "Aprobada"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__state__approved
+msgid "Approved & Executed"
+msgstr "Aprobada y ejecutada"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Aprobaciones"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_config_snapshot__state__archived
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_ai_query_wizard_form
+msgid "Ask"
+msgstr "Preguntar"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Ask History"
+msgstr "Preguntar al historial"
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_ask
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_query_wizard__question
 #: model:ir.ui.menu,name:odoo_rewind.menu_rewind_ask
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_ai_query_wizard_form
 msgid "Ask the History"
 msgstr "Consultar al Historial"
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_security
-msgid "Security"
-msgstr "Seguridad"
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid ""
+"Ask the History (e.g. Who changed price? Show deleted records or blocked "
+"guardrails)"
+msgstr "Pregunta al historial (p. ej.: ¿quién cambió el precio?, registros borrados, protecciones activadas)"
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_alert_events
-msgid "Security Alerts"
-msgstr "Alertas de Seguridad"
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "At"
+msgstr "En"
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_verify
-msgid "Verify Integrity Chain"
-msgstr "Verificar Cadena SHA-256"
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__attachment_count
+msgid "Attachments"
+msgstr "Adjuntos"
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_config_root
-msgid "Configuration"
-msgstr "Configuración"
-
-#. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_config
-msgid "Tracked Models"
-msgstr "Modelos Rastreados"
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Auditoría"
+msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.ui.menu,name:odoo_rewind.menu_rewind_auto_discover
@@ -92,24 +446,2786 @@ msgid "Auto-Configure ERP Models"
 msgstr "Auto-Configurar Modelos ERP"
 
 #. module: odoo_rewind
-#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_alert_rules
-msgid "Alert Rules"
-msgstr "Reglas de Alerta"
+#: model:ir.actions.server,name:odoo_rewind.action_rewind_auto_discover
+msgid "Auto-Configure Installed ERP Models"
+msgstr "Configurar los modelos instalados"
 
 #. module: odoo_rewind
-#: model:ir.model,name:odoo_rewind.model_rewind_commit
-msgid "Rewind Transaction Commit"
-msgstr "Operación Rewind (Commit)"
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__automation
+msgid "Automated Action"
+msgstr "Acción automatizada"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__guardrail_policy__auto
+msgid "Automatic ERP Guardrails"
+msgstr "Protección automática"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,help:odoo_rewind.field_rewind_model_config__track_children
+msgid ""
+"Automatically snapshot child One2many records before ON DELETE CASCADE and "
+"link child edits to this record's unified timeline."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "Aún no has hecho ningún cambio"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Aún no hay Puntos Seguros guardados (puedes crear uno desde"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Aún no hay versiones registradas para este documento."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Asset %(name)s has %(cnt)s posted depreciation entry/entries. "
+"Modify or dispose of the asset via Odoo Accounting."
+msgstr "BLOQUEADO: el activo %(name)s tiene %(cnt)s amortización(es) contabilizada(s). Modifícalo o dalo de baja desde Contabilidad."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Bank statement line %s is already reconciled. Unreconcile it in "
+"Accounting before modifying."
+msgstr "BLOQUEADO: la línea de extracto %s ya está conciliada. Rompe la conciliación en Contabilidad antes de modificarla."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Expense Report %(name)s is already posted/paid. Reverse the "
+"accounting journal entry instead."
+msgstr "BLOQUEADO: el informe de gastos %(name)s ya está contabilizado o pagado. Revierte su asiento contable."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Inventory Valuation Layer %s is an immutable FIFO/AVCO ledger entry"
+" and cannot be raw-reverted."
+msgstr "BLOQUEADO: la capa de valoración %s es un apunte FIFO/coste medio inalterable y no se puede revertir."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Invoice/Entry %(name)s is already reconciled/paid "
+"(payment_state=%(ps)s). Raw revert would break bank/payment reconciliation. "
+"Issue a Credit Note / Reversal instead."
+msgstr "BLOQUEADO: %(name)s ya está conciliada o pagada (payment_state=%(ps)s). Revertirla rompería la conciliación. Emite una factura rectificativa."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Journal item %s is reconciled with a payment. Unreconcile or issue "
+"a Credit Note."
+msgstr "BLOQUEADO: el apunte %s está conciliado con un pago. Rompe la conciliación o emite una factura rectificativa."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Landed Cost %s is already Done and posted to inventory valuation. "
+"Reverse the accounting journal entry instead."
+msgstr "BLOQUEADO: el coste en destino %s ya está validado y contabilizado en la valoración. Revierte su asiento contable."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Manufacturing Order %s is Done (components consumed & finished "
+"goods produced). Execute an Unbuild Order instead."
+msgstr "BLOQUEADO: la orden de fabricación %s está hecha (componentes consumidos y producto terminado). Usa una orden de desmontaje."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: POS Order %(name)s is already %(st)s. Raw revert would corrupt cash"
+" register & fiscal receipt sequencing. Issue a POS Refund instead."
+msgstr "BLOQUEADO: el pedido de TPV %(name)s ya está en estado %(st)s. Revertirlo rompería la caja y la numeración de tiques. Haz un reembolso en el TPV."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Payment %(name)s is in state '%(st)s'. Raw revert would corrupt "
+"bank journal & reconciliations. Use guided Payment Cancellation/Reset "
+"compensation."
+msgstr "BLOQUEADO: el pago %(name)s está en estado '%(st)s'. Revertirlo rompería el diario de banco y las conciliaciones. Usa la cancelación guiada del pago."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Payslip %(name)s is already %(st)s. Raw revert would break payroll "
+"accounting & legal filings. Create a Payroll Credit Note instead."
+msgstr "BLOQUEADO: la nómina %(name)s ya está en estado %(st)s. Revertirla rompería la contabilidad y las presentaciones legales. Crea una nómina rectificativa."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Purchase Order %(po)s already has received transfer(s) [%(p)s]. "
+"Return the received goods first."
+msgstr "BLOQUEADO: el pedido de compra %(po)s ya tiene recepciones [%(p)s]. Devuelve antes la mercancía."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Purchase Order %(po)s has posted Vendor Bill(s) [%(b)s]. Reverse "
+"the vendor bill first."
+msgstr "BLOQUEADO: el pedido de compra %(po)s tiene facturas contabilizadas [%(b)s]. Rectifica antes la factura del proveedor."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Purchase Order %s is Locked (Done). Unlock it via Odoo's Unlock "
+"button before modifying."
+msgstr "BLOQUEADO: el pedido de compra %s está bloqueado. Desbloquéalo con el botón de Odoo antes de modificarlo."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Raw revert of posted invoice/entry %s to '%s' corrupts fiscal "
+"sequencing. Use guided Credit Note / Reversal compensation instead."
+msgstr "BLOQUEADO: revertir la factura o asiento contabilizado %s a '%s' rompería la numeración fiscal. Usa la factura rectificativa guiada."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Record %s is cryptographically sealed by Odoo's inalterable_hash "
+"legal lock."
+msgstr "BLOQUEADO: el registro %s está sellado por el bloqueo legal inalterable de Odoo."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Repair Order %s is Done (parts consumed & billed) and cannot be "
+"raw-reverted."
+msgstr "BLOQUEADO: la orden de reparación %s está hecha (piezas consumidas y facturadas) y no se puede revertir."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Reverting 'posted_before' on %s would destroy Odoo's legal fiscal "
+"audit-trail lock."
+msgstr "BLOQUEADO: revertir 'posted_before' en %s destruiría el bloqueo legal de auditoría de Odoo."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Reverting 'posted_before' on %s would violate legal audit-trail "
+"immutability."
+msgstr "BLOQUEADO: revertir 'posted_before' en %s incumpliría la inalterabilidad del registro de auditoría."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Scrap Order %s is Done and already adjusted stock.quant inventory. "
+"Use an Inventory Adjustment instead."
+msgstr "BLOQUEADO: el desecho %s está hecho y ya ajustó el inventario. Usa un ajuste de inventario."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Sign Request %s is legally signed with a cryptographic audit trail "
+"and cannot be raw-reverted."
+msgstr "BLOQUEADO: la solicitud de firma %s está firmada legalmente y no se puede revertir."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Stock move %(name)s%(lots)s is Done. Raw write to '%(f)s' would "
+"desynchronize stock.quant inventory. Use guided Stock Return compensation "
+"instead."
+msgstr "BLOQUEADO: el movimiento %(name)s%(lots)s está hecho. Escribir en '%(f)s' descuadraría el inventario. Usa la devolución guiada."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Time Off request %s is already Approved (impacts payroll/work "
+"entries). Use HR Refuse/Reset workflow instead."
+msgstr "BLOQUEADO: la ausencia %s ya está aprobada (afecta a nóminas). Recházala o restablécela desde Ausencias."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Timesheet entry %(name)s is already billed on posted invoice "
+"%(inv)s. Issue a Credit Note on the invoice first."
+msgstr "BLOQUEADO: el parte de horas %(name)s ya está facturado en %(inv)s. Emite antes una factura rectificativa."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Transfer %s is already Done. Raw revert would reopen Validate and "
+"risk double stock deduction. Use guided Stock Return compensation instead."
+msgstr "BLOQUEADO: el traslado %s ya está hecho. Revertirlo permitiría validarlo otra vez y descontar el stock dos veces. Usa la devolución guiada."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"BLOCKED: Validated transfer %(name)s tracked Lots/Serials [%(lots)s]. Raw "
+"revert would corrupt lot traceability. Use guided Stock Return (preserves "
+"exact Lots/Serials)."
+msgstr "BLOQUEADO: el traslado validado %(name)s movió lotes o números de serie [%(lots)s]. Revertirlo rompería la trazabilidad. Usa la devolución guiada, que conserva los mismos lotes."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__old_display
+msgid "Before"
+msgstr "Antes"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Belay Agent Ledger"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid ""
+"Belay Policy §7 activa: ningún agente IA puede auto-aprobar solicitudes."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid ""
+"Belay Policy §7: An AI agent cannot approve its own restore request. Human "
+"administrator approval is required."
+msgstr "Un agente de IA no puede aprobar su propia solicitud de restauración. Tiene que aprobarla un administrador."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Belay Rollback"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid ""
+"Belay Rollback: ver y deshacer los cambios ERP realizados por este agente IA"
+msgstr ""
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_blame_wizard_form
+msgid "Blame"
+msgstr "Autoría"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__guardrail_policy__block
+msgid "Block All Restores"
+msgstr "Bloquear todas las restauraciones"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_wizard_line__risk_level__blocked
+msgid "Blocked"
+msgstr "Bloqueado"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__overall_risk__blocked
+msgid "Blocked / Needs Admin"
+msgstr "Bloqueado / Requiere administrador"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid "Blocked by ERP Guardrail"
+msgstr "Bloqueado por la protección del ERP"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_wizard__overall_risk__blocked
+msgid "Blocked by Guardrail / Simulation Error"
+msgstr "Bloqueado por una protección o por un error al simular"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Bloqueado por Guardrail ERP (requiere compensación legal)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Borrado por"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Borrados"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__boundary_chain_hash
+msgid "Boundary Chain Hash"
+msgstr "Hash de cadena del límite"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__boundary_commit_id
+msgid "Boundary Commit"
+msgstr "Commit límite"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_search
+msgid "Bulk & AI Operations"
+msgstr "Operaciones masivas y de IA"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_rule__trigger_type__bulk_write
+msgid "Bulk Modification"
+msgstr "Modificación masiva"
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_bulk_undo
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_bulk_undo
+msgid "Bulk Undo & AI Runs"
+msgstr "Deshacer Masivo e IA"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "Bulk Undo Completed"
+msgstr "Deshacer masivo completado"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_alert.py:0
+msgid "Bulk modification: %s records modified in commit %s."
+msgstr "Modificación masiva: %s registros modificados en el commit %s."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Buscar campo, valor o usuario..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Buscar campo, valor, persona o versión..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Buscar documento borrado..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Buscar pedido, cliente, campo o usuario..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Buscar pedido, punto seguro o campo..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Buscar registro, campo, valor o usuario..."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__category__business
+msgid "Business Data"
+msgstr "Datos de negocio"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid ""
+"Business-aware restore: order is cancelled through Odoo's own workflow "
+"(deliveries and procurements cancelled cleanly), then set back to Quotation."
+msgstr "Restauración con reglas de negocio: el pedido se cancela con el flujo de Odoo (entregas y aprovisionamientos incluidos) y vuelve a Presupuesto."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid ""
+"Business-aware restore: purchase order and pending receipts cancelled "
+"cleanly, then reset to RFQ."
+msgstr "Restauración con reglas de negocio: la compra y sus recepciones pendientes se cancelan y vuelve a Solicitud de presupuesto."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Cada elemento incluye su cabecera, líneas en cascada, Chatter y enlaces "
+"externos."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid ""
+"Cada vez que este agente ejecute una herramienta (crear, editar o borrar), "
+"aparecerá aquí lista para deshacer en 1 clic."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Cadena SHA-256 íntegra ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Cadena SHA-256:"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Cambiará solo este campo:"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/chatter_rewind_strip.xml:0
+msgid "Cambios recientes reversibles ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Campo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Campos"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__can_execute
+msgid "Can Execute"
+msgstr "Se puede ejecutar"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"Cannot delete posted accounting entry %s. Fiscal audit rules require a "
+"Credit Note / Reversal."
+msgstr "No se puede borrar el asiento contabilizado %s. La normativa fiscal exige una factura rectificativa."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"Cannot raw-modify '%s' on posted entry %s. Create a Credit Note / Reversal "
+"instead."
+msgstr "No se puede modificar '%s' en el asiento contabilizado %s. Emite una factura rectificativa."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid ""
+"Cannot raw-revert journal item on posted entry %s. Use Credit Note / "
+"Reversal."
+msgstr "No se puede revertir un apunte del asiento contabilizado %s. Emite una factura rectificativa."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__track_attachments
+msgid "Capture Attachments"
+msgstr "Guardar adjuntos"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__track_children
+msgid "Capture Cascade Children (One2many)"
+msgstr "Guardar líneas hijas (One2many)"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__track_chatter
+msgid "Capture Chatter & Followers"
+msgstr "Guardar conversación y seguidores"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__commit_ids
+msgid "Captured Commits"
+msgstr "Commits capturados"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Cargando historial del modelo..."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__child_count
+msgid "Cascade Children"
+msgstr "Líneas hijas"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__category
+msgid "Category"
+msgstr "Categoría"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Centro"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_recovery_home
+msgid "Centro de Recuperación"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Cerrar"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Certificado"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__change_id
+msgid "Change"
+msgstr "Cambio"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__change_count
+msgid "Change Count"
+msgstr "Número de cambios"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__change_ids
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_form
+msgid "Changes"
+msgstr "Cambios"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__changes_json
+msgid "Changes (JSON)"
+msgstr "Cambios (JSON)"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_sandbox_session__state__kept
+msgid "Changes Kept"
+msgstr "Cambios guardados"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__chatter_count
+msgid "Chatter Messages"
+msgstr "Mensajes de la conversación"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Chatter y adjuntos salvados"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__checkpoint_label
+msgid "Checkpoint Label"
+msgstr "Etiqueta del punto de control"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Child Line"
+msgstr "Línea hija"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Child Lines Active at This Point ("
+msgstr "Líneas activas en este punto ("
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Clonar como nuevo borrador"
+msgstr ""
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_ai_query_wizard_form
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_blame_wizard_form
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_compare_wizard_form
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__closed_at
+msgid "Closed At"
+msgstr "Cerrado el"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Cobertura Core ERP:"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__commit_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__commit_hash
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__commit_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__commit_hash
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__commit_id
+msgid "Commit"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__commit_hash
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__commit_hash
+msgid "Commit Hash"
+msgstr "Hash del commit"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Commit Timeline"
+msgstr "Línea de tiempo"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Commit Wizard"
+msgstr "Restaurar"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid "Commit hash '%s' not found."
+msgstr "No se ha encontrado el commit '%s'."
+
+#. module: odoo_rewind
+#: model:ir.model.constraint,message:odoo_rewind.constraint_rewind_commit_unique_hash
+msgid "Commit hash must be unique."
+msgstr "El hash del commit debe ser único."
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_commits
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_commits
+msgid "Commits"
+msgstr "Operaciones (Commits)"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Commits SHA-256"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Commits sellados"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__state__committed
+msgid "Committed"
+msgstr "Confirmado"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__company_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__company_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__company_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__company_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__company_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__company_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_compare_wizard_form
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config.py:0
+msgid "Compare Versions"
+msgstr "Comparar versiones"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__overall_risk__compensation_required
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_wizard_line__risk_level__compensation_required
+msgid "Compensation Required"
+msgstr "Requiere compensación"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__guardrail_policy__compensate_only
+msgid "Compensation Required for Terminal States"
+msgstr "Compensación obligatoria en estados finales"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__compensation_type
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__compensation_type
+msgid "Compensation Type"
+msgstr "Tipo de compensación"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Compensation requires a Done stock.picking."
+msgstr "La compensación requiere un traslado hecho."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Compensation requires a posted account.move."
+msgstr "La compensación requiere un asiento contabilizado."
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_search
+msgid "Compensations"
+msgstr "Compensaciones"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Comprometida"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Comprueba el campo exacto modificado antes de pulsar Deshacer o Abrir."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Computed field: recomputed automatically from restored inputs."
+msgstr "Campo calculado: se recalcula solo a partir de los datos restaurados."
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__category__configuration
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_config_root
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Confirm Rewind"
+msgstr "Confirmar la vuelta atrás"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid "Confirm Safe Restore"
+msgstr "Confirmar restauración segura"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Conflict: current value (%s) differs from commit value."
+msgstr "Conflicto: el valor actual (%s) no coincide con el de este cambio."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Conflict: modified again later in commit %(h)s (current: %(c)s)."
+msgstr "Conflicto: se modificó después en el commit %(h)s (actual: %(c)s)."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Congela vistas, permisos, automatizaciones e impuestos antes de tocar nada."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Crear foto de configuración"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_change__operation__create
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_change_search
+msgid "Created"
+msgstr "Creado"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_query_wizard__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__create_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_query_wizard__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__create_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/wizard/rewind_restore_wizard.py:0
+msgid "Created revert commit %s."
+msgstr "Commit de reversión %s creado."
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_event__severity__critical
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_rule__severity__critical
+msgid "Critical"
+msgstr "Crítica"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/list_shield_banner.xml:0
+msgid ""
+"Cualquier modificación o borrado masivo sobre esta selección quedará "
+"protegido en un único lote reversible en Rewind"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Cualquier persona o proceso"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Current"
+msgstr "Actual"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__current_display
+msgid "Current Value"
+msgstr "Valor actual"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid "Currently in Recycle Bin (%s):"
+msgstr "Ahora mismo en la papelera (%s):"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__import
+msgid "Data Import"
+msgstr "Importación de datos"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__change_date
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_alert_event_list
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_change_list
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_form
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_list
+msgid "Date"
+msgstr "Fecha"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Datos de cabecera guardados"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__commit_id
+msgid "Delete Commit"
+msgstr "Commit del borrado"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Delete Created Record"
+msgstr "Borrar registro creado"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Delete Record Created After Target Point"
+msgstr "Borrar registro creado después de ese punto"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_change__operation__unlink
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_change_search
+msgid "Deleted"
+msgstr "Borrado"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_trash_list
+msgid "Deleted By"
+msgstr "Borrado por"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_trash_list
+msgid "Deleted On"
+msgstr "Borrado el"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid ""
+"Delivery %s is already Done: cancelling the order would desynchronize stock."
+" Create a return first."
+msgstr "La entrega %s ya está hecha: cancelar el pedido descuadraría el stock. Crea antes una devolución."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "Descartar todo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Desde fecha"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Deshacer"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Deshacer esta acción"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Deshacer esta operación"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Deshacer incidente ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Deshacer todo ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Deshacer un incidente en bloque"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Deshacer última acción"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__line_ids
+msgid "Differences"
+msgstr "Diferencias"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_sandbox_session__state__discarded
+msgid "Discarded & Reverted"
+msgstr "Descartado y revertido"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_mail_thread__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_airbag_installer__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_query_wizard__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_service__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_demo_service__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_forensic_service__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_guardrail_service__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_health_service__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_hook_installer__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_engine__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__display_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__display_name
+msgid "Display Name"
+msgstr "Nombre a mostrar"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__target_name
+msgid "Document"
+msgstr "Documento"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__dry_run_executed
+msgid "Dry Run Executed"
+msgstr "Simulación ejecutada"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__dry_run_report
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid "Dry-Run Impact Report"
+msgstr "Informe de impacto de la simulación"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Dry-Run Rewind Here"
+msgstr "Simular la vuelta a este punto"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid "Dry-run blocked"
+msgstr "Simulación bloqueada"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__compensation
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__request_mode__compensation
+msgid "ERP Business Compensation"
+msgstr "Compensación de negocio"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_wizard__overall_risk__compensation_required
+msgid "ERP Compensation Required"
+msgstr "Requiere compensación"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_rule__trigger_type__guardrail_block
+msgid "ERP Guardrail Blocked Revert"
+msgstr "La protección del ERP ha bloqueado la reversión"
+
+#. module: odoo_rewind
+#: model:ir.model.constraint,message:odoo_rewind.constraint_rewind_model_config_unique_model
+msgid "Each model can only have one Rewind configuration."
+msgstr "Cada modelo solo puede tener una configuración de Rewind."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid ""
+"Edita pedidos, contactos o productos con total libertad; aparecerán aquí al "
+"instante."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Editados"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Ejecutando en Odoo..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Ejecutar demostración completa en 1 clic"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid ""
+"El valor en verde es el activo ahora mismo. Pulsa «Restaurar» en cualquier "
+"punto para volver solo en ese campo."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Elige quién y desde cuándo: verás primero qué es reversible y qué protege el"
+" Guardrail ERP."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Elige una de las 3 opciones. Rewind comprueba automáticamente la seguridad "
+"fiscal y de almacén antes de aplicar cambios."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_mail_thread
+msgid "Email Thread"
+msgstr "Hilo de correo electrónico"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "En Papelera relacional"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "En la Papelera"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Encontradas"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Escenarios de demostración"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/list_shield_banner.xml:0
+msgid "Escudo Rewind activo (lote reversible)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Esta operación ya fue revertida."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Estado real en base de datos tras el paso 1"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Este agente aún no ha modificado registros ERP"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Este es el valor que tiene guardado Odoo ahora mismo."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Evolución por campo"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__executed_commit_id
+msgid "Executed Commit"
+msgstr "Commit ejecutado"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "Executed restore request for %s."
+msgstr "Solicitud de restauración de %s ejecutada."
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__rpc
+msgid "External API / RPC"
+msgstr "API externa / RPC"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__field_label
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__field_label
+msgid "Field"
+msgstr "Campo"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Field '%s' cannot be restored directly."
+msgstr "El campo '%s' no se puede restaurar directamente."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__field_label
+msgid "Field / Action"
+msgstr "Campo / Acción"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__line_ids
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config.py:0
+msgid "Field Blame"
+msgstr "Quién cambió cada campo"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__field_mode
+msgid "Field Mode"
+msgstr "Modo de campos"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__field_name
+msgid "Field Name"
+msgstr "Nombre del campo"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_config_form
+msgid "Fields"
+msgstr "Campos"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Filtrar resultados..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Foto activa"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Foto de Configuración / Odoo Studio:"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config_snapshot.py:0
+msgid "Foto de configuración"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config_snapshot.py:0
+msgid "Foto de configuración (%s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid ""
+"Found %s matching change(s):\n"
+"%s"
+msgstr "%s cambio(s) encontrado(s):\n%s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid ""
+"Found %s security/guardrail alert(s):\n"
+"%s"
+msgstr "%s alerta(s) de seguridad o protección:\n%s"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__from_commit_id
+msgid "From Commit"
+msgstr "Desde el commit"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid ""
+"Full relational restore: %(c)s children, %(m)s chatter messages, %(a)s "
+"attachments, identity continuity."
+msgstr "Restauración relacional completa: %(c)s líneas, %(m)s mensajes, %(a)s adjuntos y misma identidad."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "Guardar cambios"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Guardar punto"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Guardar punto seguro (ej. Antes de negociar descuento)"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__note
+msgid "Guardrail / Conflict Note"
+msgstr "Nota de protección o conflicto"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__guardrail_policy
+msgid "Guardrail Policy"
+msgstr "Política de protección"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_alert.py:0
+msgid "Guardrail blocked revert on %s,%s: %s"
+msgstr "La protección ha bloqueado la reversión en %s,%s: %s"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid ""
+"Guardrail: part of this commit affects a terminal ERP state (posted entry / done transfer).\n"
+"                    A raw revert would corrupt your data. Use the guided business compensation instead."
+msgstr "Protección: parte de este cambio afecta a un estado final (asiento contabilizado o traslado hecho).\n                    Revertirlo sin más corrompería tus datos. Usa la compensación guiada."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Handled by the business-aware order cancellation."
+msgstr "Lo resuelve la cancelación del pedido con reglas de negocio."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__has_compensation
+msgid "Has Compensation"
+msgstr "Tiene compensación"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__has_conflict
+msgid "Has Conflict"
+msgstr "Tiene conflicto"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Hasta fecha"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid ""
+"Haz clic en cualquier hito del roadmap para ver qué cambió, simular el "
+"impacto o volver atrás (Alt+Z)."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Header Fields at This Point vs. Now"
+msgstr "Campos en este punto y ahora"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Herramientas IA / MCP activas"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_event__severity__high
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_rule__severity__high
+msgid "High"
+msgstr "Alta"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Historial"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Historial de"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Historial de versiones"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Historial del modelo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Historial por campo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Historial previo del registro"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Historial → Guardar punto"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Hoy"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_mail_thread__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_airbag_installer__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_query_wizard__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_service__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_demo_service__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_forensic_service__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_guardrail_service__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_health_service__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_hook_installer__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_engine__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__id
+msgid "ID"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.constraint,message:odoo_rewind.constraint_rewind_identity_map_unique_old_new
+msgid ""
+"Identity mapping between old_res_id and new_res_id must be unique per model."
+msgstr "La correspondencia entre el ID antiguo y el nuevo debe ser única por modelo."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid ""
+"Ilumina en el formulario los campos que han cambiado para restaurar uno solo"
+" con un clic"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Importación Excel / CSV"
+msgstr ""
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_search
+msgid "Imports"
+msgstr "Importaciones"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_trash_snapshot__state__deleted
+msgid "In Recycle Bin"
+msgstr "En la papelera"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Incidente activo en PostgreSQL. Pulsa ahora «"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__include_children
+msgid "Include Child Lines"
+msgstr "Incluir líneas hijas"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,help:odoo_rewind.field_rewind_model_config__track_attachments
+msgid ""
+"Include ir.attachment records (using Odoo 20 raw binary) in pre-delete "
+"Recycle Bin snapshots."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,help:odoo_rewind.field_rewind_model_config__track_chatter
+msgid ""
+"Include mail.message and mail.followers in pre-delete Recycle Bin snapshots."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__incoming_ref_count
+msgid "Incoming References"
+msgstr "Referencias entrantes"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_hook_installer
+msgid "Installs Rewind ORM tracking hooks on BaseModel"
+msgstr "Instala el registro de cambios de Rewind en BaseModel"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__chain_hash
+msgid "Integrity Chain Hash (SHA-256)"
+msgstr "Hash de la cadena de integridad (SHA-256)"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__integrity_status
+msgid "Integrity Status"
+msgstr "Estado de integridad"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "Integrity check passed: all %s commits verified cleanly."
+msgstr "Integridad comprobada: los %s commits son correctos."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+#: model:ir.actions.client,name:odoo_rewind.action_rewind_demo_studio
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_demo_studio
+msgid "Interactive Demo Lab"
+msgstr "Laboratorio de Demo Interactivo"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Ir directamente a este registro"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__is_locked
+msgid "Is Locked"
+msgstr "Bloqueado"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__item_key
+msgid "Item Key"
+msgstr "Clave del elemento"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid ""
+"Laboratorio interactivo sobre PostgreSQL real: dispara fallos críticos de "
+"ERP y verifica cómo Rewind recupera datos o aplica compensaciones legales "
+"sin corromper estados."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__current_value
+msgid "Last Recorded Value"
+msgstr "Último valor registrado"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_query_wizard__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__write_uid
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_ai_query_wizard__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__write_date
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid ""
+"Ledger inmutable SHA-256 · Reversión Saga en orden inverso con reporte "
+"honesto (Belay §10) y 19 protecciones de ERP."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Limpiar"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Limpiar búsqueda"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Loading unified timeline..."
+msgstr "Cargando la línea de tiempo..."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid ""
+"Locked: another change on this record requires ERP compensation (record-"
+"level atomicity)."
+msgstr "Bloqueado: otro cambio de este registro requiere compensación (el registro se trata como un todo)."
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_config_form
+msgid "Log"
+msgstr "Registro"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__log_write
+msgid "Log Changes"
+msgstr "Registrar cambios"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__log_create
+msgid "Log Creation"
+msgstr "Registrar creaciones"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__log_unlink
+msgid "Log Deletion"
+msgstr "Registrar borrados"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_event__severity__low
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_rule__severity__low
+msgid "Low"
+msgstr "Baja"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Líneas en"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Líneas protegidas ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Manufacturing Unbuild model (mrp.unbuild) is not installed."
+msgstr "El modelo de desmontaje (mrp.unbuild) no está instalado."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Masivo"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_rule__trigger_type__mass_delete
+msgid "Mass Deletion"
+msgstr "Borrado masivo"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_alert.py:0
+msgid "Mass deletion: %s records deleted in commit %s."
+msgstr "Borrado masivo: %s registros borrados en el commit %s."
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_event__severity__medium
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_rule__severity__medium
+msgid "Medium"
+msgstr "Media"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__model_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__model_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__target_model
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__root_model
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_change_search
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_config_form
+msgid "Model"
+msgstr "Modelo"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Model %s is configured with 'Block All Restores' policy."
+msgstr "El modelo %s tiene activa la política 'Bloquear todas las restauraciones'."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_trash.py:0
+msgid "Model %s is no longer installed."
+msgstr "El modelo %s ya no está instalado."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Model %s is not installed."
+msgstr "El modelo %s no está instalado."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_forensic.py:0
+msgid "Model '%s' does not exist."
+msgstr "El modelo '%s' no existe."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__model_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__model_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__model_name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__model_name
+msgid "Model Name"
+msgstr "Nombre del modelo"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Modelos ERP protegidos"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Modelos extra con hijos CASCADE detectados:"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Modelos rastreados"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_change__operation__write
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_change_search
+msgid "Modified"
+msgstr "Modificado"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__user_name
+msgid "Modified By"
+msgstr "Modificado por"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Modify:"
+msgstr "Modificar:"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "Modo Prueba"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Modo Prueba activo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Modo Prueba activo ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Modo técnico / Auditoría"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Mostrar solo Puntos Seguros"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Módulo convencional de historial"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "N/A"
+msgstr "N/D"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__name
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__is_bookmark
+msgid "Named Safe Point"
+msgstr "Punto seguro con nombre"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__new_res_id
+msgid "New Res"
+msgstr "Registro nuevo"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Ninguna versión coincide con tu búsqueda o rango de fechas."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Ningún campo coincide con el filtro."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Ningún otro campo ni línea del documento se verá afectado."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/wizard/rewind_restore_wizard.py:0
+msgid "No ERP business compensation action is required for this commit."
+msgstr "Este cambio no necesita ninguna compensación."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "No hay cambios que coincidan con tu filtro."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "No hay cambios recientes que coincidan con el filtro."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "No hay cambios registrados que coincidan con el filtro."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "No hay cambios seguros seleccionados para deshacer."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "No hay hitos en este rango de fechas o búsqueda."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "No hay ningún documento borrado pendiente de recuperación."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "No hay registros eliminados en la papelera de este modelo."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "No historical field data available at commit %s."
+msgstr "No hay datos históricos en el commit %s."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid "No matching changes found for '%s' (total commits in history: %s)."
+msgstr "No hay cambios que coincidan con '%s' (commits en el historial: %s)."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "No relational snapshot available; record cannot be restored."
+msgstr "No hay copia relacional; el registro no se puede restaurar."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid "No security or guardrail alerts recorded."
+msgstr "No hay alertas de seguridad ni de protección."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "No snapshot available."
+msgstr "No hay copia disponible."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "No tracked history entries found for this record yet."
+msgstr "Este registro todavía no tiene historial."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Not Yet Created"
+msgstr "Aún no creado"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Nueva foto"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Ocultar"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Ocultar ▴"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,help:odoo_rewind.field_rewind_commit__ai_agent_id
+msgid ""
+"Odoo 20 ai.agent ID that originated this commit (Belay-style per-agent "
+"ledger)."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__old_res_id
+msgid "Old Res"
+msgstr "Registro anterior"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__old_val_json
+msgid "Old Val Json"
+msgstr "Valor anterior (JSON)"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "Only a Rewind Administrator can approve or reject restore requests."
+msgstr "Solo un administrador de Rewind puede aprobar o rechazar solicitudes de restauración."
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__field_mode__include
+msgid "Only selected fields"
+msgstr "Solo los campos elegidos"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__operation
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__operation
+msgid "Operation"
+msgstr "Operación"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,help:odoo_rewind.field_rewind_model_config__parent_field_name
+msgid ""
+"Optional Many2one field pointing to the parent document for Unified Parent-"
+"Child Timeline (auto-detected for standard Odoo line models)."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,help:odoo_rewind.field_rewind_commit__checkpoint_label
+msgid ""
+"Optional label set by AI agents, scripts, bookmarks, or bulk operations."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__origin
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__origin
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__origin
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_search
+msgid "Origin"
+msgstr "Origen"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__root_res_id
+msgid "Original ID"
+msgstr "ID original"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__overall_risk
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__overall_risk
+msgid "Overall Risk"
+msgstr "Riesgo general"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "POS Refund action is not available on this record."
+msgstr "El reembolso de TPV no está disponible en este registro."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Panel Técnico y de Auditoría"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Papelera"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Papelera ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Papelera global de documentos eliminados"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__parent_field_name
+msgid "Parent Many2one Field"
+msgstr "Campo Many2one padre"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__parent_model
+msgid "Parent Model"
+msgstr "Modelo padre"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__parent_res_id
+msgid "Parent Record ID"
+msgstr "ID del registro padre"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__state__partially_reverted
+msgid "Partially Reverted"
+msgstr "Revertido en parte"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Payroll Credit Note action is not available on this record."
+msgstr "La nómina rectificativa no está disponible en este registro."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Pedir aprobación"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__state__pending
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_search
+msgid "Pending Approval"
+msgstr "Pendiente de aprobación"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__line_ids
+msgid "Planned Changes"
+msgstr "Cambios previstos"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__request_mode__point_in_time
+msgid "Point-in-Time Rewind"
+msgstr "Volver a un punto"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Point-in-Time Rewind blocked by ERP Guardrail: %s"
+msgstr "Vuelta atrás bloqueada por la protección del ERP: %s"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_form
+msgid "PostgreSQL Savepoint Dry-Run Report"
+msgstr "Informe de la simulación"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "PostgreSQL Savepoint Dry-Run:"
+msgstr "Simulación en PostgreSQL:"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__prev_hash
+msgid "Previous Chain Hash"
+msgstr "Hash de cadena anterior"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__protected_models_csv
+msgid "Protected Models Csv"
+msgstr "Modelos protegidos (CSV)"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Proteger descubiertos"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Protegido por Guardrail"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Protegido por Guardrail ERP"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Pulsa «"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Punto Seguro"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Punto seguro"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Punto seguro guardado"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Puntos Seguros"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Puntos Seguros ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Re-escanear"
+msgstr ""
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid "Re-run Dry-Run"
+msgstr "Volver a simular"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__reason
+msgid "Reason / Context"
+msgstr "Motivo / Contexto"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Rebobinado parcial (algunos pasos protegidos por Guardrail)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Recientes ("
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Reconstruyendo línea temporal..."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__record_label
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__record_label
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__record_label
+msgid "Record"
+msgstr "Registro"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__res_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__target_res_id
+msgid "Record ID"
+msgstr "ID del registro"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__display_name_snapshot
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__root_name
+msgid "Record Name"
+msgstr "Nombre del registro"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,help:odoo_rewind.field_rewind_alert_rule__threshold
+msgid "Record count threshold for mass_delete / bulk_write."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Record is already identical to its state at commit %s."
+msgstr "El registro ya es idéntico a su estado en el commit %s."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Record no longer exists."
+msgstr "El registro ya no existe."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Record was modified in %s later commit(s)."
+msgstr "El registro se modificó en %s commit(s) posterior(es)."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__change_count
+msgid "Records"
+msgstr "Registros"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Recupera documentos eliminados con todas sus líneas hijas y enlaces "
+"intactos."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Recuperar"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Recuperar completo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Recuperar todos ("
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_trash
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_trash
+msgid "Recycle Bin"
+msgstr "Papelera Relacional"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__request_mode__recycle_bin
+msgid "Recycle Bin Restore"
+msgstr "Restauración de la papelera"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__trash_id
+msgid "Recycle Bin Snapshot"
+msgstr "Copia en la papelera"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__trash_ids
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_form
+msgid "Recycle Bin Snapshots"
+msgstr "Copias en la papelera"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid "Recycle Bin snapshot #%s not found."
+msgstr "No se ha encontrado la copia n.º %s de la papelera."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__name
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Registro creado"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Registro eliminado (respaldado en Papelera)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Registros borrados recuperables en la papelera de este modelo"
+msgstr ""
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_form
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_list
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__state__rejected
+msgid "Rejected"
+msgstr "Rechazada"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_config_form
+msgid "Relational Capture"
+msgstr "Captura relacional"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__subgraph_json
+msgid "Relational Subgraph (JSON)"
+msgstr "Subgrafo relacional (JSON)"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__repaired_ref_count
+msgid "Repaired References"
+msgstr "Referencias reparadas"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "Request Approved & Executed"
+msgstr "Solicitud aprobada y ejecutada"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid "Request Manager Approval"
+msgstr "Pedir aprobación al responsable"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__request_mode
+msgid "Request Mode"
+msgstr "Tipo de solicitud"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__requester_id
+msgid "Requested By"
+msgstr "Solicitado por"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_form
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_list
+msgid "Requested On"
+msgstr "Solicitado el"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/wizard/rewind_restore_wizard.py:0
+msgid "Requested from Safe Restore Wizard on commit %s."
+msgstr "Solicitado desde el asistente de restauración, commit %s."
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_form
+msgid "Requester Reason"
+msgstr "Motivo de la solicitud"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard__res_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__res_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__res_id
+msgid "Res"
+msgstr "Reg."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Restaurar"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Restaurar a"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Restaurar solo configuración"
+msgstr ""
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_trash_list
+msgid "Restore"
+msgstr "Restaurar"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__restored_commit_id
+msgid "Restore Commit"
+msgstr "Commit de restauración"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Restore Deleted Record"
+msgstr "Restaurar registro borrado"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Restore Record Deleted After Target Point"
+msgstr "Restaurar registro borrado después de ese punto"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_trash_form
+msgid "Restore with Children, Chatter & Identity"
+msgstr "Restaurar con líneas, conversación e identidad"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_config_snapshot__state__restored
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_trash_snapshot__state__restored
+msgid "Restored"
+msgstr "Restaurado"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__restored_changes_count
+msgid "Restored Changes Count"
+msgstr "Cambios restaurados"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__restored_date
+msgid "Restored Date"
+msgstr "Fecha de restauración"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__restored_res_id
+msgid "Restored Record ID"
+msgstr "ID del registro restaurado"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Restores full relational snapshot."
+msgstr "Restaura la copia relacional completa."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Resultado verificado con Rewind (paso 2)"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__keep_days
+msgid "Retention (Days)"
+msgstr "Conservación (días)"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Reversible"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__selected
+msgid "Revert"
+msgstr "Revertir"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__request_mode__revert_commit
+msgid "Revert Commit"
+msgstr "Commit de reversión"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__state__reverted
+msgid "Reverted"
+msgstr "Revertido"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "Reverted %s operation(s) cleanly (%s)."
+msgstr "%s operación(es) revertida(s) limpiamente (%s)."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__reverted_by_ids
+msgid "Reverted By"
+msgstr "Revertido por"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/chatter_rewind_strip.xml:0
+msgid "Revertir"
+msgstr ""
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_search
+msgid "Reverts"
+msgstr "Revierte"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__reverts_commit_id
+msgid "Reverts Commit"
+msgstr "Revierte el commit"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__reviewer_id
+msgid "Reviewed By"
+msgstr "Revisado por"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__review_date
+msgid "Reviewed On"
+msgstr "Revisado el"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__review_note
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_form
+msgid "Reviewer Note"
+msgstr "Nota del revisor"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "Revirtiendo..."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid ""
+"Revisa todos los cambios recientes o recupera registros borrados sin salir "
+"de esta vista."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Revisa y deshaz tus últimos cambios viendo exactamente qué campo cambió."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Revisar"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Revisar y aprobar"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_root
+msgid "Rewind"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:res.groups,name:odoo_rewind.group_rewind_admin
+msgid "Rewind / Administrator"
+msgstr "Rewind / Administrador"
+
+#. module: odoo_rewind
+#: model:res.groups,name:odoo_rewind.group_rewind_restorer
+msgid "Rewind / Restorer"
+msgstr "Rewind / Restaurador"
+
+#. module: odoo_rewind
+#: model:res.groups,name:odoo_rewind.group_rewind_viewer
+msgid "Rewind / Viewer"
+msgstr "Rewind / Consulta"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_forensic_service
+msgid "Rewind 1-Click Forensic Audit Certificate Service"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_ai_query_wizard
+msgid "Rewind Ask the History"
+msgstr "Rewind: preguntar al historial"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_ai_service
+msgid "Rewind Ask the History & Odoo 20 AI/MCP Tool Service"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_compare_wizard_line
+msgid "Rewind Compare Versions Line"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_compare_wizard
+msgid "Rewind Compare Versions Wizard"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_config_snapshot
+msgid "Rewind Configuration & Studio Safety Snapshot"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_guardrail_service
+msgid "Rewind ERP Guardrail & Business Compensation Service"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_blame_wizard_line
+msgid "Rewind Field Blame Line"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_blame_wizard
+msgid "Rewind Field Blame Wizard"
+msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_change
-msgid "Rewind Field Change"
+msgid "Rewind Field Change Entry"
 msgstr "Cambio de Campo Rewind"
 
 #. module: odoo_rewind
-#: model:ir.model,name:odoo_rewind.model_rewind_trash
-msgid "Rewind Relational Recycle Bin"
-msgstr "Papelera Relacional Rewind"
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "Rewind Integrity Check"
+msgstr "Comprobación de integridad"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_demo_service
+msgid "Rewind Interactive Demo Studio Service"
+msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_sandbox_session
@@ -117,11 +3233,1176 @@ msgid "Rewind Live What-If Sandbox Session"
 msgstr "Sesión de Modo Prueba en Vivo Rewind"
 
 #. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_identity_map
+msgid "Rewind Logical Identity Continuity Map"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_health_service
+msgid "Rewind Partner Recoverability Health Diagnostics"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_trash_snapshot
+msgid "Rewind Relational Recycle Bin Snapshot"
+msgstr ""
+
+#. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_restore_request
-msgid "Rewind Restore Approval Request"
+msgid "Rewind Restore & Compensation Approval Request"
 msgstr "Solicitud de Aprobación de Restauración"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__revert
+msgid "Rewind Revert"
+msgstr "Reversión de Rewind"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_restore_engine
+msgid "Rewind Safe Restore & Dry-Run Simulation Engine"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_restore_wizard
+msgid "Rewind Safe Restore & Dry-Run Wizard"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Rewind Safe Restore Compensation"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_restore_wizard_line
+msgid "Rewind Safe Restore Wizard Line"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_alert_event
+msgid "Rewind Security & Audit Alert Event"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_alert_rule
+msgid "Rewind Suspicious Activity & Alert Rule"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Rewind Time Machine"
+msgstr "Máquina del tiempo de Rewind"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_model_config
 msgid "Rewind Tracked Model Configuration"
 msgstr "Configuración de Modelos Rastreados"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_commit
+msgid "Rewind Transaction Commit"
+msgstr "Operación Rewind (Commit)"
+
+#. module: odoo_rewind
+#: model:ir.model,name:odoo_rewind.model_rewind_ai_airbag_installer
+msgid "Rewind Zero-Config AI & MCP Auto-Airbag"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Rewind for Odoo 20"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.module.module,shortdesc:base.module_odoo_rewind
+msgid "Rewind for Odoo — Enterprise Time Machine, Safe Restore & AI Airbag"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Rewind — Historial y Modo Prueba"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.actions.server,name:odoo_rewind.ir_cron_rewind_purge_expired_history_ir_actions_server
+msgid "Rewind: Purge Expired Change History"
+msgstr "Rewind: purgar historial caducado"
+
+#. module: odoo_rewind
+#: model:ir.actions.server,name:odoo_rewind.action_server_bulk_undo_selected
+msgid "Rewind: Safe Bulk Undo Selected Commits (Newest First)"
+msgstr "Rewind: deshacer commits elegidos (del más nuevo al más antiguo)"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__risk_level
+msgid "Risk Level"
+msgstr "Nivel de riesgo"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Rollback de cambios de este Agente IA"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_identity_map__root_identity_uuid
+msgid "Root Identity Uuid"
+msgstr "UUID de identidad raíz"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__rule_id
+msgid "Rule"
+msgstr "Regla"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid "Run Business Compensation"
+msgstr "Ejecutar la compensación"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__overall_risk__safe
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_wizard__overall_risk__safe
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_wizard_line__risk_level__safe
+msgid "Safe"
+msgstr "Seguro"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_config_form
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid "Safe Restore"
+msgstr "Restauración segura"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_form
+msgid "Safe Restore (Dry-Run)"
+msgstr "Restauración segura (simulación)"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/wizard/rewind_restore_wizard.py:0
+msgid "Safe Restore Completed"
+msgstr "Restauración completada"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Safe Restore blocked by ERP Guardrail on %(r)s: %(n)s"
+msgstr "Restauración bloqueada por la protección del ERP en %(r)s: %(n)s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Safe Restore blocked by ERP Guardrail: %s"
+msgstr "Restauración bloqueada por la protección del ERP: %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "Safe Restore — Commit %s"
+msgstr "Restauración segura: commit %s"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_list
+msgid "Safe Undo (Dry-Run)"
+msgstr "Deshacer (simular)"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid ""
+"Safe: the simulated restore completed cleanly inside a PostgreSQL savepoint."
+msgstr "Seguro: la restauración simulada ha terminado sin problemas."
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Salud ERP, Fotos de Configuración (Safe Studio) y consolas avanzadas."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Salud ERP:"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__sandbox_session_id
+msgid "Sandbox Session"
+msgstr "Sesión de prueba"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__dry_run_summary
+msgid "Savepoint Dry-Run Report"
+msgstr "Informe de la simulación"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__cron
+msgid "Scheduled Action"
+msgstr "Acción planificada"
+
+#. module: odoo_rewind
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_security
+msgid "Security"
+msgstr "Seguridad"
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_alert_events
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_alert_events
+msgid "Security Alerts"
+msgstr "Alertas de Seguridad"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "Seguir probando"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Select at least one safe change to revert."
+msgstr "Elige al menos un cambio seguro para revertir."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__field_ids
+msgid "Selected Fields"
+msgstr "Campos elegidos"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__semantic_action
+msgid "Semantic Action"
+msgstr "Acción semántica"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__semantic_warning
+msgid "Semantic Warning"
+msgstr "Aviso semántico"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid ""
+"Semantic dependency: [%(f)s] changed later in commit %(h)s, possibly because"
+" of this value. Review before reverting '%(x)s' alone."
+msgstr "Dependencia: [%(f)s] cambió después en el commit %(h)s, quizá por este valor. Revísalo antes de revertir solo '%(x)s'."
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_alert_rule__trigger_type__sensitive_config
+msgid "Sensitive Configuration Change"
+msgstr "Cambio de configuración sensible"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_alert.py:0
+msgid "Sensitive configuration modified (%s) in commit %s."
+msgstr "Configuración sensible modificada (%s) en el commit %s."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__severity
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__severity
+msgid "Severity"
+msgstr "Gravedad"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid ""
+"Siempre disponible para recuperar borrados o deshacer cambios de este "
+"modelo."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Simular impacto"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Simular rollback completo (Dry-Run)"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__simulation_error
+msgid "Simulation Error"
+msgstr "Error en la simulación"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Sin bloqueos fiscales ni de almacén: recuperación limpia disponible."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Sin diferencias de campos escalares"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Sin operaciones pendientes de revertir"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__snapshot_date
+msgid "Snapshot Date"
+msgstr "Fecha de la copia"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_trash.py:0
+msgid "Snapshot payload is empty or corrupted."
+msgstr "La copia está vacía o dañada."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__started_at
+msgid "Started At"
+msgstr "Iniciado el"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__state
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__state
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__state
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__state
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__state
+msgid "State"
+msgstr "Estado"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "State at Commit"
+msgstr "Estado en el commit"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Stock return action is not available."
+msgstr "La devolución de almacén no está disponible."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/wizard/rewind_restore_wizard.py:0
+msgid "Submitted request '%s' to Rewind Administrators."
+msgstr "Solicitud '%s' enviada a los administradores de Rewind."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__summary_text
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__summary
+msgid "Summary"
+msgstr "Resumen"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__system
+msgid "System"
+msgstr "Sistema"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid ""
+"TAMPERING DETECTED: %s of %s commits failed SHA-256 chain verification!"
+msgstr "MANIPULACIÓN DETECTADA: %s de %s commits no superan la verificación SHA-256."
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__integrity_status__tampered
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_search
+msgid "Tampered"
+msgstr "Manipulado"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_request__commit_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard__commit_id
+msgid "Target Commit"
+msgstr "Commit de destino"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Target commit %s does not exist."
+msgstr "El commit de destino %s no existe."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "Target commit not found."
+msgstr "No se ha encontrado el commit de destino."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Target record %s,%s no longer exists."
+msgstr "El registro %s,%s ya no existe."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_model_config__model_name
+msgid "Technical Name"
+msgstr "Nombre técnico"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config_snapshot.py:0
+msgid "This configuration snapshot is already %s."
+msgstr "Esta foto de configuración ya está %s."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "This request has already been processed."
+msgstr "Esta solicitud ya se ha procesado."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_sandbox.py:0
+msgid "This sandbox session is already closed."
+msgstr "Esta sesión de prueba ya está cerrada."
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_trash.py:0
+msgid "This snapshot was already restored as %s (ID %s)."
+msgstr "Esta copia ya se restauró como %s (ID %s)."
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__threshold
+msgid "Threshold"
+msgstr "Umbral"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Tienes solicitudes de aprobación de restauración enviadas por tu equipo."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.actions.client,name:odoo_rewind.action_rewind_time_machine_panel
+msgid "Time Machine"
+msgstr "Máquina del tiempo"
+
+#. module: odoo_rewind
+#: model:ir.module.module,summary:base.module_odoo_rewind
+msgid ""
+"Time Machine & ERP-Safe Undo for Odoo 20: Live What-If Sandbox, pre-ON "
+"DELETE CASCADE Recycle Bin, Incoming Reference Repair, ERP Guardrails, Zero-"
+"Config AI/MCP Airbag, Safe Studio Snapshots & SHA-256 Forensic Certificates."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_timeline
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_timeline
+msgid "Timeline"
+msgstr "Línea de Tiempo"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard__to_commit_id
+msgid "To Commit (blank = Current)"
+msgstr "Hasta el commit (vacío = actual)"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Todos"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Todos los Puntos Seguros guardados por tu equipo para volver a un estado "
+"conocido en 1 clic."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid ""
+"Todos los cambios realizados aquí se pueden descartar en 1 clic sin dejar "
+"rastro."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.actions.act_window,name:odoo_rewind.action_rewind_config
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_config
+msgid "Tracked Models"
+msgstr "Modelos Rastreados"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__trash_id
+msgid "Trash"
+msgstr "Papelera"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_rule__trigger_type
+msgid "Trigger Type"
+msgstr "Tipo de aviso"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Tus últimos cambios"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Unified Lineage & Point-in-Time Reconstructor ·"
+msgstr "Historial unificado y reconstrucción de cada momento ·"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "Unified Parent + Child Lines"
+msgstr "Documento y líneas juntos"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Unsupported compensation type: %s"
+msgstr "Tipo de compensación no admitido: %s"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__integrity_status__unverified
+msgid "Unverified"
+msgstr "Sin verificar"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Usa la barra superior para revisar, guardar o descartar todo."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_alert_event__user_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__user_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__user_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_config_snapshot__user_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_sandbox_session__user_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_trash_snapshot__user_id
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_change_search
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_search
+msgid "User"
+msgstr "Usuario"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__ui
+msgid "User Interface"
+msgstr "Interfaz de usuario"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__integrity_status__valid
+msgid "Valid"
+msgstr "Válido"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Valor actual en"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Valor en"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__restore_display
+msgid "Value to Restore"
+msgstr "Valor que se restaura"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Ver datos completos en"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Ver detalle"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "Ver detalle ▾"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Ver historial general y papelera de este modelo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "Ver las acciones capturadas en esta sesión"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "Ver todo"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "Verificando y aplicando..."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.actions.server,name:odoo_rewind.action_rewind_verify_integrity
+#: model:ir.ui.menu,name:odoo_rewind.menu_rewind_verify
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_commit_form
+msgid "Verify Integrity Chain"
+msgstr "Verificar Cadena SHA-256"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Volver a este punto"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"Vuelve atrás todo lo ocurrido en bloque desde una hora, usuario o agente IA."
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__guardrail_policy__warn
+msgid "Warn Only"
+msgstr "Solo avisar"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_request__overall_risk__warning
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_wizard_line__risk_level__warning
+msgid "Warning"
+msgstr "Aviso"
+
+#. module: odoo_rewind
+#: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_restore_wizard__overall_risk__warning
+msgid "Warning (Conflicts / Semantic Dependencies)"
+msgstr "Aviso (conflictos o dependencias)"
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_wizard_form
+msgid ""
+"Warning: conflicts or semantic dependencies detected. Conflicting rows are "
+"unselected by default."
+msgstr "Aviso: hay conflictos o dependencias. Las filas en conflicto no están marcadas."
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_ai_query_wizard_form
+msgid ""
+"Who changed price on S00052? / Show deleted records / Blocked guardrails"
+msgstr "¿Quién cambió el precio de S00052? / registros borrados / protecciones activadas"
+
+#. module: odoo_rewind
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_blame_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_compare_wizard_line__wizard_id
+#: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "Asistente"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "Ya deshecho"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "acción(es)"
+msgstr ""
+
+#. module: odoo_rewind
+#: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_config_form
+msgid "auto-detected (e.g. order_id)"
+msgstr "automático (p. ej. order_id)"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "borrados"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "cambio(s) de configuración ·"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "campo(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "commit)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "commits)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "creados ·"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "editados ·"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "efecto(s) interno(s) asociado(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "eliminado"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "en cualquier documento)."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "enlace(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+msgid "enlace(s) externo(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "enlace(s) externo(s) ·"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "facturas/stock irreversibles"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "línea(s) guardada(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/model_rewind_button.xml:0
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "línea(s) protegida(s) ·"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "línea(s) ·"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "líneas recreadas o limpiadas"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "modelos ·"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "más)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid "newer commit(s))"
+msgstr "commit(s) más reciente(s))"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "operación(es) de negocio intactas"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid ""
+"operación(es) protegida(s) por Guardrail fiscal/stock (se omitirán "
+"automáticamente)."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "operación(es):"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "pasos en orden inverso"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "pendiente(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "reg. /"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "reg. internos"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "registro(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "registro(s) más"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "resultado(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
+msgid "solicitud(es) pendiente(s)"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "versión(es) selladas con cadena SHA-256."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/form_rewind_drawer.xml:0
+msgid "vuelven a"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/floating_undo_bar.xml:0
+msgid "y"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid ""
+"·\n"
+"                                        Blocked/Compensation:"
+msgstr "·\n                                        Bloqueado/Compensación:"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid ""
+"·\n"
+"                                        Delete:"
+msgstr "·\n                                        Borrar:"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+msgid ""
+"·\n"
+"                                        Restore/Create:"
+msgstr "·\n                                        Restaurar/Crear:"
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid ""
+"» o «Ejecutar demostración completa en 1 clic» para crear registros reales "
+"en Odoo 20 y ver la prueba en vivo."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+msgid "» para ejecutar Rewind y comprobar la recuperación."
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "¿Qué necesitas arreglar?"
+msgstr ""
+
+#. module: odoo_rewind
+#: model:ir.actions.client,name:odoo_rewind.action_rewind_recovery_home
+msgid "¿Qué quieres arreglar?"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Íntegra"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Última hora"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Últimas 24 h"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-javascript
+#: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
+msgid "Últimos 15 min"
+msgstr ""
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_hooks.py:0
+msgid "Yes"
+msgstr "Sí"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_hooks.py:0
+msgid "No"
+msgstr "No"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Restored to an earlier version (%s undone)"
+msgstr "Vuelta a una versión anterior (%s deshecho)"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "Field restored: %s"
+msgstr "Campo restaurado: %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config.py:0
+msgid "Rewind: Time Machine"
+msgstr "Rewind: máquina del tiempo"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config.py:0
+msgid "Rewind: Compare Versions"
+msgstr "Rewind: comparar versiones"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config.py:0
+msgid "Rewind: Field Blame"
+msgstr "Rewind: quién cambió cada campo"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config.py:0
+msgid "Time Machine — %s"
+msgstr "Máquina del tiempo — %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_ai.py:0
+msgid "%(name)s and %(count)s more"
+msgstr "%(name)s y %(count)s más"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "Risk: %s"
+msgstr "Riesgo: %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "Simulated effects: %(modify)s modified, %(create)s created or restored, %(delete)s deleted"
+msgstr "Efectos simulados: %(modify)s modificados, %(create)s creados o restaurados, %(delete)s borrados"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_request.py:0
+msgid "Conflicts: %(conflicts)s | Warnings: %(warnings)s | Guardrails: %(guardrails)s"
+msgstr "Conflictos: %(conflicts)s | Avisos: %(warnings)s | Protecciones: %(guardrails)s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "No changes"
+msgstr "Sin cambios"
+
+#. module: odoo_rewind
+#: model:rewind.alert.rule,name:odoo_rewind.rewind_alert_mass_delete
+msgid "Mass Deletion Detected"
+msgstr "Borrado en masa"
+
+#. module: odoo_rewind
+#: model:rewind.alert.rule,name:odoo_rewind.rewind_alert_guardrail_block
+msgid "ERP Guardrail Blocked Unsafe Revert"
+msgstr "Reversión peligrosa bloqueada"
+
+#. module: odoo_rewind
+#: model:rewind.alert.rule,name:odoo_rewind.rewind_alert_sensitive_config
+msgid "Sensitive System Configuration Modified"
+msgstr "Configuración sensible modificada"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "%(record)s goes back (%(values)s)"
+msgstr "%(record)s vuelve atrás (%(values)s)"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_engine.py:0
+msgid "%s goes back"
+msgstr "%s vuelve atrás"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "Revert of %s: "
+msgstr "Reversión de %s: "
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "created"
+msgstr "creado(s)"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "deleted"
+msgstr "borrado(s)"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_commit.py:0
+msgid "modified"
+msgstr "modificado(s)"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_change.py:0
+msgid "Created %s"
+msgstr "Creó %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_change.py:0
+msgid "Deleted %s"
+msgstr "Borró %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_change.py:0
+msgid "Modified %s"
+msgstr "Modificó %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_change.py:0
+msgid " (+%s more)"
+msgstr " (+%s más)"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Compensation: Credit Note for %s"
+msgstr "Compensación: rectificativa de %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Compensation: Cancel Payment %s"
+msgstr "Compensación: pago %s cancelado"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Compensation: Return Transfer for %s"
+msgstr "Compensación: devolución de %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Compensation: Unbuild %s"
+msgstr "Compensación: desmontaje de %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Compensation: POS Refund for %s"
+msgstr "Compensación: reembolso de %s"
+
+#. module: odoo_rewind
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_guardrail.py:0
+msgid "Compensation: Payroll Credit Note for %s"
+msgstr "Compensación: rectificación de la nómina %s"
