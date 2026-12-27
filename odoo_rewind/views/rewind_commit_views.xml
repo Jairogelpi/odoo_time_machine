@@ -16,7 +16,7 @@
                 <field name="state" widget="badge" decoration-success="state == 'committed'" decoration-warning="state == 'partially_reverted'"/>
                 <field name="integrity_status" optional="hide"/>
                 <field name="company_id" optional="hide" groups="base.group_multi_company"/>
-                <button name="action_open_restore_wizard" type="object" string="Safe Undo (Dry-Run)" icon="fa-undo"
+                <button name="action_open_restore_wizard" type="object" string="Safe Undo (Dry-Run)" icon="undo"
                         invisible="state == 'reverted'" groups="odoo_rewind.group_rewind_restorer"/>
             </list>
         </field>

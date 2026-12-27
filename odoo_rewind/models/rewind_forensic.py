@@ -5,6 +5,8 @@ import json
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError
 
+from .rewind_hooks import field_label
+
 
 class RewindForensicService(models.AbstractModel):
     """1-Click Printable Forensic Audit Certificate sealed with SHA-256.
@@ -32,7 +34,7 @@ class RewindForensicService(models.AbstractModel):
         else:
             display_name = f"{res_model} #{res_id} (Deleted / Archived)"
 
-        model_label = self.env[res_model]._description or res_model
+        model_label = self.env["ir.model"]._get(res_model).name or res_model
         timeline = self.env["rewind.change"].get_unified_timeline(res_model, res_id, include_children=True)[:200]
         chain_status = self.env["rewind.commit"].sudo().verify_hash_chain()
         id_chain = self.env["rewind.identity.map"].sudo().resolve_lineage_ids(res_model, res_id)
@@ -75,6 +77,7 @@ class RewindForensicService(models.AbstractModel):
 
         esc = html_lib.escape
         nodes_html = []
+        op_names = {"create": "Creación", "write": "Cambio", "unlink": "Borrado"}
         for idx, ch in enumerate(timeline):
             is_latest = idx == 0
             try:
@@ -86,13 +89,15 @@ class RewindForensicService(models.AbstractModel):
                 if fname.startswith("_"):
                     continue
                 if isinstance(delta, dict) and ("old" in delta or "new" in delta):
-                    flabel = esc(str(delta.get("string") or fname))
+                    flabel = esc(field_label(self.env, ch.model_name, fname, delta))
                     old_v = esc(str(delta.get("old_display", delta.get("old", "—"))))
                     new_v = esc(str(delta.get("new_display", delta.get("new", "—"))))
+                    # a safe point records values that did not change: show them once
+                    before = "" if old_v in ("", new_v) else f"<del class='old'>{old_v}</del> <span class='arrow'>&rarr;</span> "
                     diff_lines.append(
                         f"<div class='diff-row'>"
                         f"<span class='diff-field'>{flabel}</span>"
-                        f"<span class='diff-vals'><del class='old'>{old_v}</del> <span class='arrow'>&rarr;</span> <ins class='new'>{new_v}</ins></span>"
+                        f"<span class='diff-vals'>{before}<ins class='new'>{new_v}</ins></span>"
                         f"</div>"
                     )
             if not diff_lines:
@@ -115,7 +120,7 @@ class RewindForensicService(models.AbstractModel):
                 f"    <div class='card-top'>"
                 f"      <div>"
                 f"        <div class='kicker'>{dt_str} · <strong>{user_str}</strong> · origen: {origin_str}</div>"
-                f"        <div class='card-title'>{rec_ref} <span class='op-badge {op_cls}'>{esc(ch.operation.upper())}</span></div>"
+                f"        <div class='card-title'>{rec_ref} <span class='op-badge {op_cls}'>{esc(op_names.get(ch.operation, ch.operation) if not ch.commit_id.is_bookmark else "Punto seguro")}</span></div>"
                 f"      </div>"
                 f"      {active_pill}"
                 f"    </div>"

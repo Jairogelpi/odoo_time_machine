@@ -5,7 +5,6 @@ from odoo import models
 _logger = logging.getLogger(__name__)
 
 _ORIG_AI_TOOL_RUN = None
-_AIRBAG_INSTALLED = False
 
 
 def _extract_agent_attribution(env, record, tools_context):
@@ -77,6 +76,12 @@ def _rewind_ai_tool_run(self, record, arguments, tools_context):
         return _ORIG_AI_TOOL_RUN(self.with_context(rewind_in_ai_tool=True), record, arguments, tools_context)
 
 
+def airbag_is_active(env):
+    """True when AI tool calls of this database go through the airbag."""
+    server_action_cls = env.registry.models.get("ir.actions.server")
+    return getattr(server_action_cls, "_ai_tool_run", None) is _rewind_ai_tool_run
+
+
 class RewindAIAirbagInstaller(models.AbstractModel):
     """Installs the Zero-Config AI/MCP Auto-Airbag when Odoo 20's ``ai`` addon is present."""
 
@@ -84,13 +89,13 @@ class RewindAIAirbagInstaller(models.AbstractModel):
     _description = "Rewind Zero-Config AI & MCP Auto-Airbag"
 
     def _register_hook(self):
-        global _ORIG_AI_TOOL_RUN, _AIRBAG_INSTALLED
+        global _ORIG_AI_TOOL_RUN
         super()._register_hook()
-        if _AIRBAG_INSTALLED:
-            return
+        # Odoo rebuilds this class whenever a registry is loaded (module install, upgrade, another
+        # database), so the check is made on the class itself and not on a process-wide flag.
         server_action_cls = self.env.registry.models.get("ir.actions.server")
-        if server_action_cls and hasattr(server_action_cls, "_ai_tool_run"):
-            _ORIG_AI_TOOL_RUN = server_action_cls._ai_tool_run
+        current = getattr(server_action_cls, "_ai_tool_run", None)
+        if current and current is not _rewind_ai_tool_run:
+            _ORIG_AI_TOOL_RUN = current
             server_action_cls._ai_tool_run = _rewind_ai_tool_run
-            _AIRBAG_INSTALLED = True
             _logger.info("Rewind Zero-Config AI & MCP Auto-Airbag installed on ir.actions.server._ai_tool_run.")

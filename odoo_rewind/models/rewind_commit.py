@@ -157,23 +157,30 @@ class RewindCommit(models.Model):
             changes = commit.change_ids
             commit.change_count = len(changes)
             if commit.reverts_commit_id:
-                prefix = f"Revert {commit.reverts_commit_id.commit_hash}: "
+                prefix = self.env._("Revert of %s: ", commit.reverts_commit_id.commit_hash)
             elif commit.checkpoint_label:
-                prefix = f"[{commit.checkpoint_label}] "
+                prefix = f"{commit.checkpoint_label}: "
             else:
                 prefix = ""
             if not changes:
-                commit.summary = f"{prefix}Empty commit"
+                commit.summary = prefix + self.env._("No changes")
                 continue
             ops = {}
             for ch in changes:
                 ops[ch.operation] = ops.get(ch.operation, 0) + 1
-            parts = [f"{cnt} {op}" for op, cnt in sorted(ops.items())]
-            models_touched = sorted(set(changes.mapped("model_name")))
+            names = {
+                "create": self.env._("created"),
+                "unlink": self.env._("deleted"),
+                "write": self.env._("modified"),
+            }
+            parts = [f"{cnt} {names.get(op, op)}" for op, cnt in sorted(ops.items())]
+            models_touched = sorted(
+                self.env["ir.model"]._get(name).display_name or name for name in set(changes.mapped("model_name"))
+            )
             model_str = ", ".join(models_touched[:3])
             if len(models_touched) > 3:
                 model_str += f" (+{len(models_touched) - 3})"
-            commit.summary = f"{prefix}{', '.join(parts)} on {model_str}"
+            commit.summary = f"{prefix}{', '.join(parts)} · {model_str}"
 
     def _compute_chain_hash(self):
         """Fast SQL-backed SHA-256 chain hash computation (scales to 10,000+ changes per commit)."""
@@ -348,20 +355,29 @@ class RewindCommit(models.Model):
     def verify_hash_chain(self):
         """Verify cryptographic integrity of all commits in order.
 
+        Two transactions running at the same time cannot see each other, so both are sealed on
+        top of the same earlier commit. A commit is therefore valid when it links to *any*
+        earlier commit, not only to the one right before it. An edited commit still fails its
+        own hash, and a deleted one leaves the commits sealed on top of it without a parent.
+
         Returns a dict: ``{"valid": bool, "checked": int, "tampered_ids": list[int]}``.
         """
         commits = self.sudo().search([], order="id asc")
         tampered = []
-        expected_prev = "GENESIS"
-        for commit in commits:
+        sealed = {"GENESIS"}
+        for position, commit in enumerate(commits):
             recomputed = commit._compute_chain_hash()
-            ok = (commit.prev_hash == expected_prev) and (commit.chain_hash == recomputed)
+            linked = commit.prev_hash in sealed if position else commit.prev_hash == "GENESIS"
+            ok = linked and commit.chain_hash == recomputed
             status = "valid" if ok else "tampered"
             if commit.integrity_status != status:
                 commit.sudo().with_context(rewind_skip_tracking=True).write({"integrity_status": status})
             if not ok:
                 tampered.append(commit.id)
-            expected_prev = commit.chain_hash or ""
+            if commit.chain_hash:
+                sealed.add(commit.chain_hash)
+            if not position:
+                sealed.discard("GENESIS")
         return {
             "valid": len(tampered) == 0,
             "checked": len(commits),

@@ -59,7 +59,7 @@
                                 <div>
                                     <span class="badge bg-dark me-2" t-out="entry.commit_hash"/>
                                     <span class="badge bg-info text-dark me-2" t-if="entry.is_child">Child Line</span>
-                                    <strong t-out="entry.operation.toUpperCase()"/>
+                                    <strong t-out="({ create: 'creado', write: 'modificado', unlink: 'borrado' })[entry.operation] || entry.operation"/>
                                     <div class="mt-1 small" t-out="entry.summary"/>
                                 </div>
                                 <button

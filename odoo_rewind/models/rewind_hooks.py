@@ -5,6 +5,7 @@ from odoo import api, models
 from odoo.exceptions import AccessError
 from odoo.models import BaseModel
 from odoo.orm.identifiers import NewId
+from odoo.tools.misc import format_date, format_datetime, formatLang
 
 _logger = logging.getLogger(__name__)
 
@@ -12,6 +13,12 @@ _ORIG_CREATE = None
 _ORIG_WRITE = None
 _ORIG_UNLINK = None
 _HOOKS_INSTALLED = False
+
+
+def field_label(env, model_name, fname, info):
+    """Label of a tracked field in the language of whoever is reading the history."""
+    field = env[model_name]._fields.get(fname) if model_name in env else None
+    return (field and field._description_string(env)) or info.get("string") or fname
 
 
 def _serialize_delta_value(record, fname, field_obj, sel_map=None):
@@ -23,14 +30,28 @@ def _serialize_delta_value(record, fname, field_obj, sel_map=None):
         return (val.id if val else False), (val.display_name if val else "")
     if ttype == "many2many":
         return sorted(val.ids), ", ".join(val.mapped("display_name"))
+    if ttype == "properties":
+        props = field_obj.convert_to_read(val, srec, use_display_name=False) or []
+        shown = ", ".join(f"{p.get('string') or p['name']}: {p['value']}" for p in props if p.get("value"))
+        return (props or False), shown
     if ttype in ("date", "datetime"):
         iso = val.isoformat() if val else False
-        return iso, (str(val) if val else "")
+        if not val:
+            return iso, ""
+        return iso, (format_date(record.env, val) if ttype == "date" else format_datetime(record.env, val, dt_format="short"))
+    if ttype in ("float", "monetary"):
+        # Shown the way the user reads it (1.240,00 €); the raw number is what gets restored
+        if ttype == "monetary":
+            currency_field = field_obj.get_currency_field(srec)
+            currency = srec[currency_field] if currency_field else None
+            return val, formatLang(record.env, val or 0.0, currency_obj=currency or None)
+        digits = field_obj.get_digits(record.env)
+        return val, formatLang(record.env, val or 0.0, digits=digits[1] if digits else 2)
     if ttype == "binary":
         has_data = bool(val)
         return ("<binary>" if has_data else False), ("<binary>" if has_data else "")
     if ttype == "boolean":
-        return bool(val), ("Yes" if val else "No")
+        return bool(val), (record.env._("Yes") if val else record.env._("No"))
     if ttype == "selection":
         if sel_map is None:
             sel_map = (
@@ -61,7 +82,7 @@ def _prepare_tracked_field_meta(records, cfg, candidate_fnames=None):
                 _serialize_delta_value(sample, fname, field_obj, sel_map=sel_map)
             except AccessError:
                 continue
-        meta.append((fname, field_obj, field_obj.string or fname, sel_map))
+        meta.append((fname, field_obj, field_obj._description_string(records.env) or fname, sel_map))
     return meta
 
 

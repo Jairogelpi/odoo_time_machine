@@ -3,6 +3,7 @@ import re
 
 from odoo import Command, api, models, _
 from odoo.exceptions import UserError
+from odoo.tools.misc import format_datetime
 
 
 class RewindAIService(models.AbstractModel):
@@ -90,7 +91,7 @@ class RewindAIService(models.AbstractModel):
 
         if any(w in ql for w in ("guardrail", "block", "bloque", "alert", "suspicious", "corrupt")):
             alerts = alert_model.search([], limit=limit)
-            lines = [f"- [{a.severity.upper()}] {a.create_date}: {a.message}" for a in alerts]
+            lines = [f"- [{a.severity.upper()}] {format_datetime(self.env, a.create_date, dt_format='short')}: {a.message}" for a in alerts]
             answer = (
                 _("Found %s security/guardrail alert(s):\n%s", len(alerts), "\n".join(lines))
                 if alerts
@@ -121,7 +122,7 @@ class RewindAIService(models.AbstractModel):
             }
 
         lines = [
-            f"- [{ch.commit_hash} | {ch.origin}] {ch.user_id.name} ({ch.create_date}): {ch.summary_text}"
+            f"- {ch.user_id.name}, {format_datetime(self.env, ch.create_date, dt_format='short')}: {ch.summary_text} [{ch.commit_hash} | {ch.origin}]"
             for ch in changes
         ]
         answer = _("Found %s matching change(s):\n%s", len(changes), "\n".join(lines)) + trash_note
@@ -217,6 +218,14 @@ class RewindAIService(models.AbstractModel):
     # Belay-Style Per-Agent Ledger & Honest Saga Rollback (Belay §8/§10)
     # ------------------------------------------------------------------
     @api.model
+    def _ledger_record_name(self, commit):
+        """Name of the first record an action touched, and how many more it touched."""
+        first = commit.change_ids[:1]
+        name = first.display_name_snapshot or f"#{first.res_id}"
+        others = len({(ch.model_name, ch.res_id) for ch in commit.change_ids}) - 1
+        return _("%(name)s and %(count)s more", name=name, count=others) if others > 0 else name
+
+    @api.model
     def get_agent_ledger(self, agent_id=0, session_id=0, limit=40):
         """Return append-only Belay-style ledger of ERP mutations performed by a specific AI agent."""
         self.env["rewind.commit"].check_access("read")
@@ -271,7 +280,7 @@ class RewindAIService(models.AbstractModel):
                     "model_name": mname,
                     "res_id": first_ch.res_id,
                     "model_label": engine._human_model_label(mname),
-                    "record_name": first_ch.display_name_snapshot or f"#{first_ch.res_id}",
+                    "record_name": self._ledger_record_name(c),
                     "operation": first_ch.operation,
                     "change_count": c.change_count,
                     "diffs": diffs,

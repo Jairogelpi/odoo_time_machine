@@ -19,11 +19,11 @@
                             t-att-disabled="this.state.busy"
                             t-on-click="() => this.startSandbox()"
                         >
-                            <i class="fa fa-flask me-1"/>
+                            <i class="oi me-1" data-icon="science"/>
                             Activar Modo Prueba
                         </button>
                         <span t-else="" class="badge text-bg-warning py-2 px-3">
-                            <i class="fa fa-flask me-1"/>
+                            <i class="oi me-1" data-icon="science"/>
                             Modo Prueba activo (<t t-out="this.state.sandbox.commit_count || this.state.sandbox.change_count || 0"/>)
                         </span>
 
@@ -47,7 +47,7 @@
                 >
                     <div class="d-flex align-items-center gap-2">
                         <span class="o_roadmap_bookmark_pill">
-                            <i class="fa fa-bell me-1"/>
+                            <i class="oi me-1" data-icon="notifications"/>
                             <t t-out="this.state.pendingRequests"/> pendiente(s)
                         </span>
                         <span class="small fw-semibold">
@@ -71,7 +71,7 @@
                         t-on-click="() => this.selectCard('recent')"
                     >
                         <div class="d-flex justify-content-between align-items-center w-100">
-                            <i class="fa fa-undo o_choice_icon mb-0"/>
+                            <i class="oi o_choice_icon mb-0" data-icon="undo"/>
                             <span class="badge text-bg-secondary" t-out="this.state.recentMine.length"/>
                         </div>
                         <strong class="mt-2">1. Me equivoqué hace un momento</strong>
@@ -84,7 +84,7 @@
                         t-on-click="() => this.selectCard('deleted')"
                     >
                         <div class="d-flex justify-content-between align-items-center w-100">
-                            <i class="fa fa-trash-o o_choice_icon mb-0"/>
+                            <i class="oi o_choice_icon mb-0" data-icon="delete"/>
                             <span
                                 t-attf-class="badge {{ this.state.deletedItems.length ? 'text-bg-danger' : 'text-bg-secondary' }}"
                                 t-out="this.state.deletedItems.length"
@@ -100,7 +100,7 @@
                         t-on-click="() => this.selectCard('incident')"
                     >
                         <div class="d-flex justify-content-between align-items-center w-100">
-                            <i class="fa fa-clock-o o_choice_icon mb-0"/>
+                            <i class="oi o_choice_icon mb-0" data-icon="schedule"/>
                             <span class="badge text-bg-secondary">Masivo</span>
                         </div>
                         <strong class="mt-2">3. Deshacer por persona, importación o IA</strong>
@@ -128,7 +128,7 @@
                                         t-attf-class="o_rewind_chip_btn {{ this.state.recentFilter === 'bookmarks' ? 'is-active' : '' }}"
                                         t-on-click="() => this.setRecentFilter('bookmarks')"
                                     >
-                                        <i class="fa fa-star me-1" style="color: #D97706;"/>
+                                        <i class="oi me-1" data-icon="star" style="color: #D97706;"/>
                                         Puntos Seguros (<t t-out="this.state.bookmarks.length"/>)
                                     </button>
                                 </div>
@@ -151,7 +151,7 @@
                                     t-on-input="(ev) => this.onSearchInput(ev)"
                                 />
                                 <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.loadHome()">
-                                    <i class="fa fa-refresh me-1"/>Actualizar
+                                    <i class="oi me-1" data-icon="refresh"/>Actualizar
                                 </button>
                             </div>
                         </div>
@@ -172,7 +172,7 @@
                                     <div class="flex-grow-1" style="min-width: 0;">
                                         <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
                                             <span class="o_roadmap_bookmark_pill">
-                                                <i class="fa fa-star me-1"/>Punto Seguro
+                                                <i class="oi me-1" data-icon="star"/>Punto Seguro
                                             </span>
                                             <strong t-out="bm.checkpoint_label"/>
                                         </div>
@@ -197,7 +197,7 @@
                                             t-att-disabled="this.state.busy"
                                             t-on-click="() => this.restoreToBookmark(bm)"
                                         >
-                                            <i class="fa fa-undo me-1"/>Volver a este punto
+                                            <i class="oi me-1" data-icon="undo"/>Volver a este punto
                                         </button>
                                     </div>
                                 </div>
@@ -257,7 +257,7 @@
                                         t-att-disabled="this.state.busy"
                                         t-on-click="() => this.undoSingleCommit(rc.id)"
                                     >
-                                        <i class="fa fa-undo me-1"/>Deshacer
+                                        <i class="oi me-1" data-icon="undo"/>Deshacer
                                     </button>
                                 </div>
                             </div>
@@ -318,7 +318,7 @@
                                     t-att-disabled="this.state.busy"
                                     t-on-click="() => this.restoreTrashOne(del.id)"
                                 >
-                                    <i class="fa fa-undo me-1"/>Recuperar completo
+                                    <i class="oi me-1" data-icon="undo"/>Recuperar completo
                                 </button>
                             </div>
                         </div>
@@ -408,7 +408,7 @@
                                     t-att-disabled="!this.state.incidentPreview.safe_commit_ids.length or this.state.busy"
                                     t-on-click="() => this.executeIncidentUndo()"
                                 >
-                                    <i class="fa fa-undo me-1"/>
+                                    <i class="oi me-1" data-icon="undo"/>
                                     Deshacer incidente (<t t-out="this.state.incidentPreview.safe_commit_ids.length"/>)
                                 </button>
                             </div>
@@ -497,7 +497,7 @@
                                 t-att-disabled="this.state.busy"
                                 t-on-click="() => this.protectDiscoveredModels(true)"
                             >
-                                <i class="fa fa-shield me-1"/>Proteger descubiertos
+                                <i class="oi me-1" data-icon="security"/>Proteger descubiertos
                             </button>
                             <button
                                 type="button"
@@ -536,7 +536,7 @@
                                 t-att-disabled="this.state.busy"
                                 t-on-click="() => this.createConfigSnapshot()"
                             >
-                                <i class="fa fa-camera me-1"/>Crear foto de configuración
+                                <i class="oi me-1" data-icon="photo_camera"/>Crear foto de configuración
                             </button>
                             <t t-else="">
                                 <button
@@ -545,7 +545,7 @@
                                     t-att-disabled="this.state.busy"
                                     t-on-click="() => this.restoreConfigSnapshot()"
                                 >
-                                    <i class="fa fa-undo me-1"/>Restaurar solo configuración
+                                    <i class="oi me-1" data-icon="undo"/>Restaurar solo configuración
                                 </button>
                                 <button
                                     type="button"

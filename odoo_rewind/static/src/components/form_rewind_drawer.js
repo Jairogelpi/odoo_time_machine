@@ -322,31 +322,31 @@ export class RewindFormPill extends Component {
         const meta = {
             account_move_reversal: {
                 label: "Emitir Nota de Crédito legal (1 clic)",
-                icon: "fa-file-text-o",
+                icon: "description",
             },
             stock_return_picking: {
                 label: "Crear Devolución de Almacén (1 clic)",
-                icon: "fa-truck",
+                icon: "local_shipping",
             },
             account_payment_cancel: {
                 label: "Cancelar pago legalmente (1 clic)",
-                icon: "fa-ban",
+                icon: "block",
             },
             mrp_unbuild: {
                 label: "Crear Orden de Desmontaje (1 clic)",
-                icon: "fa-wrench",
+                icon: "build",
             },
             pos_order_refund: {
                 label: "Emitir Reembolso TPV (1 clic)",
-                icon: "fa-undo",
+                icon: "undo",
             },
             hr_payslip_refund: {
                 label: "Emitir Nómina Rectificativa (1 clic)",
-                icon: "fa-file-text-o",
+                icon: "description",
             },
         }[compensationType] || {
             label: "Ejecutar compensación legal (1 clic)",
-            icon: "fa-shield",
+            icon: "security",
         };
         return {
             model_name: modelName,
@@ -391,7 +391,9 @@ export class RewindFormPill extends Component {
             this.disableFieldInspector();
             this.closeDrawer();
             if (res?.action) {
-                await this.action.doAction(res.action);
+                // Server actions built in Python carry view_mode only; the web client needs `views`
+                const views = res.action.views || (res.action.view_mode || "form").split(",").map((v) => [false, v]);
+                await this.action.doAction({ ...res.action, views });
             }
         } catch (err) {
             this.notification.add(

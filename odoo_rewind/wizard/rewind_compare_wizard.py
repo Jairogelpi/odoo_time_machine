@@ -1,5 +1,7 @@
 from odoo import api, fields, models
 
+from ..models.rewind_hooks import field_label
+
 
 class RewindCompareWizard(models.TransientModel):
     """Side-by-side Version Comparison including child One2many line diffs."""
@@ -42,7 +44,7 @@ class RewindCompareWizard(models.TransientModel):
                     {
                         "commit_hash": ch.commit_hash or "",
                         "record_label": ch.display_name_snapshot or f"{ch.model_name},{ch.res_id}",
-                        "field_label": info.get("string") or fname,
+                        "field_label": field_label(self.env, ch.model_name, fname, info),
                         "old_display": str(info.get("old_display", info.get("old", ""))),
                         "new_display": str(info.get("new_display", info.get("new", ""))),
                     }

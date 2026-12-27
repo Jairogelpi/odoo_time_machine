@@ -24,7 +24,7 @@
                 title="Belay Rollback: ver y deshacer los cambios ERP realizados por este agente IA"
                 t-on-click="() => this.openAgentBelayModal()"
             >
-                <i class="fa fa-shield"/>
+                <i class="oi" data-icon="security"/>
                 <span>Belay Rollback</span>
                 <span class="badge text-bg-light text-dark ms-1" t-out="this.state.agentActiveCount"/>
             </button>
@@ -38,7 +38,7 @@
                 title="Abrir Time Machine lateral (Atajo: Alt+Z)"
                 t-on-click="() => this.toggleDrawer()"
             >
-                <i class="fa fa-history"/>
+                <i class="oi" data-icon="history"/>
                 <span>Historial</span>
                 <span class="badge text-bg-secondary ms-1" t-out="this.state.versionCount"/>
             </button>
@@ -51,9 +51,9 @@
                 title="Ilumina en el formulario los campos que han cambiado para restaurar uno solo con un clic"
                 t-on-click="() => this.toggleFieldInspector()"
             >
-                <i class="fa fa-crosshairs"/>
+                <i class="oi" data-icon="my_location"/>
                 <span class="d-none d-xl-inline">Campos</span>
-                <span class="badge text-bg-light text-dark" t-out="this.state.modifiedFieldCount"/>
+                <span class="badge text-bg-secondary ms-1" t-out="this.state.modifiedFieldCount"/>
             </button>
 
             <!-- Belay-Style Per-Agent Centered Roadmap & Honest Saga Rollback Modal -->
@@ -70,12 +70,12 @@
                             <div>
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="o_roadmap_bookmark_pill">
-                                        <i class="fa fa-shield me-1"/>Belay Agent Ledger
+                                        <i class="oi me-1" data-icon="security"/>Belay Agent Ledger
                                     </span>
                                     <h5 class="mb-0 fw-bold">Rollback de cambios de este Agente IA</h5>
                                 </div>
                                 <div class="small text-muted mt-1">
-                                    Ledger inmutable SHA-256 · Reversión Saga en orden inverso con reporte honesto (Belay §10) y 20 Guardrails ERP.
+                                    Ledger inmutable SHA-256 · Reversión Saga en orden inverso con reporte honesto (Belay §10) y 19 protecciones de ERP.
                                 </div>
                             </div>
                             <button
@@ -95,7 +95,7 @@
                                     t-att-disabled="this.state.busy or !this.state.agentActiveCount"
                                     t-on-click="() => this.runAgentBelayRollback({ lastOnly: true, dryRun: false })"
                                 >
-                                    <i class="fa fa-undo me-1"/>Deshacer última acción
+                                    <i class="oi me-1" data-icon="undo"/>Deshacer última acción
                                 </button>
                                 <button
                                     type="button"
@@ -103,7 +103,7 @@
                                     t-att-disabled="this.state.busy or !this.state.agentActiveCount"
                                     t-on-click="() => this.runAgentBelayRollback({ lastOnly: false, dryRun: true })"
                                 >
-                                    <i class="fa fa-flask me-1"/>Simular rollback completo (Dry-Run)
+                                    <i class="oi me-1" data-icon="science"/>Simular rollback completo (Dry-Run)
                                 </button>
                                 <button
                                     type="button"
@@ -111,7 +111,7 @@
                                     t-att-disabled="this.state.busy or !this.state.agentActiveCount"
                                     t-on-click="() => this.runAgentBelayRollback({ lastOnly: false, dryRun: false })"
                                 >
-                                    <i class="fa fa-history me-1"/>Deshacer todo (<t t-out="this.state.agentActiveCount"/>)
+                                    <i class="oi me-1" data-icon="history"/>Deshacer todo (<t t-out="this.state.agentActiveCount"/>)
                                 </button>
                             </div>
 
@@ -148,7 +148,7 @@
 
                             <!-- Centered Roadmap of Agent Tool Calls -->
                             <div t-if="!this.state.agentLedgerItems.length" class="text-center text-muted py-4">
-                                <i class="fa fa-shield fa-2x mb-2 opacity-50"/>
+                                <i class="oi oi-2x mb-2 opacity-50" data-icon="security"/>
                                 <div class="fw-semibold">Este agente aún no ha modificado registros ERP</div>
                                 <div class="small mt-1">
                                     Cada vez que este agente ejecute una herramienta (crear, editar o borrar), aparecerá aquí lista para deshacer en 1 clic.
@@ -200,7 +200,7 @@
                                                 t-att-disabled="this.state.busy"
                                                 t-on-click="() => this.runAgentBelayRollback({ commitId: ait.commit_id, dryRun: false })"
                                             >
-                                                <i class="fa fa-undo me-1"/>Deshacer esta acción
+                                                <i class="oi me-1" data-icon="undo"/>Deshacer esta acción
                                             </button>
                                         </div>
                                     </div>
@@ -245,7 +245,7 @@
                             <!-- Clean Search & Date Range Filter Bar -->
                             <div class="o_rewind_filter_bar mb-3">
                                 <div class="o_filter_search">
-                                    <i class="fa fa-search o_filter_icon"/>
+                                    <i class="oi o_filter_icon" data-icon="search"/>
                                     <input
                                         type="text"
                                         class="form-control form-control-sm"
@@ -288,7 +288,7 @@
                                     t-attf-class="o_rewind_chip_btn {{ this.state.selectedFieldCard?.field === fh.field ? 'is-active' : '' }}"
                                     t-on-click="() => this.selectInspectorField(fh.field)"
                                 >
-                                    <i t-if="fh.is_child" class="fa fa-list-ul me-1 opacity-75"/>
+                                    <i t-if="fh.is_child" class="oi me-1 opacity-75" data-icon="view_list"/>
                                     <t t-out="fh.label"/>
                                 </button>
                                 <span t-if="!this.filteredFieldChips.length" class="small text-muted">
@@ -319,7 +319,7 @@
                                         t-att-disabled="this.state.busy"
                                         t-on-click="() => this.executeLegalCompensation(this.state.fieldGuardrail.comp)"
                                     >
-                                        <i t-attf-class="fa {{ this.state.fieldGuardrail.comp.icon }} me-1"/>
+                                        <i class="oi me-1" t-att-data-icon="this.state.fieldGuardrail.comp.icon"/>
                                         <t t-out="this.state.fieldGuardrail.comp.label"/>
                                     </button>
                                 </div>
@@ -356,7 +356,7 @@
                                                 </div>
                                             </div>
                                             <span t-if="ms.isCurrent" class="o_roadmap_active_pill flex-shrink-0">
-                                                <i class="fa fa-check-circle me-1"/>
+                                                <i class="oi me-1" data-icon="check_circle"/>
                                                 Activo ahora
                                             </span>
                                             <button
@@ -411,7 +411,7 @@
                                     title="Abrir Certificado Forense de Auditoría sellado con SHA-256 listo para imprimir o guardar en PDF"
                                     t-on-click="() => this.openForensicCertificate()"
                                 >
-                                    <i class="fa fa-certificate me-1"/>
+                                    <i class="oi me-1" data-icon="verified"/>
                                     Certificado
                                 </button>
                                 <button type="button" class="btn-close" aria-label="Cerrar" t-on-click="() => this.closeDrawer()"/>
@@ -422,7 +422,7 @@
                             <!-- Clean Search, Date Range & Bookmarks Filter Bar -->
                             <div class="o_rewind_filter_bar mb-3">
                                 <div class="o_filter_search">
-                                    <i class="fa fa-search o_filter_icon"/>
+                                    <i class="oi o_filter_icon" data-icon="search"/>
                                     <input
                                         type="text"
                                         class="form-control form-control-sm"
@@ -450,7 +450,7 @@
                                         title="Mostrar solo Puntos Seguros"
                                         t-on-click="() => this.toggleBookmarksOnly()"
                                     >
-                                        <i class="fa fa-bookmark"/>
+                                        <i class="oi" data-icon="bookmark"/>
                                     </button>
                                     <button
                                         t-if="this.hasHistoryFilters"
@@ -478,7 +478,7 @@
                                         t-att-disabled="this.state.busy"
                                         t-on-click="() => this.saveNamedBookmark()"
                                     >
-                                        <i class="fa fa-bookmark me-1"/>
+                                        <i class="oi me-1" data-icon="bookmark"/>
                                         Guardar punto
                                     </button>
                                 </div>
@@ -516,7 +516,7 @@
                                             <div class="min-w-0">
                                                 <div class="o_roadmap_kicker">
                                                     <span t-if="vc.is_bookmark" class="o_roadmap_bookmark_pill me-2">
-                                                        <i class="fa fa-bookmark me-1"/>
+                                                        <i class="oi me-1" data-icon="bookmark"/>
                                                         Punto seguro
                                                     </span>
                                                     <span t-if="vc.isLatest" class="badge text-bg-secondary me-1">Actual</span>
@@ -542,7 +542,7 @@
                                                 <div t-foreach="vc.entries" t-as="ent" t-key="ent.id" class="mb-2 small">
                                                     <div class="fw-semibold mb-1">
                                                         <t t-out="ent.display_name"/>
-                                                        <span class="badge text-bg-secondary ms-1" t-out="ent.operation"/>
+                                                        <span class="badge text-bg-secondary ms-1" t-out="({ create: 'creado', write: 'modificado', unlink: 'borrado' })[ent.operation] || ent.operation"/>
                                                     </div>
                                                     <div t-if="ent.fieldDiffs.length">
                                                         <div t-foreach="ent.fieldDiffs" t-as="fd" t-key="fd.field" class="mb-1">
@@ -558,7 +558,7 @@
                                             <!-- Ordered Full-State Preview (what will be restored or cloned) -->
                                             <details t-if="this.state.snapshot" class="o_rewind_full_state mb-3">
                                                 <summary class="small fw-semibold">
-                                                    <i class="fa fa-eye me-1"/>
+                                                    <i class="oi me-1" data-icon="visibility"/>
                                                     Ver datos completos en <t t-out="vc.vLabel"/> (cabecera y líneas que se clonarán/restaurarán)
                                                 </summary>
                                                 <div class="mt-2">
@@ -625,7 +625,7 @@
                                                                 t-att-disabled="this.state.busy"
                                                                 t-on-click="() => this.executeLegalCompensation()"
                                                             >
-                                                                <i t-attf-class="fa {{ this.legalCompensation.icon }} me-1"/>
+                                                                <i class="oi me-1" t-att-data-icon="this.legalCompensation.icon"/>
                                                                 <t t-out="this.legalCompensation.label"/>
                                                             </button>
                                                         </div>
@@ -643,7 +643,7 @@
                                                     t-att-title="this.isRestoreBlocked ? 'Bloqueado por Guardrail ERP: usa la compensación legal o clona como borrador' : ''"
                                                     t-on-click="() => this.executeRewindHere()"
                                                 >
-                                                    <i class="fa fa-undo me-1"/>
+                                                    <i class="oi me-1" data-icon="undo"/>
                                                     Restaurar a <t t-out="vc.vLabel"/>
                                                 </button>
                                                 <button

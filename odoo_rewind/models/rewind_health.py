@@ -68,7 +68,7 @@ class RewindHealthService(models.AbstractModel):
         chain = self.env["rewind.commit"].sudo().verify_hash_chain()
         cron = self.env.ref("odoo_rewind.ir_cron_rewind_purge_expired_history", raise_if_not_found=False)
         cron_active = bool(cron and cron.sudo().active)
-        ai_airbag_active = bool(rewind_ai_airbag._AIRBAG_INSTALLED)
+        ai_airbag_active = rewind_ai_airbag.airbag_is_active(self.env)
 
         # Compute 0-100 Recoverability Score
         core_ratio = (len(protected_core) / len(installed_core)) if installed_core else 1.0

@@ -200,6 +200,15 @@ class RewindModelConfig(models.Model):
         """Auto-bind Rewind: Time Machine, Compare Versions, and Field Blame in the
         contextual Action cog menu of every active tracked model."""
         ServerAction = self.env["ir.actions.server"].sudo().with_context(rewind_skip_tracking=True)
+        langs = [lang for lang in self.env["res.lang"].get_installed() if lang[0] != "en_US"]
+
+        def names(env):
+            return {
+                "action_time_machine_id": env._("Rewind: Time Machine"),
+                "action_compare_id": env._("Rewind: Compare Versions"),
+                "action_blame_id": env._("Rewind: Field Blame"),
+            }
+
         for cfg in self.sudo().with_context(_rewind_syncing_bindings=True, rewind_skip_tracking=True):
             existing = cfg.action_time_machine_id | cfg.action_compare_id | cfg.action_blame_id
             if not cfg.active or not cfg.model_id or cfg.model_name not in self.env:
@@ -225,7 +234,7 @@ class RewindModelConfig(models.Model):
             ]
             updates = {}
             for fname, label, code in specs:
-                act = cfg[fname]
+                act = cfg[fname].exists()
                 vals = {
                     "name": label,
                     "model_id": cfg.model_id.id,
@@ -234,10 +243,13 @@ class RewindModelConfig(models.Model):
                     "state": "code",
                     "code": code,
                 }
-                if act and act.exists():
-                    act.write(vals)
+                if act:
+                    act.with_context(lang="en_US").write(vals)
                 else:
-                    updates[fname] = ServerAction.create(vals).id
+                    act = ServerAction.with_context(lang="en_US").create(vals)
+                    updates[fname] = act.id
+                for lang, _name in langs:
+                    act.with_context(lang=lang).name = names(self.with_context(lang=lang).env)[fname]
             if updates:
                 cfg.write(updates)
 
@@ -245,7 +257,7 @@ class RewindModelConfig(models.Model):
     def open_record_time_machine(self, model_name, res_id):
         return {
             "type": "ir.actions.client",
-            "name": f"Time Machine — {model_name} #{res_id}",
+            "name": self.env._("Time Machine — %s", self.env[model_name].browse(res_id).display_name),
             "tag": "odoo_rewind.time_machine_panel",
             "context": {"active_model": model_name, "active_id": res_id},
         }
@@ -255,7 +267,7 @@ class RewindModelConfig(models.Model):
         wiz = self.env["rewind.compare.wizard"].create_for_record(model_name, res_id)
         return {
             "type": "ir.actions.act_window",
-            "name": "Compare Versions",
+            "name": self.env._("Compare Versions"),
             "res_model": "rewind.compare.wizard",
             "res_id": wiz.id,
             "view_mode": "form",
@@ -267,7 +279,7 @@ class RewindModelConfig(models.Model):
         wiz = self.env["rewind.blame.wizard"].create_for_record(model_name, res_id)
         return {
             "type": "ir.actions.act_window",
-            "name": "Field Blame",
+            "name": self.env._("Field Blame"),
             "res_model": "rewind.blame.wizard",
             "res_id": wiz.id,
             "view_mode": "form",

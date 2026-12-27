@@ -7,7 +7,7 @@
                 class="o_rewind_list_shield d-none d-lg-inline-flex align-items-center gap-1 px-2 py-1 small"
                 title="Cualquier modificación o borrado masivo sobre esta selección quedará protegido en un único lote reversible en Rewind"
             >
-                <i class="fa fa-shield"/>
+                <i class="oi" data-icon="security"/>
                 <span>Escudo Rewind activo (lote reversible)</span>
             </span>
         </xpath>

@@ -475,8 +475,16 @@ class RewindRestoreEngine(models.AbstractModel):
             if vals:
                 rec.write(vals)
                 stats["will_modify"] += 1
-                parts = [f"{f}={rec[f]}" for f in ("state", "amount_untaxed", "amount_total", "price_subtotal") if f in rec._fields]
-                preview.append(f"Updated {mname} '{rec.display_name}'" + (f" ({', '.join(parts)})" if parts else ""))
+                parts = [
+                    f"{rec._fields[f]._description_string(self.env)}: {_serialize_delta_value(rec, f, rec._fields[f])[1]}"
+                    for f in ("state", "amount_untaxed", "amount_total", "price_subtotal")
+                    if f in rec._fields
+                ]
+                preview.append(
+                    _("%(record)s goes back (%(values)s)", record=rec.display_name, values=", ".join(parts))
+                    if parts
+                    else _("%s goes back", rec.display_name)
+                )
 
         # 4. Delete created records (NO .sudo() bypass -> enforces caller unlink ACLs & record rules!)
         for item in deletes:
@@ -578,7 +586,7 @@ class RewindRestoreEngine(models.AbstractModel):
             raise UserError(_("Select at least one safe change to revert."))
 
         revert_commit = self.env["rewind.commit"].start_new_commit(
-            label=f"Safe Revert of {commit.commit_hash}",
+            label=_("Restored to an earlier version (%s undone)", commit.commit_hash),
             origin="revert",
             reverts_commit_id=commit.id,
         )
@@ -1075,7 +1083,7 @@ class RewindRestoreEngine(models.AbstractModel):
                     "old_display": disp,
                     "new_display": disp,
                     "ttype": fobj.type,
-                    "string": fobj.string or fname,
+                    "string": fobj._description_string(self.env) or fname,
                 }
 
         self.env["rewind.change"].sudo().with_context(rewind_skip_tracking=True).create(
@@ -1223,9 +1231,9 @@ class RewindRestoreEngine(models.AbstractModel):
             raise UserError(verdict["message"])
 
         orm_val = _to_orm_write_val(self.env, model_obj, field_name, target_value)
-        f_label = fobj.string or field_name
+        f_label = fobj._description_string(self.env) or field_name
         with self.env["rewind.commit"].rewind_checkpoint(
-            label=f"Campo restaurado: {f_label}", origin="revert"
+            label=_("Field restored: %s", f_label), origin="revert"
         ) as rev_commit:
             rec.write({field_name: orm_val})
 

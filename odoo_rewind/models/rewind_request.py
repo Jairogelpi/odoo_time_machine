@@ -80,10 +80,10 @@ class RewindRestoreRequest(models.Model):
 
     @api.depends("commit_id.commit_hash", "target_name", "target_model", "request_mode")
     def _compute_name(self):
+        modes = dict(self._fields["request_mode"]._description_selection(self.env))
         for req in self:
             doc = req.target_name or f"{req.target_model}#{req.target_res_id}"
-            chash = req.commit_id.commit_hash or ""
-            req.name = f"{doc} ({req.request_mode} @ {chash})"
+            req.name = f"{doc} · {modes.get(req.request_mode, req.request_mode)}"
 
     @api.model
     def submit_request(self, commit_id, target_model, target_res_id, reason=None, request_mode="revert_commit"):
@@ -118,10 +118,18 @@ class RewindRestoreRequest(models.Model):
             elif trash:
                 doc_name = trash.root_name
 
+        risks = dict(self._fields["overall_risk"]._description_selection(self.env))
         summary_lines = [
-            f"Risk: {report['overall_risk'].upper()}",
-            f"Simulated effects: {report['will_modify']} modify, {report['will_create']} create/restore, {report['will_delete']} delete",
-            f"Conflicts: {report['conflict_count']} | Semantic warnings: {report['semantic_warning_count']} | Guardrails: {report['blocked_count'] + report['compensation_count']}",
+            _("Risk: %s", risks.get(report["overall_risk"], report["overall_risk"])),
+            _(
+                "Simulated effects: %(modify)s modified, %(create)s created or restored, %(delete)s deleted",
+                modify=report["will_modify"], create=report["will_create"], delete=report["will_delete"],
+            ),
+            _(
+                "Conflicts: %(conflicts)s | Warnings: %(warnings)s | Guardrails: %(guardrails)s",
+                conflicts=report["conflict_count"], warnings=report["semantic_warning_count"],
+                guardrails=report["blocked_count"] + report["compensation_count"],
+            ),
         ]
         if report.get("recomputed_preview"):
             summary_lines.extend(f"• {p}" for p in report["recomputed_preview"][:8])
@@ -194,6 +202,7 @@ class RewindRestoreRequest(models.Model):
                 "title": _("Request Approved & Executed"),
                 "message": _("Executed restore request for %s.", self.target_name),
                 "type": "success",
+                "next": {"type": "ir.actions.client", "tag": "soft_reload"},  # show the new state
             },
         }
 

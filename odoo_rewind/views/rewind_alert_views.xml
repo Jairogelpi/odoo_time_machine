@@ -26,7 +26,7 @@
                 <field name="commit_id"/>
                 <field name="message"/>
                 <field name="acknowledged"/>
-                <button name="action_acknowledge" type="object" string="Acknowledge" icon="fa-check" invisible="acknowledged"/>
+                <button name="action_acknowledge" type="object" string="Acknowledge" icon="check" invisible="acknowledged"/>
             </list>
         </field>
     </record>
