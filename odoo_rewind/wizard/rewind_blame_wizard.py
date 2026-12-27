@@ -7,7 +7,7 @@ class RewindBlameWizard(models.TransientModel):
     """Per-field Blame view showing who last modified each field and in which commit."""
 
     _name = "rewind.blame.wizard"
-    _description = "Rewind Field Blame Wizard"
+    _description = "Odoo Time Machine Field Blame Wizard"
 
     model_name = fields.Char(required=True, readonly=True)
     res_id = fields.Integer(required=True, readonly=True)
@@ -42,7 +42,7 @@ class RewindBlameWizard(models.TransientModel):
 
 class RewindBlameWizardLine(models.TransientModel):
     _name = "rewind.blame.wizard.line"
-    _description = "Rewind Field Blame Line"
+    _description = "Odoo Time Machine Field Blame Line"
 
     wizard_id = fields.Many2one("rewind.blame.wizard", required=True, ondelete="cascade")
     record_label = fields.Char(string="Record", readonly=True)

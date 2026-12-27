@@ -1,19 +1,19 @@
 <p align="center">
-  <img src="odoo_rewind/static/description/banner.png" alt="Rewind for Odoo 20 — Enterprise Time Machine, Safe Restore & AI Airbag" width="100%" />
+  <img src="odoo_rewind/static/description/banner.png" alt="Odoo Time Machine — Safe Restore & AI Airbag" width="100%" />
 </p>
 
-<h1 align="center">Rewind for Odoo 20 (<code>odoo_rewind</code>)</h1>
+<h1 align="center">Odoo Time Machine (<code>odoo_rewind</code>)</h1>
 
 <p align="center">
-  <strong>Máquina del Tiempo Empresarial, Restauración Segura ERP, Modo Prueba en Vivo y Airbag Automático para Agentes IA en Odoo 20 Enterprise.</strong>
+  <strong>Máquina del Tiempo Empresarial, Restauración Segura ERP, Modo Prueba en Vivo y Airbag Automático para Agentes IA en Odoo 20, Community y Enterprise.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Odoo-20.0%20Enterprise-714B67?style=flat-square" alt="Odoo 20.0 Enterprise" />
+  <img src="https://img.shields.io/badge/Odoo-20.0%20Community%20%26%20Enterprise-714B67?style=flat-square" alt="Odoo 20.0 Community and Enterprise" />
   <img src="https://img.shields.io/badge/Python-3.12%20%7C%203.14-3776AB?style=flat-square" alt="Python 3.12+" />
   <img src="https://img.shields.io/badge/Frontend-Owl%203-017E84?style=flat-square" alt="Owl 3" />
   <img src="https://img.shields.io/badge/PostgreSQL-17%20Savepoint%20Dry--Run-336791?style=flat-square" alt="PostgreSQL 17" />
-  <img src="https://img.shields.io/badge/Tests-46%20%2F%2046%20Passing-137333?style=flat-square" alt="46/46 Tests Passing" />
+  <img src="https://img.shields.io/badge/Tests-43%20%2F%2043%20Passing-137333?style=flat-square" alt="43/43 Tests Passing" />
   <img src="https://img.shields.io/badge/Integrity-SHA--256%20Chain-0F52BA?style=flat-square" alt="SHA-256 Chain" />
   <img src="https://img.shields.io/badge/License-OPL--1-141E28?style=flat-square" alt="License OPL-1" />
 </p>
@@ -22,7 +22,7 @@
 
 ## Tabla de Contenidos
 
-1. [Qué es Rewind for Odoo 20 y por qué existe](#1-qué-es-rewind-for-odoo-20-y-por-qué-existe)
+1. [Qué es Odoo Time Machine y por qué existe](#1-qué-es-rewind-for-odoo-20-y-por-qué-existe)
 2. [Comparativa frente a competidores y Odoo 20 nativo](#2-comparativa-frente-a-competidores-y-odoo-20-nativo)
 3. [Guía de Uso Paso a Paso (con capturas reales de Odoo 20)](#3-guía-de-uso-paso-a-paso-con-capturas-reales-de-odoo-20)
 4. [Arquitectura Interna y Mapa Completo del Código](#4-arquitectura-interna-y-mapa-completo-del-código)
@@ -30,17 +30,17 @@
 6. [Seguridad, Roles (`ir.access.csv`), Multiempresa y Cadena SHA-256](#6-seguridad-roles-iraccesscsv-multiempresa-y-cadena-sha-256)
 7. [Integración Nativa con Agentes IA y MCP de Odoo 20](#7-integración-nativa-con-agentes-ia-y-mcp-de-odoo-20)
 8. [Referencia Completa de Endpoints HTTP / JSON-RPC](#8-referencia-completa-de-endpoints-http--json-rpc)
-9. [Instalación, Configuración y Suite de 46 Tests](#9-instalación-configuración-y-suite-de-46-tests)
+9. [Instalación, Configuración y Suite de 43 Tests](#9-instalación-configuración-y-suite-de-43-tests)
 
 ---
 
-## 1. Qué es Rewind for Odoo 20 y por qué existe
+## 1. Qué es Odoo Time Machine y por qué existe
 
 En un ERP en producción los errores ocurren todos los días: alguien borra un presupuesto con 15 líneas, una importación Excel sobrescribe 2.000 precios, un consultor rompe una vista en Odoo Studio, o un **Agente IA de Odoo 20** modifica registros por error.
 
 El Chatter nativo de Odoo solo guarda texto plano (no permite deshacer ni recupera borrados), y los módulos clásicos de historial son tablas técnicas que **pueden corromper la contabilidad o el inventario** al revertir a ciegas una factura publicada o un albarán entregado.
 
-**Rewind for Odoo 20** resuelve el problema desde la raíz combinando **dos capas**:
+**Odoo Time Machine** resuelve el problema desde la raíz combinando **dos capas**:
 
 1. **Un Motor Universal ORM** que funciona sobre **cualquier modelo de Odoo** (nativo, de terceros o custom `x_*` de Studio): captura cambios agrupados por transacción, salva subgrafos enteros antes de `ON DELETE CASCADE`, repara referencias entrantes (`SET NULL`), cose el historial ante nuevos IDs y simula cada restauración con un `SAVEPOINT` real de PostgreSQL antes de tocar un solo byte.
 2. **Una Capa de Inteligencia ERP y UX Hipersimple**: 15 Guardrails de negocio + Guardrail Universal que impiden corromper facturas, pagos, bancos, almacén/lotes, nóminas o documentos firmados (ofreciendo compensación legal en 1 clic), envueltos en una interfaz en lenguaje humano sin jerga técnica.
@@ -49,7 +49,7 @@ El Chatter nativo de Odoo solo guarda texto plano (no permite deshacer ni recupe
 
 ## 2. Comparativa frente a competidores y Odoo 20 nativo
 
-| Capacidad | Odoo 20 Nativo | Módulos clásicos (p. ej. Change History Pro) | **Rewind for Odoo 20** |
+| Capacidad | Odoo 20 Nativo | Módulos clásicos (p. ej. Change History Pro) | **Odoo Time Machine** |
 | :--- | :---: | :---: | :---: |
 | Historial automático por transacción (`commit`) | Solo texto en Chatter | Sí | **Sí (con compresión neta, cero falsos conflictos)** |
 | Historial unificado padre + líneas `One2many` | No | Limitado | **Sí (cabecera + líneas en un solo timeline)** |
@@ -71,13 +71,13 @@ El Chatter nativo de Odoo solo guarda texto plano (no permite deshacer ni recupe
 
 ### 3.1 Centro de Recuperación Hipersimple (*¿Qué necesitas arreglar?*)
 
-Al abrir la aplicación **Rewind**, el usuario no ve tablas técnicas de commits ni hashes JSON. Entra en una pantalla limpia con **3 grandes botones en lenguaje cotidiano**:
+Al abrir la aplicación **Odoo Time Machine**, el usuario no ve tablas técnicas de commits ni hashes JSON. Entra en una pantalla limpia con **3 grandes botones en lenguaje cotidiano**:
 
 1. **Me equivoqué hace un momento** — Lista tus últimos cambios recientes con un botón **Deshacer** en 1 clic.
 2. **Alguien borró algo importante** — Muestra todos los documentos eliminados con su contador exacto de líneas protegidas y enlaces externos, listos para **Recuperar completo** (individualmente o todos a la vez).
 3. **Deshacer por persona, importación o IA** — Filtra por usuario concreto, *Importación Excel / CSV* o *Agente de IA* y por ventana temporal (*Últimos 15 min*, *Última hora*, *Hoy*, *Últimas 24 h*), muestra el resumen de impacto y deshace el incidente entero omitiendo automáticamente cualquier documento protegido por Guardrail.
 
-![Centro de Recuperación Hipersimple de Rewind for Odoo 20](docs/screenshots/01_recovery_home.png)
+![Centro de Recuperación Hipersimple de Odoo Time Machine](docs/screenshots/01_recovery_home.png)
 
 ---
 
@@ -95,7 +95,7 @@ Los administradores, auditores y partners pueden activar el interruptor discreto
 
 ### 3.3 Modo Prueba en Vivo (*What-If Sandbox* sin staging)
 
-Pulsa **`Activar Modo Prueba`** (desde el Centro de Recuperación o desde el icono global de Rewind en la barra superior de Odoo). Aparece una cinta fija en la parte superior de todas las pantallas:
+Pulsa **`Activar Modo Prueba`** (desde el Centro de Recuperación o desde el icono global de Odoo Time Machine en la barra superior de Odoo). Aparece una cinta fija en la parte superior de todas las pantallas:
 
 > **`Modo Prueba activo · X cambio(s) capturado(s) · toca cualquier pantalla sin miedo · [Guardar cambios] [Descartar todo]`**
 
@@ -109,7 +109,7 @@ Puedes navegar por Contactos, Ventas, Productos o Tarifas y hacer cambios reales
 
 ### 3.4 Time Machine Lateral (`Alt+Z`), Inspector de 1 Campo y Clonar como Borrador
 
-En **cualquier formulario rastreado** de Odoo (Contactos, Ventas, Productos, Facturas, Proyectos, modelos custom…), Rewind añade dos píldoras discretas junto al menú de acciones:
+En **cualquier formulario rastreado** de Odoo (Contactos, Ventas, Productos, Facturas, Proyectos, modelos custom…), Odoo Time Machine añade dos píldoras discretas junto al menú de acciones:
 
 - **`Historial [N]` (atajo de teclado `Alt+Z`):** abre un cajón lateral deslizante sin sacarte de tu pantalla con:
   - **Puntos Seguros con nombre (*Bookmarks*):** escribe p. ej. *"Antes de negociar descuento"* y guarda un punto de referencia en 1 clic.
@@ -126,7 +126,7 @@ En **cualquier formulario rastreado** de Odoo (Contactos, Ventas, Productos, Fac
 
 ### 3.5 Certificado Forense de Auditoría en 1 Clic (sellado con SHA-256)
 
-Desde el botón **`Certificado`** en la cabecera del cajón Time Machine (`Alt+Z`), Rewind genera instantáneamente un informe limpio, optimizado para impresión/PDF (`Imprimir / Guardar PDF`), pensado para auditorías ISO 27001, inspecciones fiscales o disputas con clientes:
+Desde el botón **`Certificado`** en la cabecera del cajón Time Machine (`Alt+Z`), Odoo Time Machine genera instantáneamente un informe limpio, optimizado para impresión/PDF (`Imprimir / Guardar PDF`), pensado para auditorías ISO 27001, inspecciones fiscales o disputas con clientes:
 
 - Identificación de empresa, modelo, registro, emisor y fecha UTC.
 - Continuidad de identidad (todos los IDs enlazados si el registro fue borrado y restaurado).
@@ -139,7 +139,7 @@ Desde el botón **`Certificado`** en la cabecera del cajón Time Machine (`Alt+Z
 
 ### 3.6 Interactive Demo Lab (7 escenarios ERP reales en vivo)
 
-Accesible desde **Rewind → Interactive Demo Lab** (o desde el Modo Técnico). Permite demostrar en vivo a clientes o partners los 7 escenarios clave ejecutándolos realmente contra PostgreSQL (con botón **1. Ejecutar incidente** y **2. Resolver con Rewind**):
+Accesible desde **Odoo Time Machine → Interactive Demo Lab** (o desde el Modo Técnico). Permite demostrar en vivo a clientes o partners los 7 escenarios clave ejecutándolos realmente contra PostgreSQL (con botón **1. Ejecutar incidente** y **2. Resolver con Odoo Time Machine**):
 
 1. Borrado `ON DELETE CASCADE` + reparación de referencias entrantes.
 2. Bloqueo de factura publicada/cobrada + Nota de Crédito legal en 1 clic.
@@ -158,7 +158,7 @@ Accesible desde **Rewind → Interactive Demo Lab** (o desde el Modo Técnico). 
 - **Caja Negra global en la barra superior (*Systray*):** acceso instantáneo desde cualquier pantalla a tus últimas acciones, activación del *Modo Prueba* y recuperación rápida de la Papelera.
 - **Toast flotante de 12 segundos al borrar (estilo Gmail):** cuando borras cualquier registro desde Odoo, aparece una barra flotante abajo con botón **`Deshacer`** en 1 clic (recupera cabecera, líneas, adjuntos y enlaces antes de que te des cuenta).
 - **Chatter reversible nativo:** extiende `mail.Chatter` de Odoo 20 añadiendo una franja limpia con las últimas versiones y botón rápido de reversión/comparación.
-- **Escudo Pre-Flight en vistas de lista (`web.ListView`):** al seleccionar múltiples registros en una lista, muestra un distintivo discreto recordando que cualquier edición o borrado masivo está protegido por Rewind.
+- **Escudo Pre-Flight en vistas de lista (`web.ListView`):** al seleccionar múltiples registros en una lista, muestra un distintivo discreto recordando que cualquier edición o borrado masivo está protegido por Odoo Time Machine.
 
 ---
 
@@ -252,7 +252,7 @@ flowchart TB
 | `views/*.xml` (9 archivos) | Vistas de árbol/formulario, acciones cliente y menús (`web_icon="odoo_rewind,static/description/icon.png"`). |
 | `static/src/components/*` (15 archivos) + [`rewind.scss`](odoo_rewind/static/src/scss/rewind.scss) | 8 componentes Owl 3 (`proxy`, `signal`, `useProps`, `useListener`, guardas HOOT para no interferir con `WebSuite`). |
 | `i18n/es.po` | Traducciones oficiales al español. |
-| `tests/*.py` (3 archivos) | **46 tests automatizados** cubriendo Core, ERP real (Ventas, Facturas, Pagos, Albaranes con Lotes), Seguridad ACL/Multiempresa, Sandbox, AI Auto-Airbag, Health Score, Safe Studio, Forense y Guardrails universales. |
+| `tests/*.py` (3 archivos) | **43 tests automatizados** cubriendo Core, ERP real (Ventas, Facturas, Pagos, Albaranes con Lotes), Seguridad ACL/Multiempresa, Sandbox, AI Auto-Airbag, Health Score, Safe Studio, Forense y Guardrails universales. |
 
 ---
 
@@ -293,11 +293,11 @@ Odoo 20 unifica permisos de modelo y reglas de registro en [`security/ir.access.
 
 | Grupo | Permisos |
 | :--- | :--- |
-| **Rewind / Viewer** (`group_rewind_viewer`) | Consultar historial, Time Machine (`Alt+Z`), comparar versiones, descargar Certificado Forense y enviar solicitudes de aprobación (*Maker-Checker*). |
-| **Rewind / Restorer** (`group_rewind_restorer`) | Todo lo anterior + ejecutar restauraciones, recuperar de la Papelera y usar el *Modo Prueba en Vivo* (siempre sujeto a sus propios permisos sobre el modelo destino). |
-| **Rewind / Administrator** (`group_rewind_admin`) | Todo lo anterior + configurar modelos rastreados, aprobar solicitudes *Maker-Checker*, crear/restaurar *Fotos de Configuración*, gestionar reglas de alerta y verificar/reanclar la cadena SHA-256. |
+| **Odoo Time Machine / Viewer** (`group_rewind_viewer`) | Consultar historial, Time Machine (`Alt+Z`), comparar versiones, descargar Certificado Forense y enviar solicitudes de aprobación (*Maker-Checker*). |
+| **Odoo Time Machine / Restorer** (`group_rewind_restorer`) | Todo lo anterior + ejecutar restauraciones, recuperar de la Papelera y usar el *Modo Prueba en Vivo* (siempre sujeto a sus propios permisos sobre el modelo destino). |
+| **Odoo Time Machine / Administrator** (`group_rewind_admin`) | Todo lo anterior + configurar modelos rastreados, aprobar solicitudes *Maker-Checker*, crear/restaurar *Fotos de Configuración*, gestionar reglas de alerta y verificar/reanclar la cadena SHA-256. |
 
-- **Anti-escalada de privilegios:** el motor **nunca usa `sudo()`** para escribir, crear o borrar sobre el modelo de negocio destino. Si un usuario tiene `Rewind / Restorer` pero no tiene permiso de escritura en Contabilidad o Nóminas, Odoo deniega la restauración y ofrece enviar una solicitud al responsable.
+- **Anti-escalada de privilegios:** el motor **nunca usa `sudo()`** para escribir, crear o borrar sobre el modelo de negocio destino. Si un usuario tiene `Odoo Time Machine / Restorer` pero no tiene permiso de escritura en Contabilidad o Nóminas, Odoo deniega la restauración y ofrece enviar una solicitud al responsable.
 - **Aislamiento multiempresa:** todas las tablas operativas (`rewind.commit`, `rewind.change`, `rewind.trash.snapshot`, `rewind.alert.event`, `rewind.restore.request`, `rewind.sandbox.session`, `rewind.config.snapshot`) aplican regla global `['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]`.
 - **Cadena criptográfica SHA-256:** cada commit encadena su hash con el anterior (`prev_hash`). Cualquier alteración directa mediante SQL en PostgreSQL es detectada al instante por `verify_hash_chain()`.
 
@@ -306,7 +306,7 @@ Odoo 20 unifica permisos de modelo y reglas de registro en [`security/ir.access.
 ## 7. Integración Nativa con Agentes IA y MCP de Odoo 20
 
 1. **Zero-Config AI & MCP Auto-Airbag ([`rewind_ai_airbag.py`](odoo_rewind/models/rewind_ai_airbag.py)):**
-   Cuando el módulo `ai` de Odoo 20 Enterprise está presente, Rewind intercepta automáticamente `ir.actions.server._ai_tool_run`. Cada acción ejecutada por un Agente IA o cliente MCP queda envuelta en un commit etiquetado (`AI Airbag: <tool_name>`, `origin='ai_agent'`), lista para deshacerse en 1 clic desde *Bulk Undo & IA* o *Recuperación por Incidente*.
+   Cuando el módulo `ai` de Odoo 20 Enterprise está presente, Odoo Time Machine intercepta automáticamente `ir.actions.server._ai_tool_run`. Cada acción ejecutada por un Agente IA o cliente MCP queda envuelta en un commit etiquetado (`AI Airbag: <tool_name>`, `origin='ai_agent'`), lista para deshacerse en 1 clic desde *Bulk Undo & IA* o *Recuperación por Incidente*.
 
 2. **4 Herramientas Nativas IA / MCP (`use_in_ai=True`, [`rewind_ai.py`](odoo_rewind/models/rewind_ai.py)):**
    Registradas automáticamente en `post_init_hook` con esquema JSON validado y ejecución bajo los permisos del usuario (`su=False`):
@@ -328,7 +328,7 @@ Todos los endpoints están definidos en [`controllers/main.py`](odoo_rewind/cont
 | `/odoo_rewind/recovery/execute` | JSON-RPC | Ejecuta deshacer incidente omitiendo commits protegidos por Guardrail. |
 | `/odoo_rewind/recovery/restore_all_trash` | JSON-RPC | Restaura en lote varios registros eliminados de la Papelera Relacional. |
 | `/odoo_rewind/sandbox/status` · `start` · `keep` · `discard` | JSON-RPC | Control del Modo Prueba en Vivo (*What-If Sandbox*). |
-| `/odoo_rewind/timeline` · `snapshot_at` · `point_in_time` | JSON-RPC | Time Machine, reconstrucción histórica y Dry-Run / Rewind. |
+| `/odoo_rewind/timeline` · `snapshot_at` · `point_in_time` | JSON-RPC | Time Machine, reconstrucción histórica y Dry-Run / restore. |
 | `/odoo_rewind/field_histories` · `revert_single_field` | JSON-RPC | Inspector micro-campo sobre formularios y reversión de 1 solo campo. |
 | `/odoo_rewind/bookmark` · `clone_draft` · `request_approval` | JSON-RPC | Puntos seguros con nombre, clonar versión como borrador y flujo *Maker-Checker*. |
 | `/odoo_rewind/restore_trash` · `systray/feed` | JSON-RPC | Restauración de 1 registro desde Papelera / Toast y feed de Caja Negra. |
@@ -339,25 +339,26 @@ Todos los endpoints están definidos en [`controllers/main.py`](odoo_rewind/cont
 
 ---
 
-## 9. Instalación, Configuración y Suite de 46 Tests
+## 9. Instalación, Configuración y Suite de 43 Tests
 
 ### Requisitos
-- **Odoo 20.0 Enterprise** (Odoo.sh, Docker o On-Premise; no instalable en Odoo Online SaaS al contener código Python).
+- **Odoo 20.0**, Community o Enterprise (Odoo.sh, Docker o servidor propio; no instalable en Odoo Online, que no admite módulos con código Python).
+- Las herramientas del agente de IA necesitan el módulo `ai`, que solo está en **Enterprise**. El resto funciona igual en las dos ediciones.
 - **PostgreSQL 15–17**, **Python 3.12+**.
 - Sin dependencias Python externas: usa únicamente la librería estándar + el núcleo de Odoo 20 (`base`, `mail`, `web`).
 
 ### Instalación rápida
 1. Copia la carpeta [`odoo_rewind/`](odoo_rewind/) en tu directorio `extra-addons` (o repositorio de Odoo.sh).
-2. Actualiza la lista de aplicaciones en Odoo e instala **Rewind for Odoo — Enterprise Time Machine, Safe Restore & AI Airbag** (o por CLI: `-i odoo_rewind`).
+2. Actualiza la lista de aplicaciones en Odoo e instala **Odoo Time Machine — Safe Restore & AI Airbag** (o por CLI: `-i odoo_rewind`).
 3. Al instalar, `post_init_hook` activa automáticamente los modelos ERP instalados, vincula los menús `Action ⚙️`, activa el cron diario de retención (`keep_days`) y registra las herramientas IA/MCP si el módulo `ai` está instalado.
 
-### Ejecutar la suite completa de 46 tests automatizados (Docker / Windows)
+### Ejecutar la suite completa de 43 tests automatizados (Docker / Windows)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\run_tests.ps1 -KeepDb -Update
 ```
 
-La suite ejecuta las 3 baterías de prueba sobre Odoo 20 Enterprise + PostgreSQL 17:
+La suite ejecuta las 3 baterías de prueba sobre Odoo 20:
 - [`tests/test_rewind_core.py`](odoo_rewind/tests/test_rewind_core.py) — Commits, compresión de deltas, cadena SHA-256, papelera relacional, continuidad de identidad y conflictos.
 - [`tests/test_rewind_erp.py`](odoo_rewind/tests/test_rewind_erp.py) — Pedidos de venta con líneas `ON DELETE CASCADE`, facturas publicadas (`posted_before`), albaranes validados y compensaciones.
 - [`tests/test_rewind_phase2.py`](odoo_rewind/tests/test_rewind_phase2.py) — Anti-escalada ACL, aislamiento multiempresa, reparación de referencias entrantes, rendimiento batch 10k+, pagos conciliados, devoluciones con lotes, 7 escenarios del Demo Lab, clonar como borrador, *Maker-Checker*, Modo Prueba en Vivo, recuperación por incidente, AI Auto-Airbag, Health Score, Foto de Configuración, Certificado Forense y los 15+ Guardrails universales.
@@ -365,5 +366,5 @@ La suite ejecuta las 3 baterías de prueba sobre Odoo 20 Enterprise + PostgreSQL
 ---
 
 <p align="center">
-  <strong>Rewind for Odoo 20 (v20.0.1.0.0)</strong> · Verificado con <strong>46 / 46 tests en verde</strong> sobre Odoo 20 Enterprise y PostgreSQL 17.
+  <strong>Odoo Time Machine (v20.0.1.0.0)</strong> · Verificado con <strong>43 / 43 tests en verde</strong> sobre Odoo 20 Community y Enterprise.
 </p>

@@ -6,9 +6,9 @@
             <header class="o_rewind_studio_header">
                 <div class="o_rewind_header_top">
                     <div>
-                        <h1 class="o_rewind_title">Rewind for Odoo 20</h1>
+                        <h1 class="o_rewind_title">Odoo Time Machine</h1>
                         <p class="o_rewind_subtitle">
-                            Laboratorio interactivo sobre PostgreSQL real: dispara fallos críticos de ERP y verifica cómo Rewind recupera datos o aplica compensaciones legales sin corromper estados.
+                            Laboratorio interactivo sobre PostgreSQL real: dispara fallos críticos de ERP y verifica cómo Odoo Time Machine recupera datos o aplica compensaciones legales sin corromper estados.
                         </p>
                     </div>
                     <div class="o_rewind_chain_pill" t-att-class="this.state.telemetry.chain_valid ? 'is-valid' : 'is-tampered'">
@@ -77,7 +77,7 @@
                                 <p t-out="this.activeScenario.competitorOutcome"/>
                             </div>
                             <div class="o_rewind_contrast_box is-rewind">
-                                <h3>Rewind for Odoo 20</h3>
+                                <h3>Odoo Time Machine</h3>
                                 <p t-out="this.activeScenario.rewindGuarantee"/>
                             </div>
                         </div>
@@ -141,10 +141,10 @@
                             </div>
                         </div>
 
-                        <!-- Rewind Resolution Ledger -->
+                        <!-- Odoo Time Machine Resolution Ledger -->
                         <div class="o_rewind_ledger_card is-resolution" t-att-class="this.activeRun.completed ? 'is-ready' : 'is-pending'">
                             <div class="o_rewind_card_head">
-                                <h3>Resultado verificado con Rewind (paso 2)</h3>
+                                <h3>Resultado verificado con Odoo Time Machine (paso 2)</h3>
                             </div>
                             <t t-if="this.activeRun.completed">
                                 <p class="o_rewind_card_lead" t-out="this.activeRun.resolutionTitle"/>
@@ -162,7 +162,7 @@
                                 </div>
                             </t>
                             <p t-else="" class="text-muted mb-0">
-                                Incidente activo en PostgreSQL. Pulsa ahora «<t t-out="this.activeScenario.step2Label"/>» para ejecutar Rewind y comprobar la recuperación.
+                                Incidente activo en PostgreSQL. Pulsa ahora «<t t-out="this.activeScenario.step2Label"/>» para ejecutar la restauración y comprobar la recuperación.
                             </p>
                         </div>
                     </section>

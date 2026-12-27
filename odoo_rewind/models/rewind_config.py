@@ -77,7 +77,7 @@ _CONFIG_CACHE = {}
 
 class RewindModelConfig(models.Model):
     _name = "rewind.model.config"
-    _description = "Rewind Tracked Model Configuration"
+    _description = "Odoo Time Machine Tracked Model Configuration"
     _order = "category, model_name"
 
     model_id = fields.Many2one(
@@ -162,7 +162,7 @@ class RewindModelConfig(models.Model):
 
     _unique_model = models.Constraint(
         "UNIQUE(model_id)",
-        "Each model can only have one Rewind configuration.",
+        "Each model can only have one Odoo Time Machine configuration.",
     )
 
     @api.model
@@ -197,16 +197,16 @@ class RewindModelConfig(models.Model):
         return res
 
     def _sync_action_bindings(self):
-        """Auto-bind Rewind: Time Machine, Compare Versions, and Field Blame in the
+        """Auto-bind Odoo Time Machine, Compare Versions, and Field Blame in the
         contextual Action cog menu of every active tracked model."""
         ServerAction = self.env["ir.actions.server"].sudo().with_context(rewind_skip_tracking=True)
         langs = [lang for lang in self.env["res.lang"].get_installed() if lang[0] != "en_US"]
 
         def names(env):
             return {
-                "action_time_machine_id": env._("Rewind: Time Machine"),
-                "action_compare_id": env._("Rewind: Compare Versions"),
-                "action_blame_id": env._("Rewind: Field Blame"),
+                "action_time_machine_id": env._("Odoo Time Machine"),
+                "action_compare_id": env._("Odoo Time Machine: Compare Versions"),
+                "action_blame_id": env._("Odoo Time Machine: Field Blame"),
             }
 
         for cfg in self.sudo().with_context(_rewind_syncing_bindings=True, rewind_skip_tracking=True):
@@ -218,17 +218,17 @@ class RewindModelConfig(models.Model):
             specs = [
                 (
                     "action_time_machine_id",
-                    "Rewind: Time Machine",
+                    "Odoo Time Machine",
                     "action = env['rewind.model.config'].open_record_time_machine(record._name, record.id)",
                 ),
                 (
                     "action_compare_id",
-                    "Rewind: Compare Versions",
+                    "Odoo Time Machine: Compare Versions",
                     "action = env['rewind.model.config'].open_record_compare(record._name, record.id)",
                 ),
                 (
                     "action_blame_id",
-                    "Rewind: Field Blame",
+                    "Odoo Time Machine: Field Blame",
                     "action = env['rewind.model.config'].open_record_blame(record._name, record.id)",
                 ),
             ]
@@ -363,7 +363,7 @@ class RewindModelConfig(models.Model):
 
     @api.model
     def auto_configure_erp_models(self):
-        """Discover installed standard Odoo ERP models and configure optimal Rewind
+        """Discover installed standard Odoo ERP models and configure optimal Odoo Time Machine
         protection (parent-child links, cascade capture, guardrails, and Action menus)."""
         enabled = []
         for mname, cat, parent_f in RECOMMENDED_ERP_MODELS:
@@ -384,7 +384,7 @@ class RewindModelConfig(models.Model):
             "type": "ir.actions.client",
             "tag": "display_notification",
             "params": {
-                "title": "Rewind Auto-Discovery",
+                "title": "Odoo Time Machine Auto-Discovery",
                 "message": f"Configured and bound Action menus for {len(enabled)} installed ERP models.",
                 "type": "success",
             },

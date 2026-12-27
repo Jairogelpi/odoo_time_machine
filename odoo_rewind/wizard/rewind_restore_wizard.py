@@ -10,7 +10,7 @@ class RewindRestoreWizard(models.TransientModel):
     """
 
     _name = "rewind.restore.wizard"
-    _description = "Rewind Safe Restore & Dry-Run Wizard"
+    _description = "Odoo Time Machine Safe Restore & Dry-Run Wizard"
 
     commit_id = fields.Many2one("rewind.commit", string="Target Commit", required=True, readonly=True)
     line_ids = fields.One2many("rewind.restore.wizard.line", "wizard_id", string="Planned Changes")
@@ -176,7 +176,7 @@ class RewindRestoreWizard(models.TransientModel):
         return res.get("action") or {"type": "ir.actions.act_window_close"}
 
     def action_request_approval(self):
-        """Submit a 1-click Maker-Checker approval request to a Rewind Administrator."""
+        """Submit a 1-click Maker-Checker approval request to a Odoo Time Machine Administrator."""
         self.ensure_one()
         first_line = self.line_ids[:1]
         req = self.env["rewind.restore.request"].submit_request(
@@ -190,7 +190,7 @@ class RewindRestoreWizard(models.TransientModel):
             "tag": "display_notification",
             "params": {
                 "title": _("Approval Requested"),
-                "message": _("Submitted request '%s' to Rewind Administrators.", req.name),
+                "message": _("Submitted request '%s' to Odoo Time Machine Administrators.", req.name),
                 "type": "info",
                 "next": {"type": "ir.actions.act_window_close"},
             },
@@ -199,7 +199,7 @@ class RewindRestoreWizard(models.TransientModel):
 
 class RewindRestoreWizardLine(models.TransientModel):
     _name = "rewind.restore.wizard.line"
-    _description = "Rewind Safe Restore Wizard Line"
+    _description = "Odoo Time Machine Safe Restore Wizard Line"
 
     wizard_id = fields.Many2one("rewind.restore.wizard", required=True, ondelete="cascade")
     item_key = fields.Char(required=True)

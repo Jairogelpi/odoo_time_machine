@@ -22,7 +22,7 @@ class RewindConfigSnapshot(models.Model):
     """
 
     _name = "rewind.config.snapshot"
-    _description = "Rewind Configuration & Studio Safety Snapshot"
+    _description = "Odoo Time Machine Configuration & Studio Safety Snapshot"
     _order = "id desc"
 
     name = fields.Char(required=True, default=lambda self: _("Foto de configuración"))

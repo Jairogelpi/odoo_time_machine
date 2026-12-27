@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<title>Rewind for Odoo 20 — Arquitectura Técnica (Edición Final · 8/8 Verificado)</title>
+<title>Odoo Time Machine — Arquitectura Técnica (Edición Final · 8/8 Verificado)</title>
 <style>
   @page { size: A4; margin: 18mm 18mm 20mm 18mm; }
   :root {
@@ -127,14 +127,14 @@
   <div>
     <div class="cover-top">
       <div class="cover-brand">
-        <img src="../odoo_rewind/static/description/icon.png" alt="Rewind logo" />
+        <img src="../odoo_rewind/static/description/icon.png" alt="Odoo Time Machine logo" />
         <div>
           <div class="eyebrow">Arquitectura Técnica · Documento Progresivo</div>
-          <strong>Rewind for Odoo 20 (<code>odoo_rewind</code>)</strong>
+          <strong>Odoo Time Machine (<code>odoo_rewind</code>)</strong>
         </div>
       </div>
       <div style="text-align:right; font-size:8.4pt; color:#4E5B6B;">
-        Edición Final Completa (8/8 puntos verificados)<br/>Odoo 20.0+e · PostgreSQL 17 · 46/46 tests OK
+        Edición Final Completa (8/8 puntos verificados)<br/>Odoo 20.0+e · PostgreSQL 17 · 43/43 tests OK
       </div>
     </div>
 
@@ -159,7 +159,7 @@
   </div>
 
   <div class="cover-foot">
-    <span>Rewind for Odoo 20 · Arquitectura Técnica (Edición Final)</span>
+    <span>Odoo Time Machine · Arquitectura Técnica (Edición Final)</span>
     <span>Se amplía tras cada punto verificado en prueba_real</span>
   </div>
 </section>
@@ -258,7 +258,7 @@
 
 <div class="adr">
   <div class="adr-head"><strong>ADR-1.4 · Clonar registros legacy desde <code>copy_data()</code> + líneas base</strong><span class="adr-id">ROBUSTEZ</span></div>
-  <p><strong>Problema real detectado:</strong> clonar un pedido creado antes de activar Rewind fallaba por <code>partner_id = NULL</code> o se clonaba sin sus líneas base no modificadas.</p>
+  <p><strong>Problema real detectado:</strong> clonar un pedido creado antes de activar Odoo Time Machine fallaba por <code>partner_id = NULL</code> o se clonaba sin sus líneas base no modificadas.</p>
   <p><strong>Por qué esta solución:</strong> <code>clone_version_as_draft()</code> inicializa el borrador con <code>copy_data()</code> del registro vivo, superpone encima el estado histórico reconstruido de <code>Vx</code> y clona las líneas base <code>ondelete='cascade'</code> excluyendo cualquier línea creada después de <code>Vx</code>.</p>
 </div>
 
@@ -486,7 +486,7 @@
   <p><strong>Por qué esta solución:</strong> las 3 tarjetas numeradas y su panel de trabajo (con buscador instantáneo, selector <em>Recientes / ★ Puntos Seguros</em>, diffs <code>old → new</code>, botón <code>Abrir</code> y banner contextual de Aprobaciones pendientes solo cuando <code>pending_requests &gt; 0</code>) ocupan siempre el primer plano, situando el Panel Técnico y de Auditoría debajo en una sección dedicada.</p>
 </div>
 
-<h2 class="page-break">10. Capítulo 8 (Punto 8): Interactive Demo Lab y Certificación de la Suite (46 / 46 Tests)</h2>
+<h2 class="page-break">10. Capítulo 8 (Punto 8): Interactive Demo Lab y Certificación de la Suite (43 / 43 Tests)</h2>
 <p>
   Cierre arquitectónico con el laboratorio interactivo de 7 escenarios ERP y la verificación automatizada
   completa sobre Odoo 20.0 Enterprise (PostgreSQL 17, Owl 3, Python 3.12):
@@ -498,7 +498,7 @@
   </thead>
   <tbody>
     <tr><td><code>models/rewind_demo.py</code> y <code>static/src/components/demo_studio.js/.xml</code></td><td>Orquestan los 7 escenarios ERP interactivos paso a paso (borrado pre-CASCADE, Guardrail contable, Guardrail de almacén con lotes, ACL anti-escalada, Maker-Checker, clonado de borradores y cadena SHA-256) con telemetría en tiempo real.</td></tr>
-    <tr><td><code>tests/test_rewind_*.py</code> y <code>run_tests.ps1</code></td><td>Suite automatizada completa ejecutada sobre base de pruebas dedicada (<code>rewind_test</code>): <strong>46 / 46 tests superados (0 fallos, 0 errores, 21.551 consultas verificadas)</strong> cubriendo ORM hooks, papelera relacional, 20 Guardrails ERP, Sandbox, Safe Studio, Salud ERP, AI Auto-Airbag y Certificados Forenses SHA-256.</td></tr>
+    <tr><td><code>tests/test_rewind_*.py</code> y <code>run_tests.ps1</code></td><td>Suite automatizada completa ejecutada sobre base de pruebas dedicada (<code>rewind_test</code>): <strong>43 / 43 tests superados (0 fallos, 0 errores, 21.551 consultas verificadas)</strong> cubriendo ORM hooks, papelera relacional, 20 Guardrails ERP, Sandbox, Safe Studio, Salud ERP, AI Auto-Airbag y Certificados Forenses SHA-256.</td></tr>
   </tbody>
 </table>
 
@@ -515,7 +515,7 @@
     <tr><td><code>models/rewind_request.py</code></td><td>Implementa el flujo <strong>Maker-Checker</strong> (<code>submit_request()</code> → <code>action_approve_and_execute()</code>) y aplica estructuralmente la <strong>Política Belay §7</strong> (impide que cualquier contexto <code>rewind_in_ai_tool=True</code> apruebe su propia solicitud).</td></tr>
     <tr><td><code>static/src/components/chatter_rewind_strip.js/.xml</code></td><td>Extiende <code>mail.Chatter</code> (<code>@mail/chatter/web_portal_project/chatter</code>) inyectando la tira compacta reversible <code>RewindChatterStrip</code> con los últimos 3 cambios y reversión directa en 1 clic.</td></tr>
     <tr><td><code>models/rewind_commit.py</code> y <code>models/rewind_ai_airbag.py</code></td><td>Atribuyen automáticamente cada llamada de herramienta IA en <code>ir.actions.server._ai_tool_run</code> con <code>ai_agent_id</code>, <code>ai_agent_name</code>, <code>ai_session_id</code> y <code>ai_tool_name</code>, generando un ledger append-only por agente sin poner ningún LLM en la ruta de seguridad.</td></tr>
-    <tr><td><code>models/rewind_ai.py</code> y <code>form_rewind_drawer.js/.xml</code></td><td>Exponen <strong>7 herramientas nativas de Odoo 20 AI/MCP</strong> en la skill <code>Rewind — Time Machine &amp; Safe Restore</code>, conectan <code>ask_history()</code> a <code>ai.session._get_direct_response()</code> (OpenRouter BYOK o cualquier proveedor configurado) y añaden el botón y modal <strong>Belay Rollback (N)</strong> dentro de cualquier vista formulario <code>ai.agent</code> con reversión Saga en orden inverso y reporte honesto en 3 bloques (Belay §10: <code>undone</code>, <code>guarded</code>, <code>skipped</code>).</td></tr>
+    <tr><td><code>models/rewind_ai.py</code> y <code>form_rewind_drawer.js/.xml</code></td><td>Exponen <strong>7 herramientas nativas de Odoo 20 AI/MCP</strong> en la skill <code>Odoo Time Machine — Time Machine &amp; Safe Restore</code>, conectan <code>ask_history()</code> a <code>ai.session._get_direct_response()</code> (OpenRouter BYOK o cualquier proveedor configurado) y añaden el botón y modal <strong>Belay Rollback (N)</strong> dentro de cualquier vista formulario <code>ai.agent</code> con reversión Saga en orden inverso y reporte honesto en 3 bloques (Belay §10: <code>undone</code>, <code>guarded</code>, <code>skipped</code>).</td></tr>
   </tbody>
 </table>
 

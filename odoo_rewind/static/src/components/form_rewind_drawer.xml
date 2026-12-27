@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
-    <!-- Inject Rewind Pill + Field Inspector + Alt+Z shortcut directly into every tracked FormView header -->
+    <!-- Inject Odoo Time Machine Pill + Field Inspector + Alt+Z shortcut directly into every tracked FormView header -->
     <t t-inherit="web.FormView" t-inherit-mode="extension">
         <xpath expr="//CogMenu" position="after">
             <RewindFormPill

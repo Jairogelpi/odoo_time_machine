@@ -134,7 +134,7 @@ class RewindTrashSnapshot(models.Model):
     """
 
     _name = "rewind.trash.snapshot"
-    _description = "Rewind Relational Recycle Bin Snapshot"
+    _description = "Odoo Time Machine Relational Recycle Bin Snapshot"
     _order = "id desc"
     _rec_name = "root_name"
 
@@ -194,7 +194,7 @@ class RewindTrashSnapshot(models.Model):
             except AccessError:
                 continue
             except Exception as exc:
-                _logger.debug("Rewind snapshot skipped %s.%s: %s", rec._name, fname, exc)
+                _logger.debug("Odoo Time Machine snapshot skipped %s.%s: %s", rec._name, fname, exc)
         return {
             "model": rec._name,
             "old_id": rec.id,
@@ -349,7 +349,7 @@ class RewindTrashSnapshot(models.Model):
                                     }
                                 )
                 except Exception as exc:
-                    _logger.debug("Rewind incoming scan skipped %s.%s: %s", src_model, fname, exc)
+                    _logger.debug("Odoo Time Machine incoming scan skipped %s.%s: %s", src_model, fname, exc)
         return incoming
 
     @api.model
@@ -488,7 +488,7 @@ class RewindTrashSnapshot(models.Model):
                         src_rec.write({fname: f"{ref['target_model']},{new_id}"})
                         repaired += 1
             except Exception as exc:
-                _logger.warning("Rewind incoming reference repair skipped on %s,%s.%s: %s", src_model, live_src_id, fname, exc)
+                _logger.warning("Odoo Time Machine incoming reference repair skipped on %s,%s.%s: %s", src_model, live_src_id, fname, exc)
         return repaired
 
     def action_restore_snapshot(self):
@@ -497,7 +497,7 @@ class RewindTrashSnapshot(models.Model):
         ACLs & multi-company permissions on every target model.
         """
         self.ensure_one()
-        # 1. Verify caller has Rewind Restorer access & multi-company access to this snapshot
+        # 1. Verify caller has Odoo Time Machine Restorer access & multi-company access to this snapshot
         self.check_access("write")
 
         if self.state == "restored" and self.restored_res_id:

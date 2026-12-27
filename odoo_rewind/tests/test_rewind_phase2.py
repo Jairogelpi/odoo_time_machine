@@ -44,10 +44,10 @@ class TestRewindPhase2Core(TransactionCase):
     # Pillar 1: Anti-Privilege-Escalation & Multi-Company Isolation
     # ------------------------------------------------------------------
     def test_01_anti_privilege_escalation_and_multicompany_isolation(self):
-        """A Rewind Restorer cannot use Rewind to modify models they lack write ACLs on,
+        """A Odoo Time Machine Restorer cannot use Odoo Time Machine to modify models they lack write ACLs on,
         nor read/restore commits belonging to another company."""
         company_a = self.env.company
-        company_b = self.env["res.company"].create({"name": "Rewind Isolated Co B"})
+        company_b = self.env["res.company"].create({"name": "Odoo Time Machine Isolated Co B"})
 
         restorer_group = self.env.ref("odoo_rewind.group_rewind_restorer")
         user_group = self.env.ref("base.group_user")
@@ -66,7 +66,7 @@ class TestRewindPhase2Core(TransactionCase):
         sys_commit = self._commit("Admin Config Change")
         param.write({"value": "safe_v2"})
 
-        # Limited Restorer has Rewind Restorer rights, NOT base.group_system -> must raise AccessError!
+        # Limited Restorer has Odoo Time Machine Restorer rights, NOT base.group_system -> must raise AccessError!
         with self.assertRaises(AccessError):
             self.Engine.with_user(limited_user).execute_revert(sys_commit.with_user(limited_user))
         self.assertEqual(param.value, "safe_v2")
@@ -664,7 +664,7 @@ if AccountTestInvoicingCommon is not None:
 
         def test_05_maker_checker_restore_approval_workflow(self):
             """Non-admin submits a restore approval request with automatic Dry-Run summary;
-            non-admin cannot self-approve; Rewind Admin approves & executes in 1 click."""
+            non-admin cannot self-approve; Odoo Time Machine Admin approves & executes in 1 click."""
             restorer_group = self.env.ref("odoo_rewind.group_rewind_restorer")
             user_group = self.env.ref("base.group_user")
             requester = self.env["res.users"].sudo().create(

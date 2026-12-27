@@ -5,10 +5,10 @@
             <span
                 t-if="this.props.resModel and !this.props.resModel.startsWith('rewind.')"
                 class="o_rewind_list_shield d-none d-lg-inline-flex align-items-center gap-1 px-2 py-1 small"
-                title="Cualquier modificación o borrado masivo sobre esta selección quedará protegido en un único lote reversible en Rewind"
+                title="Cualquier modificación o borrado masivo sobre esta selección quedará protegido en un único lote reversible en Odoo Time Machine"
             >
                 <i class="oi" data-icon="security"/>
-                <span>Escudo Rewind activo (lote reversible)</span>
+                <span>Escudo Odoo Time Machine activo (lote reversible)</span>
             </span>
         </xpath>
     </t>

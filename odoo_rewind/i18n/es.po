@@ -19,7 +19,7 @@ msgstr ""
 #: model:ir.module.module,description:base.module_odoo_rewind
 msgid ""
 "\n"
-"Rewind for Odoo 20 (odoo_rewind)\n"
+"Odoo Time Machine (odoo_rewind)\n"
 "================================\n"
 "The enterprise Time Machine, Safe Restore & AI Safety Layer built natively for Odoo 20.0 Enterprise:\n"
 "\n"
@@ -362,8 +362,8 @@ msgstr "Solicitudes de Aprobación"
 #. module: odoo_rewind
 #. odoo-python
 #: code:addons/odoo_rewind/models/rewind_request.py:0
-msgid "Approval requested from Rewind interface."
-msgstr "Aprobación solicitada desde Rewind."
+msgid "Approval requested from Odoo Time Machine interface."
+msgstr "Aprobación solicitada desde Odoo Time Machine."
 
 #. module: odoo_rewind
 #: model_terms:ir.ui.view,arch_db:odoo_rewind.view_rewind_restore_request_list
@@ -1341,9 +1341,7 @@ msgstr "Crítica"
 #. module: odoo_rewind
 #. odoo-javascript
 #: code:addons/odoo_rewind/static/src/components/list_shield_banner.xml:0
-msgid ""
-"Cualquier modificación o borrado masivo sobre esta selección quedará "
-"protegido en un único lote reversible en Rewind"
+msgid "Cualquier modificación o borrado masivo sobre esta selección quedará protegido en un único lote reversible en Odoo Time Machine"
 msgstr ""
 
 #. module: odoo_rewind
@@ -1574,8 +1572,8 @@ msgstr "La protección del ERP ha bloqueado la reversión"
 
 #. module: odoo_rewind
 #: model:ir.model.constraint,message:odoo_rewind.constraint_rewind_model_config_unique_model
-msgid "Each model can only have one Rewind configuration."
-msgstr "Cada modelo solo puede tener una configuración de Rewind."
+msgid "Each model can only have one Odoo Time Machine configuration."
+msgstr "Cada modelo solo puede tener una configuración de Odoo Time Machine."
 
 #. module: odoo_rewind
 #. odoo-javascript
@@ -1622,9 +1620,7 @@ msgstr ""
 #. module: odoo_rewind
 #. odoo-javascript
 #: code:addons/odoo_rewind/static/src/components/recovery_home.xml:0
-msgid ""
-"Elige una de las 3 opciones. Rewind comprueba automáticamente la seguridad "
-"fiscal y de almacén antes de aplicar cambios."
+msgid "Elige una de las 3 opciones. Odoo Time Machine comprueba automáticamente la seguridad fiscal y de almacén antes de aplicar cambios."
 msgstr ""
 
 #. module: odoo_rewind
@@ -1659,7 +1655,7 @@ msgstr ""
 #. module: odoo_rewind
 #. odoo-javascript
 #: code:addons/odoo_rewind/static/src/components/list_shield_banner.xml:0
-msgid "Escudo Rewind activo (lote reversible)"
+msgid "Escudo Odoo Time Machine activo (lote reversible)"
 msgstr ""
 
 #. module: odoo_rewind
@@ -2038,8 +2034,8 @@ msgstr "Referencias entrantes"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_hook_installer
-msgid "Installs Rewind ORM tracking hooks on BaseModel"
-msgstr "Instala el registro de cambios de Rewind en BaseModel"
+msgid "Installs Odoo Time Machine ORM tracking hooks on BaseModel"
+msgstr "Instala el registro de cambios de Odoo Time Machine en BaseModel"
 
 #. module: odoo_rewind
 #: model:ir.model.fields,field_description:odoo_rewind.field_rewind_commit__chain_hash
@@ -2084,10 +2080,7 @@ msgstr "Clave del elemento"
 #. module: odoo_rewind
 #. odoo-javascript
 #: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
-msgid ""
-"Laboratorio interactivo sobre PostgreSQL real: dispara fallos críticos de "
-"ERP y verifica cómo Rewind recupera datos o aplica compensaciones legales "
-"sin corromper estados."
+msgid "Laboratorio interactivo sobre PostgreSQL real: dispara fallos críticos de ERP y verifica cómo Odoo Time Machine recupera datos o aplica compensaciones legales sin corromper estados."
 msgstr ""
 
 #. module: odoo_rewind
@@ -2529,8 +2522,8 @@ msgstr "Valor anterior (JSON)"
 #. module: odoo_rewind
 #. odoo-python
 #: code:addons/odoo_rewind/models/rewind_request.py:0
-msgid "Only a Rewind Administrator can approve or reject restore requests."
-msgstr "Solo un administrador de Rewind puede aprobar o rechazar solicitudes de restauración."
+msgid "Only an Odoo Time Machine Administrator can approve or reject restore requests."
+msgstr "Solo un administrador de Odoo Time Machine puede aprobar o rechazar solicitudes de restauración."
 
 #. module: odoo_rewind
 #: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_model_config__field_mode__include
@@ -3039,7 +3032,7 @@ msgstr "Restaura la copia relacional completa."
 #. module: odoo_rewind
 #. odoo-javascript
 #: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
-msgid "Resultado verificado con Rewind (paso 2)"
+msgid "Resultado verificado con Odoo Time Machine (paso 2)"
 msgstr ""
 
 #. module: odoo_rewind
@@ -3148,193 +3141,185 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
 #: model:ir.ui.menu,name:odoo_rewind.menu_rewind_root
-msgid "Rewind"
+#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
+#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
+#. odoo-python
+#: code:addons/odoo_rewind/models/rewind_config.py:0
+msgid "Odoo Time Machine"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:res.groups,name:odoo_rewind.group_rewind_admin
-msgid "Rewind / Administrator"
-msgstr "Rewind / Administrador"
+msgid "Odoo Time Machine / Administrator"
+msgstr "Odoo Time Machine / Administrador"
 
 #. module: odoo_rewind
 #: model:res.groups,name:odoo_rewind.group_rewind_restorer
-msgid "Rewind / Restorer"
-msgstr "Rewind / Restaurador"
+msgid "Odoo Time Machine / Restorer"
+msgstr "Odoo Time Machine / Restaurador"
 
 #. module: odoo_rewind
 #: model:res.groups,name:odoo_rewind.group_rewind_viewer
-msgid "Rewind / Viewer"
-msgstr "Rewind / Consulta"
+msgid "Odoo Time Machine / Viewer"
+msgstr "Odoo Time Machine / Consulta"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_forensic_service
-msgid "Rewind 1-Click Forensic Audit Certificate Service"
+msgid "Odoo Time Machine 1-Click Forensic Audit Certificate Service"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_ai_query_wizard
-msgid "Rewind Ask the History"
-msgstr "Rewind: preguntar al historial"
+msgid "Odoo Time Machine Ask the History"
+msgstr "Odoo Time Machine: preguntar al historial"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_ai_service
-msgid "Rewind Ask the History & Odoo 20 AI/MCP Tool Service"
+msgid "Odoo Time Machine Ask the History & Odoo 20 AI/MCP Tool Service"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_compare_wizard_line
-msgid "Rewind Compare Versions Line"
+msgid "Odoo Time Machine Compare Versions Line"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_compare_wizard
-msgid "Rewind Compare Versions Wizard"
+msgid "Odoo Time Machine Compare Versions Wizard"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_config_snapshot
-msgid "Rewind Configuration & Studio Safety Snapshot"
+msgid "Odoo Time Machine Configuration & Studio Safety Snapshot"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_guardrail_service
-msgid "Rewind ERP Guardrail & Business Compensation Service"
+msgid "Odoo Time Machine ERP Guardrail & Business Compensation Service"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_blame_wizard_line
-msgid "Rewind Field Blame Line"
+msgid "Odoo Time Machine Field Blame Line"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_blame_wizard
-msgid "Rewind Field Blame Wizard"
+msgid "Odoo Time Machine Field Blame Wizard"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_change
-msgid "Rewind Field Change Entry"
-msgstr "Cambio de Campo Rewind"
+msgid "Odoo Time Machine Field Change Entry"
+msgstr "Cambio de Campo Odoo Time Machine"
 
 #. module: odoo_rewind
 #. odoo-python
 #: code:addons/odoo_rewind/models/rewind_commit.py:0
-msgid "Rewind Integrity Check"
+msgid "Odoo Time Machine Integrity Check"
 msgstr "Comprobación de integridad"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_demo_service
-msgid "Rewind Interactive Demo Studio Service"
+msgid "Odoo Time Machine Interactive Demo Studio Service"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_sandbox_session
-msgid "Rewind Live What-If Sandbox Session"
-msgstr "Sesión de Modo Prueba en Vivo Rewind"
+msgid "Odoo Time Machine Live What-If Sandbox Session"
+msgstr "Sesión de Modo Prueba en Vivo Odoo Time Machine"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_identity_map
-msgid "Rewind Logical Identity Continuity Map"
+msgid "Odoo Time Machine Logical Identity Continuity Map"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_health_service
-msgid "Rewind Partner Recoverability Health Diagnostics"
+msgid "Odoo Time Machine Partner Recoverability Health Diagnostics"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_trash_snapshot
-msgid "Rewind Relational Recycle Bin Snapshot"
+msgid "Odoo Time Machine Relational Recycle Bin Snapshot"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_restore_request
-msgid "Rewind Restore & Compensation Approval Request"
+msgid "Odoo Time Machine Restore & Compensation Approval Request"
 msgstr "Solicitud de Aprobación de Restauración"
 
 #. module: odoo_rewind
 #: model:ir.model.fields.selection,name:odoo_rewind.selection__rewind_commit__origin__revert
-msgid "Rewind Revert"
-msgstr "Reversión de Rewind"
+msgid "Odoo Time Machine Revert"
+msgstr "Reversión de Odoo Time Machine"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_restore_engine
-msgid "Rewind Safe Restore & Dry-Run Simulation Engine"
+msgid "Odoo Time Machine Safe Restore & Dry-Run Simulation Engine"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_restore_wizard
-msgid "Rewind Safe Restore & Dry-Run Wizard"
+msgid "Odoo Time Machine Safe Restore & Dry-Run Wizard"
 msgstr ""
 
 #. module: odoo_rewind
 #. odoo-python
 #: code:addons/odoo_rewind/models/rewind_guardrail.py:0
-msgid "Rewind Safe Restore Compensation"
+msgid "Odoo Time Machine Safe Restore Compensation"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_restore_wizard_line
-msgid "Rewind Safe Restore Wizard Line"
+msgid "Odoo Time Machine Safe Restore Wizard Line"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_alert_event
-msgid "Rewind Security & Audit Alert Event"
+msgid "Odoo Time Machine Security & Audit Alert Event"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_alert_rule
-msgid "Rewind Suspicious Activity & Alert Rule"
+msgid "Odoo Time Machine Suspicious Activity & Alert Rule"
 msgstr ""
 
 #. module: odoo_rewind
-#. odoo-javascript
-#: code:addons/odoo_rewind/static/src/components/time_machine_panel.xml:0
-msgid "Rewind Time Machine"
-msgstr "Máquina del tiempo de Rewind"
-
-#. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_model_config
-msgid "Rewind Tracked Model Configuration"
+msgid "Odoo Time Machine Tracked Model Configuration"
 msgstr "Configuración de Modelos Rastreados"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_commit
-msgid "Rewind Transaction Commit"
-msgstr "Operación Rewind (Commit)"
+msgid "Odoo Time Machine Transaction Commit"
+msgstr "Operación Odoo Time Machine (Commit)"
 
 #. module: odoo_rewind
 #: model:ir.model,name:odoo_rewind.model_rewind_ai_airbag_installer
-msgid "Rewind Zero-Config AI & MCP Auto-Airbag"
-msgstr ""
-
-#. module: odoo_rewind
-#. odoo-javascript
-#: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
-msgid "Rewind for Odoo 20"
+msgid "Odoo Time Machine Zero-Config AI & MCP Auto-Airbag"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.module.module,shortdesc:base.module_odoo_rewind
-msgid "Rewind for Odoo — Enterprise Time Machine, Safe Restore & AI Airbag"
+msgid "Odoo Time Machine — Safe Restore & AI Airbag"
 msgstr ""
 
 #. module: odoo_rewind
 #. odoo-javascript
 #: code:addons/odoo_rewind/static/src/components/rewind_systray.xml:0
-msgid "Rewind — Historial y Modo Prueba"
+msgid "Odoo Time Machine — Historial y Modo Prueba"
 msgstr ""
 
 #. module: odoo_rewind
 #: model:ir.actions.server,name:odoo_rewind.ir_cron_rewind_purge_expired_history_ir_actions_server
-msgid "Rewind: Purge Expired Change History"
-msgstr "Rewind: purgar historial caducado"
+msgid "Odoo Time Machine: Purge Expired Change History"
+msgstr "Odoo Time Machine: purgar historial caducado"
 
 #. module: odoo_rewind
 #: model:ir.actions.server,name:odoo_rewind.action_server_bulk_undo_selected
-msgid "Rewind: Safe Bulk Undo Selected Commits (Newest First)"
-msgstr "Rewind: deshacer commits elegidos (del más nuevo al más antiguo)"
+msgid "Odoo Time Machine: Safe Bulk Undo Selected Commits (Newest First)"
+msgstr "Odoo Time Machine: deshacer commits elegidos (del más nuevo al más antiguo)"
 
 #. module: odoo_rewind
 #: model:ir.model.fields,field_description:odoo_rewind.field_rewind_restore_wizard_line__risk_level
@@ -3588,8 +3573,8 @@ msgstr "La devolución de almacén no está disponible."
 #. module: odoo_rewind
 #. odoo-python
 #: code:addons/odoo_rewind/wizard/rewind_restore_wizard.py:0
-msgid "Submitted request '%s' to Rewind Administrators."
-msgstr "Solicitud '%s' enviada a los administradores de Rewind."
+msgid "Submitted request '%s' to Odoo Time Machine Administrators."
+msgstr "Solicitud '%s' enviada a los administradores de Odoo Time Machine."
 
 #. module: odoo_rewind
 #: model:ir.model.fields,field_description:odoo_rewind.field_rewind_change__summary_text
@@ -4180,7 +4165,7 @@ msgstr ""
 #. module: odoo_rewind
 #. odoo-javascript
 #: code:addons/odoo_rewind/static/src/components/demo_studio.xml:0
-msgid "» para ejecutar Rewind y comprobar la recuperación."
+msgid "» para ejecutar la restauración y comprobar la recuperación."
 msgstr ""
 
 #. module: odoo_rewind
@@ -4245,20 +4230,14 @@ msgstr "Campo restaurado: %s"
 #. module: odoo_rewind
 #. odoo-python
 #: code:addons/odoo_rewind/models/rewind_config.py:0
-msgid "Rewind: Time Machine"
-msgstr "Rewind: máquina del tiempo"
+msgid "Odoo Time Machine: Compare Versions"
+msgstr "Odoo Time Machine: comparar versiones"
 
 #. module: odoo_rewind
 #. odoo-python
 #: code:addons/odoo_rewind/models/rewind_config.py:0
-msgid "Rewind: Compare Versions"
-msgstr "Rewind: comparar versiones"
-
-#. module: odoo_rewind
-#. odoo-python
-#: code:addons/odoo_rewind/models/rewind_config.py:0
-msgid "Rewind: Field Blame"
-msgstr "Rewind: quién cambió cada campo"
+msgid "Odoo Time Machine: Field Blame"
+msgstr "Odoo Time Machine: quién cambió cada campo"
 
 #. module: odoo_rewind
 #. odoo-python

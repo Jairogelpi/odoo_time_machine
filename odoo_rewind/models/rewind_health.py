@@ -26,11 +26,11 @@ class RewindHealthService(models.AbstractModel):
 
     Audits the live Odoo 20 database to report how much of the ERP (including
     custom/third-party models with ON DELETE CASCADE children) is protected by
-    Rewind, and allows partners to protect all gaps in 1 click.
+    Odoo Time Machine, and allows partners to protect all gaps in 1 click.
     """
 
     _name = "rewind.health.service"
-    _description = "Rewind Partner Recoverability Health Diagnostics"
+    _description = "Odoo Time Machine Partner Recoverability Health Diagnostics"
 
     @api.model
     def compute_readiness_report(self):

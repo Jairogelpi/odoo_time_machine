@@ -12,7 +12,7 @@ class RewindRestoreRequest(models.Model):
     """
 
     _name = "rewind.restore.request"
-    _description = "Rewind Restore & Compensation Approval Request"
+    _description = "Odoo Time Machine Restore & Compensation Approval Request"
     _order = "id desc"
 
     name = fields.Char(string="Reference", compute="_compute_name", store=True)
@@ -143,7 +143,7 @@ class RewindRestoreRequest(models.Model):
                 "request_mode": request_mode,
                 "trash_id": trash.id if trash else False,
                 "compensation_type": comp_type or False,
-                "reason": reason or _("Approval requested from Rewind interface."),
+                "reason": reason or _("Approval requested from Odoo Time Machine interface."),
                 "overall_risk": report["overall_risk"],
                 "dry_run_summary": "\n".join(summary_lines),
                 "company_id": commit.company_id.id or self.env.company.id,
@@ -152,7 +152,7 @@ class RewindRestoreRequest(models.Model):
 
     def _ensure_admin_reviewer(self):
         if not (self.env.su or self.env.user.has_group("odoo_rewind.group_rewind_admin") or self.env.user.has_group("base.group_system")):
-            raise UserError(_("Only a Rewind Administrator can approve or reject restore requests."))
+            raise UserError(_("Only an Odoo Time Machine Administrator can approve or reject restore requests."))
 
     def action_approve_and_execute(self):
         """Approve and execute the requested restore or ERP business compensation."""

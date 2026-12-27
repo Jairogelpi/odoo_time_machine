@@ -16,7 +16,7 @@ class RewindChange(models.Model):
     """
 
     _name = "rewind.change"
-    _description = "Rewind Field Change Entry"
+    _description = "Odoo Time Machine Field Change Entry"
     _order = "id desc"
 
     commit_id = fields.Many2one(

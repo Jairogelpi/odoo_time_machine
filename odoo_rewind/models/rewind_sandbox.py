@@ -14,7 +14,7 @@ class RewindSandboxSession(models.Model):
     """
 
     _name = "rewind.sandbox.session"
-    _description = "Rewind Live What-If Sandbox Session"
+    _description = "Odoo Time Machine Live What-If Sandbox Session"
     _order = "id desc"
 
     name = fields.Char(required=True, default=lambda self: f"Modo Prueba · {fields.Datetime.now().strftime('%d/%m %H:%M')}")

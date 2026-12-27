@@ -7,13 +7,13 @@ class RewindIdentityMap(models.Model):
     """Maps logical record identity across delete -> restore cycles.
 
     When a deleted record (e.g. sale.order ID 55) is restored under a new
-    PostgreSQL ID (e.g. ID 56), Rewind links both IDs under the same
+    PostgreSQL ID (e.g. ID 56), Odoo Time Machine links both IDs under the same
     ``root_identity_uuid`` so the record's Time Machine seamlessly displays
     the full unbroken history instead of resetting to 1/1.
     """
 
     _name = "rewind.identity.map"
-    _description = "Rewind Logical Identity Continuity Map"
+    _description = "Odoo Time Machine Logical Identity Continuity Map"
     _order = "id desc"
 
     model_name = fields.Char(required=True, index=True)
