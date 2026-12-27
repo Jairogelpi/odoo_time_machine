@@ -7,7 +7,7 @@ class RewindCompareWizard(models.TransientModel):
     """Side-by-side Version Comparison including child One2many line diffs."""
 
     _name = "rewind.compare.wizard"
-    _description = "Rewind Compare Versions Wizard"
+    _description = "Odoo Time Machine Compare Versions Wizard"
 
     model_name = fields.Char(required=True, readonly=True)
     res_id = fields.Integer(required=True, readonly=True)
@@ -60,7 +60,7 @@ class RewindCompareWizard(models.TransientModel):
 
 class RewindCompareWizardLine(models.TransientModel):
     _name = "rewind.compare.wizard.line"
-    _description = "Rewind Compare Versions Line"
+    _description = "Odoo Time Machine Compare Versions Line"
 
     wizard_id = fields.Many2one("rewind.compare.wizard", required=True, ondelete="cascade")
     commit_hash = fields.Char(string="Commit", readonly=True)

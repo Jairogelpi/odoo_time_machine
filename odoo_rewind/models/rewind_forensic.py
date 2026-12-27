@@ -17,7 +17,7 @@ class RewindForensicService(models.AbstractModel):
     """
 
     _name = "rewind.forensic.service"
-    _description = "Rewind 1-Click Forensic Audit Certificate Service"
+    _description = "Odoo Time Machine 1-Click Forensic Audit Certificate Service"
 
     @api.model
     def generate_record_certificate_html(self, res_model, res_id):
@@ -155,7 +155,7 @@ class RewindForensicService(models.AbstractModel):
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Certificado Forense Rewind — {esc(display_name)}</title>
+<title>Certificado Forense Odoo Time Machine — {esc(display_name)}</title>
 <style>
   :root {{
     --bg: #F6F7F9;
@@ -468,7 +468,7 @@ class RewindForensicService(models.AbstractModel):
   <div class="sheet">
     <div class="top">
       <div>
-        <div class="eyebrow">Rewind for Odoo 20 · Evidencia Criptográfica</div>
+        <div class="eyebrow">Odoo Time Machine · Evidencia Criptográfica</div>
         <h1>Certificado Forense de Trazabilidad ERP</h1>
         <div class="sub">{esc(company_name)} · Documento: <strong>{esc(model_label)} — {esc(display_name)}</strong></div>
       </div>
@@ -497,7 +497,7 @@ class RewindForensicService(models.AbstractModel):
     {alerts_html}
 
     <footer>
-      <span>Generado por Rewind for Odoo 20 Enterprise (v20.0.1.0.0)</span>
+      <span>Generado por Odoo Time Machine for Odoo 20 Enterprise (v20.0.1.0.0)</span>
       <span class="mono">SHA-256: {certificate_seal[:20]}</span>
     </footer>
   </div>

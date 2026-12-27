@@ -81,7 +81,7 @@ class RewindRestoreEngine(models.AbstractModel):
     """
 
     _name = "rewind.restore.engine"
-    _description = "Rewind Safe Restore & Dry-Run Simulation Engine"
+    _description = "Odoo Time Machine Safe Restore & Dry-Run Simulation Engine"
 
     # ------------------------------------------------------------------
     # Analysis helpers
@@ -565,7 +565,7 @@ class RewindRestoreEngine(models.AbstractModel):
     @api.model
     def execute_revert(self, commit, selected_items=None):
         """Execute the approved restore atomically as a new, reversible revert commit,
-        enforcing Rewind Restorer permissions, multi-company rules, and target model ACLs."""
+        enforcing Odoo Time Machine Restorer permissions, multi-company rules, and target model ACLs."""
         self.env["rewind.commit"].check_access("write")
         commit.check_access("read")
         is_full_commit_revert = selected_items is None
@@ -902,7 +902,7 @@ class RewindRestoreEngine(models.AbstractModel):
 
         def _seed_from_live(m_obj, rec_id, is_child=False):
             """Seed copyable baseline fields from the live record when cloning legacy records
-            that existed before Rewind started tracking them (ensures required fields like partner_id)."""
+            that existed before Odoo Time Machine started tracking them (ensures required fields like partner_id)."""
             live = m_obj.sudo().browse(rec_id)
             if not live.exists():
                 return {}
@@ -1007,7 +1007,7 @@ class RewindRestoreEngine(models.AbstractModel):
                 created_children += 1
 
             # Also clone untouched baseline One2many cascade lines from live_root (for legacy records
-            # whose lines existed before Rewind started tracking them!)
+            # whose lines existed before Odoo Time Machine started tracking them!)
             live_root = target_model.sudo().browse(current_root_id)
             if live_root.exists():
                 for fname, fobj in target_model._fields.items():

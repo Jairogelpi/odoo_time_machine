@@ -1,4 +1,4 @@
-# Rewind for Odoo (`odoo_rewind`) — Odoo 20.0 Enterprise Architecture Specification
+# Odoo Time Machine (`odoo_rewind`) — Odoo 20.0 Enterprise Architecture Specification
 
 **Target Platform:** Odoo 20.0 (Owl 3, `ir.access`, Native AI/MCP `use_in_ai`, PostgreSQL 17)  
 **Module:** `odoo_rewind` (`20.0.1.0.0`)  

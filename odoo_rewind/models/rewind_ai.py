@@ -5,6 +5,9 @@ from odoo import Command, api, models, _
 from odoo.exceptions import UserError
 from odoo.tools.misc import format_datetime
 
+# The current name of the AI skill, and the one of earlier versions, renamed when found.
+SKILL_NAMES = ("Odoo Time Machine — Safe Restore", "Rewind — Time Machine & Safe Restore")
+
 
 class RewindAIService(models.AbstractModel):
     """Ask the History & Native Odoo 20 Enterprise AI / MCP Tool Provider.
@@ -17,7 +20,7 @@ class RewindAIService(models.AbstractModel):
     """
 
     _name = "rewind.ai.service"
-    _description = "Rewind Ask the History & Odoo 20 AI/MCP Tool Service"
+    _description = "Odoo Time Machine Ask the History & Odoo 20 AI/MCP Tool Service"
 
     @api.model
     def ask_history(self, question, limit=20, use_llm=True):
@@ -27,7 +30,7 @@ class RewindAIService(models.AbstractModel):
         ql = q.lower()
 
         # When native Odoo 20 AI (ai.session + OpenRouter/BYOK or any configured provider) is active,
-        # let the native LLM orchestrate Rewind's tools for rich natural-language answers!
+        # let the native LLM orchestrate Odoo Time Machine's tools for rich natural-language answers!
         if (
             use_llm
             and q
@@ -37,14 +40,14 @@ class RewindAIService(models.AbstractModel):
             and hasattr(self.env["ai.session"], "_get_direct_response")
         ):
             skill = self.env["ai.skill"].sudo().search(
-                [("name", "=", "Rewind — Time Machine & Safe Restore")], limit=1
+                [("name", "in", SKILL_NAMES)], limit=1
             )
             if skill and skill.tool_ids:
                 try:
                     parts = self.env["ai.session"].with_context(rewind_ai_no_llm=True)._get_direct_response(
                         (
-                            "Eres el asistente de auditoría y Time Machine de Rewind for Odoo 20. "
-                            "Responde siempre en el idioma del usuario usando los datos reales de las herramientas de Rewind. "
+                            "Eres el asistente de auditoría y restauración de Odoo Time Machine. "
+                            "Responde siempre en el idioma del usuario usando los datos reales de las herramientas de Odoo Time Machine. "
                             "Sé claro, estructurado y conciso."
                         ),
                         [{"type": "text", "text": q}],
@@ -411,7 +414,7 @@ class RewindAIService(models.AbstractModel):
 
     @api.model
     def register_odoo20_ai_tools(self):
-        """Register Rewind tools natively in Odoo 20 Enterprise AI & MCP (ir.actions.server with use_in_ai=True)."""
+        """Register Odoo Time Machine tools natively in Odoo 20 Enterprise AI & MCP (ir.actions.server with use_in_ai=True)."""
         ServerAction = self.env["ir.actions.server"].sudo().with_context(rewind_skip_tracking=True)
         if "use_in_ai" not in ServerAction._fields or "ai_tool_name" not in ServerAction._fields:
             return []
@@ -423,7 +426,7 @@ class RewindAIService(models.AbstractModel):
         tool_specs = [
             {
                 "ai_tool_name": "rewind_ask_history",
-                "name": "Rewind AI: Ask Change History & Recycle Bin",
+                "name": "Odoo Time Machine AI: Ask Change History & Recycle Bin",
                 "ai_tool_description": (
                     "Search and answer natural-language audit questions about recent record edits, "
                     "deleted records in the Recycle Bin, AI agent runs, imports, and ERP guardrail alerts."
@@ -442,7 +445,7 @@ class RewindAIService(models.AbstractModel):
             },
             {
                 "ai_tool_name": "rewind_inspect_record_timeline",
-                "name": "Rewind AI: Inspect Unified Record Timeline",
+                "name": "Odoo Time Machine AI: Inspect Unified Record Timeline",
                 "ai_tool_description": (
                     "Retrieve the unified parent-child version history timeline (including child lines and restored ID lineage) "
                     "for any tracked Odoo record."
@@ -465,7 +468,7 @@ class RewindAIService(models.AbstractModel):
             },
             {
                 "ai_tool_name": "rewind_dry_run_commit",
-                "name": "Rewind AI: Simulate Safe Restore (PostgreSQL Savepoint Dry-Run)",
+                "name": "Odoo Time Machine AI: Simulate Safe Restore (PostgreSQL Savepoint Dry-Run)",
                 "ai_tool_description": (
                     "Run a non-destructive PostgreSQL savepoint dry-run simulation for reverting a commit hash, "
                     "returning conflicts, semantic warnings, recomputed totals, and ERP guardrail verdicts."
@@ -475,7 +478,7 @@ class RewindAIService(models.AbstractModel):
                     "properties": {
                         "commit_hash": {
                             "type": "string",
-                            "description": "The 12-character hexadecimal Rewind commit hash to simulate reverting inside a savepoint.",
+                            "description": "The 12-character hexadecimal Odoo Time Machine commit hash to simulate reverting inside a savepoint.",
                         }
                     },
                     "required": ["commit_hash"],
@@ -484,7 +487,7 @@ class RewindAIService(models.AbstractModel):
             },
             {
                 "ai_tool_name": "rewind_safe_revert_commit",
-                "name": "Rewind AI: Execute Supervised Safe Restore",
+                "name": "Odoo Time Machine AI: Execute Supervised Safe Restore",
                 "ai_tool_description": (
                     "Revert a commit hash safely while enforcing the current user's permissions and hard ERP domain guardrails "
                     "on accounting and inventory."
@@ -494,7 +497,7 @@ class RewindAIService(models.AbstractModel):
                     "properties": {
                         "commit_hash": {
                             "type": "string",
-                            "description": "The 12-character hexadecimal Rewind commit hash to safely revert.",
+                            "description": "The 12-character hexadecimal Odoo Time Machine commit hash to safely revert.",
                         }
                     },
                     "required": ["commit_hash"],
@@ -503,10 +506,10 @@ class RewindAIService(models.AbstractModel):
             },
             {
                 "ai_tool_name": "rewind_restore_trash",
-                "name": "Rewind AI: Restore Deleted Record from Recycle Bin",
+                "name": "Odoo Time Machine AI: Restore Deleted Record from Recycle Bin",
                 "ai_tool_description": (
                     "Restore a deleted record (and all its ON DELETE CASCADE children, Chatter messages, attachments, "
-                    "and incoming references) from Rewind's Relational Recycle Bin by trash snapshot ID."
+                    "and incoming references) from Odoo Time Machine's Relational Recycle Bin by trash snapshot ID."
                 ),
                 "schema": {
                     "type": "object",
@@ -522,7 +525,7 @@ class RewindAIService(models.AbstractModel):
             },
             {
                 "ai_tool_name": "rewind_list_agent_changes",
-                "name": "Rewind Belay: List AI Agent Change Ledger",
+                "name": "Odoo Time Machine Belay: List AI Agent Change Ledger",
                 "ai_tool_description": (
                     "List the Belay-style append-only ledger of ERP mutations performed by an AI agent "
                     "(optionally filtered by agent_id or session_id) so they can be inspected or rolled back."
@@ -538,7 +541,7 @@ class RewindAIService(models.AbstractModel):
             },
             {
                 "ai_tool_name": "rewind_belay_rollback_agent",
-                "name": "Rewind Belay: Honest Saga Rollback of AI Agent Changes",
+                "name": "Odoo Time Machine Belay: Honest Saga Rollback of AI Agent Changes",
                 "ai_tool_description": (
                     "Perform a Belay-style Saga Rollback (dry-run or live) in reverse order for an AI agent's "
                     "last action or entire session, honestly reporting undone, ERP-guarded, and skipped steps."
@@ -579,8 +582,8 @@ class RewindAIService(models.AbstractModel):
         # Also wire a native Odoo 20 ai.skill and attach it to the default system AI agent ("Odoo AI")
         if registered and "ai.skill" in self.env:
             Skill = self.env["ai.skill"].sudo().with_context(rewind_skip_tracking=True)
-            skill_name = "Rewind — Time Machine & Safe Restore"
-            skill = Skill.search([("name", "=", skill_name)], limit=1)
+            skill_name = SKILL_NAMES[0]
+            skill = Skill.search([("name", "in", SKILL_NAMES)], limit=1)
             skill_vals = {
                 "name": skill_name,
                 "description": (
@@ -588,7 +591,7 @@ class RewindAIService(models.AbstractModel):
                     "dry-runs, and execute guardrail-protected safe restores or Recycle Bin recoveries."
                 ),
                 "instructions": (
-                    "You have access to Rewind for Odoo 20 Enterprise Time Machine & Safe Restore tools.\n"
+                    "You have access to the Odoo Time Machine safe restore tools.\n"
                     "- Use rewind_ask_history to answer natural-language questions about who changed or deleted records, "
                     "recent imports, AI agent runs, Recycle Bin items, or ERP guardrail alerts.\n"
                     "- Use rewind_inspect_record_timeline to inspect the full version history (header + child lines) of a specific record.\n"

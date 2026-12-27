@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rewind for Odoo 20 — Demostración Interactiva y Arquitectura</title>
+    <title>Odoo Time Machine — Demostración Interactiva y Arquitectura</title>
     <style>
         :root {
             --bg-canvas: #F6F8FB;
@@ -901,7 +901,7 @@
     <div class="wrap topbar-inner">
         <a href="#" class="brand">
             <span class="brand-mark">R</span>
-            <span>Rewind for Odoo 20</span>
+            <span>Odoo Time Machine</span>
         </a>
         <nav class="nav-links">
             <a href="#interfaz-viva">Interfaz en vivo</a>
@@ -921,7 +921,7 @@
         <div>
             <h1>Recupera cualquier error humano o de IA sin corromper tu ERP</h1>
             <p class="lead">
-                Los módulos de historial convencionales pierden las líneas borradas en cascada y corrompen facturas publicadas o albaranes entregados con escrituras crudas. Rewind captura grafos relacionales completos, simula cada cambio en un savepoint real de PostgreSQL y aplica compensaciones legales de negocio.
+                Los módulos de historial convencionales pierden las líneas borradas en cascada y corrompen facturas publicadas o albaranes entregados con escrituras crudas. Odoo Time Machine captura grafos relacionales completos, simula cada cambio en un savepoint real de PostgreSQL y aplica compensaciones legales de negocio.
             </p>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="#interfaz-viva">Tocar la interfaz interactiva</a>
@@ -934,7 +934,7 @@
             <h2>Verificación técnica en Odoo 20 Enterprise</h2>
             <div class="proof-row">
                 <span>Suite automatizada (Core + ERP + Sandbox + AI Airbag + Safe Studio + Forense)</span>
-                <span class="status-ok">46 / 46 tests en verde</span>
+                <span class="status-ok">43 / 43 tests en verde</span>
             </div>
             <div class="proof-row">
                 <span>Cascadas SQL + Referencias entrantes</span>
@@ -975,7 +975,7 @@
                 <div style="display:flex;align-items:center;gap:10px;">
                     <span style="font-size:0.76rem;color:#93C5FD;">Escudo SHA-256 íntegro</span>
                     <button type="button" class="odoo-systray-pill" id="uiSystrayBtn" title="Caja negra global en barra superior">
-                        ⟲ Rewind (Caja negra)
+                        ⟲ Odoo Time Machine (Caja negra)
                     </button>
                 </div>
             </div>
@@ -1128,7 +1128,7 @@
                         <p id="scBad"></p>
                     </div>
                     <div class="compare-box good">
-                        <h4>Qué hace Rewind for Odoo 20</h4>
+                        <h4>Qué hace Odoo Time Machine</h4>
                         <p id="scGood"></p>
                     </div>
                 </div>
@@ -1136,7 +1136,7 @@
                 <div class="step-bar">
                     <button type="button" class="btn btn-outline" id="btnStep1">1. Simular incidente en BD</button>
                     <button type="button" class="btn btn-outline" id="btnStep2">2. Simular Dry-Run (Savepoint)</button>
-                    <button type="button" class="btn btn-success" id="btnStep3">3. Ejecutar Rewind / Compensación</button>
+                    <button type="button" class="btn btn-success" id="btnStep3">3. Ejecutar restauración / Compensación</button>
                 </div>
 
                 <div class="console-grid">
@@ -1198,7 +1198,7 @@
     <div class="wrap">
         <div class="section-head">
             <h2>Benchmark empírico frente al mercado actual</h2>
-            <p>Resultados obtenidos auditando en vivo la demo pública del competidor principal frente a la suite verificada de Rewind.</p>
+            <p>Resultados obtenidos auditando en vivo la demo pública del competidor principal frente a la suite verificada de Odoo Time Machine.</p>
         </div>
 
         <div class="table-wrap">
@@ -1207,7 +1207,7 @@
                     <tr>
                         <th>Escenario evaluado</th>
                         <th>Change History Pro ($99)</th>
-                        <th>Rewind for Odoo 20</th>
+                        <th>Odoo Time Machine</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -1271,7 +1271,7 @@
     <div class="wrap">
         <div class="section-head">
             <h2>Experiencia cotidiana tipo Figma y Git dentro de cada formulario</h2>
-            <p>A diferencia de las herramientas de auditoría pensadas solo para administradores, Rewind vive integrado en el flujo diario del usuario sin sacarlo de su pantalla.</p>
+            <p>A diferencia de las herramientas de auditoría pensadas solo para administradores, Odoo Time Machine vive integrado en el flujo diario del usuario sin sacarlo de su pantalla.</p>
         </div>
 
         <div class="pipeline">
@@ -1373,7 +1373,7 @@
 
 <footer>
     <div class="wrap">
-        Rewind for Odoo 20 (v20.0.1.0.0) · Suite verificada con 46/46 tests automatizados sobre Odoo 20 Enterprise y PostgreSQL 17.
+        Odoo Time Machine (v20.0.1.0.0) · Suite verificada con 43/43 tests automatizados sobre Odoo 20 Enterprise y PostgreSQL 17.
     </div>
 </footer>
 
@@ -1529,12 +1529,12 @@ const DEMO_SCENARIOS = [
         num: "7",
         title: "Seguridad anti-escalada y multiempresa",
         sub: "ir.access nativo Odoo 20 sin bypass sudo()",
-        problem: "Un usuario con permiso para usar Rewind intenta revertir un parámetro de sistema (ir.config_parameter) o ver commits de otra empresa del grupo.",
+        problem: "Un usuario con permiso para usar Odoo Time Machine intenta revertir un parámetro de sistema (ir.config_parameter) o ver commits de otra empresa del grupo.",
         bad: "Si el motor restaura con sudo() interno, el usuario consigue modificar tablas de sistema o datos de otra compañía sin tener permisos.",
         good: "Exige check_access('write'/'create'/'unlink') con el usuario real sobre el modelo destino y aplica restricciones globales company_id en ir.access.csv.",
         incident: [
             "Admin modifica parámetro crítico 'rewind.api_limit' de 5000 a 100.",
-            "Operador comercial (con grupo Rewind / Restorer pero sin base.group_system) solicita revertir ese commit."
+            "Operador comercial (con grupo Odoo Time Machine / Restorer pero sin base.group_system) solicita revertir ese commit."
         ],
         incidentCode: "Engine.with_user(operador).execute_revert(sys_commit) -> target: ir.config_parameter",
         dryRun: [
@@ -1716,7 +1716,7 @@ function renderVisualOdoo() {
         document.getElementById("uiValRef").textContent = "FACT-FISCAL-2026";
         document.getElementById("uiValTerm").textContent = "Cobrada en Banco";
         document.getElementById("uiLockLbl").textContent = "Candado posted_before";
-        document.getElementById("uiLockVal").textContent = "Sí (Protegido por Rewind)";
+        document.getElementById("uiLockVal").textContent = "Sí (Protegido por Odoo Time Machine)";
 
         const sign = uiCreditCreated ? -1 : 1;
         document.getElementById("uiLinesBody").innerHTML = `

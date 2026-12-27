@@ -3,7 +3,7 @@ from odoo import api, fields, models, _
 
 class RewindAlertRule(models.Model):
     _name = "rewind.alert.rule"
-    _description = "Rewind Suspicious Activity & Alert Rule"
+    _description = "Odoo Time Machine Suspicious Activity & Alert Rule"
     _order = "severity desc, id"
 
     name = fields.Char(required=True, translate=True)
@@ -110,7 +110,7 @@ class RewindAlertRule(models.Model):
 
 class RewindAlertEvent(models.Model):
     _name = "rewind.alert.event"
-    _description = "Rewind Security & Audit Alert Event"
+    _description = "Odoo Time Machine Security & Audit Alert Event"
     _order = "id desc"
 
     rule_id = fields.Many2one("rewind.alert.rule", string="Rule", ondelete="set null")

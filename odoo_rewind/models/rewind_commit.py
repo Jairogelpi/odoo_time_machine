@@ -17,7 +17,7 @@ class RewindCommit(models.Model):
     """
 
     _name = "rewind.commit"
-    _description = "Rewind Transaction Commit"
+    _description = "Odoo Time Machine Transaction Commit"
     _order = "id desc"
     _rec_name = "commit_hash"
 
@@ -53,7 +53,7 @@ class RewindCommit(models.Model):
             ("cron", "Scheduled Action"),
             ("rpc", "External API / RPC"),
             ("ai_agent", "AI Agent"),
-            ("revert", "Rewind Revert"),
+            ("revert", "Odoo Time Machine Revert"),
             ("compensation", "ERP Business Compensation"),
             ("system", "System"),
         ],
@@ -395,7 +395,7 @@ class RewindCommit(models.Model):
             "type": "ir.actions.client",
             "tag": "display_notification",
             "params": {
-                "title": _("Rewind Integrity Check"),
+                "title": _("Odoo Time Machine Integrity Check"),
                 "message": msg,
                 "type": "success" if res["valid"] else "danger",
                 "sticky": not res["valid"],

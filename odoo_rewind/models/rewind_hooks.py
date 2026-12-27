@@ -168,7 +168,7 @@ def _rewind_create(self, vals_list):
             commit._seal_chain_hash()
             records.env["rewind.alert.rule"].sudo().evaluate_commit(commit)
     except Exception as exc:
-        _logger.warning("Rewind create tracking failed for %s: %s", self._name, exc)
+        _logger.warning("Odoo Time Machine create tracking failed for %s: %s", self._name, exc)
     return records
 
 
@@ -257,7 +257,7 @@ def _rewind_write(self, vals):
             commit._seal_chain_hash()
             self.env["rewind.alert.rule"].sudo().evaluate_commit(commit)
     except Exception as exc:
-        _logger.warning("Rewind write tracking failed for %s: %s", self._name, exc)
+        _logger.warning("Odoo Time Machine write tracking failed for %s: %s", self._name, exc)
     return result
 
 
@@ -309,7 +309,7 @@ def _rewind_unlink(self):
         if batch_vals:
             change_model.create(batch_vals)
     except Exception as exc:
-        _logger.warning("Rewind pre-unlink capture failed for %s: %s", self._name, exc)
+        _logger.warning("Odoo Time Machine pre-unlink capture failed for %s: %s", self._name, exc)
 
     res = _ORIG_UNLINK(self)
 
@@ -318,7 +318,7 @@ def _rewind_unlink(self):
             commit._seal_chain_hash()
             self.env["rewind.alert.rule"].sudo().evaluate_commit(commit)
         except Exception as exc:
-            _logger.warning("Rewind post-unlink seal failed for %s: %s", self._name, exc)
+            _logger.warning("Odoo Time Machine post-unlink seal failed for %s: %s", self._name, exc)
     return res
 
 
@@ -336,13 +336,13 @@ class RewindMailThreadHook(models.AbstractModel):
                     commit = self.env["rewind.commit"].get_or_create_transaction_commit()
                     self.env["rewind.trash.snapshot"].capture_before_unlink(self, cfg, commit)
                 except Exception as exc:
-                    _logger.warning("Rewind MailThread pre-unlink snapshot failed for %s: %s", self._name, exc)
+                    _logger.warning("Odoo Time Machine MailThread pre-unlink snapshot failed for %s: %s", self._name, exc)
         return super().unlink()
 
 
 class RewindHookInstaller(models.AbstractModel):
     _name = "rewind.hook.installer"
-    _description = "Installs Rewind ORM tracking hooks on BaseModel"
+    _description = "Installs Odoo Time Machine ORM tracking hooks on BaseModel"
 
     def _register_hook(self):
         global _ORIG_CREATE, _ORIG_WRITE, _ORIG_UNLINK, _HOOKS_INSTALLED
@@ -355,4 +355,4 @@ class RewindHookInstaller(models.AbstractModel):
             BaseModel.write = _rewind_write
             BaseModel.unlink = _rewind_unlink
             _HOOKS_INSTALLED = True
-            _logger.info("Rewind for Odoo ORM tracking hooks installed.")
+            _logger.info("Odoo Time Machine ORM tracking hooks installed.")

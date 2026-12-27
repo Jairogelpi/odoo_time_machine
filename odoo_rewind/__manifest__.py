@@ -1,10 +1,10 @@
 {
-    "name": "Rewind for Odoo — Enterprise Time Machine, Safe Restore & AI Airbag",
+    "name": "Odoo Time Machine — Safe Restore & AI Airbag",
     "version": "20.0.1.0.0",
     "category": "Technical/Audit",
     "summary": "Time Machine & ERP-Safe Undo for Odoo 20: Live What-If Sandbox, pre-ON DELETE CASCADE Recycle Bin, Incoming Reference Repair, ERP Guardrails, Zero-Config AI/MCP Airbag, Safe Studio Snapshots & SHA-256 Forensic Certificates.",
     "description": """
-Rewind for Odoo 20 (odoo_rewind)
+Odoo Time Machine (odoo_rewind)
 ================================
 The enterprise Time Machine, Safe Restore & AI Safety Layer built natively for Odoo 20.0 Enterprise:
 
@@ -21,7 +21,7 @@ The enterprise Time Machine, Safe Restore & AI Safety Layer built natively for O
 - Partner Recoverability Health Score with 1-click auto-protection for core and custom CASCADE models
 - Native Owl 3 Form Time Machine drawer (Alt+Z), Field Micro-Inspector, Named Safe Points, Clone as Draft, and Maker-Checker Approval Workflow
     """,
-    "author": "Rewind for Odoo",
+    "author": "Odoo Time Machine",
     "website": "https://rewindforodoo.com",
     "support": "support@rewindforodoo.com",
     "license": "OPL-1",

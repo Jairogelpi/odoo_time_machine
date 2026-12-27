@@ -536,7 +536,7 @@ def _guardrail_repair_order(env, record, operation, field_name, old_val, new_val
 
 class RewindGuardrailService(models.AbstractModel):
     _name = "rewind.guardrail.service"
-    _description = "Rewind ERP Guardrail & Business Compensation Service"
+    _description = "Odoo Time Machine ERP Guardrail & Business Compensation Service"
 
     @api.model
     def evaluate_revert_action(self, model_name, record, operation, field_name=None, old_val=None, new_val=None):
@@ -613,7 +613,7 @@ class RewindGuardrailService(models.AbstractModel):
                     active_model="account.move", active_ids=move.ids
                 ).create(
                     {
-                        "reason": reason or self.env._("Rewind Safe Restore Compensation"),
+                        "reason": reason or self.env._("Odoo Time Machine Safe Restore Compensation"),
                         "journal_id": move.journal_id.id,
                     }
                 )

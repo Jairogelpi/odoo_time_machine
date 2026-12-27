@@ -3,7 +3,7 @@ from odoo import fields, models
 
 class RewindAIQueryWizard(models.TransientModel):
     _name = "rewind.ai.query.wizard"
-    _description = "Rewind Ask the History"
+    _description = "Odoo Time Machine Ask the History"
 
     question = fields.Char(
         string="Ask the History",

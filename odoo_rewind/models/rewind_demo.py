@@ -6,16 +6,16 @@ from odoo.exceptions import AccessError, UserError
 
 
 class RewindDemoService(models.AbstractModel):
-    """Interactive Live Demo & Verification Lab for Rewind for Odoo 20.
+    """Interactive Live Demo & Verification Lab for Odoo Time Machine.
 
     Executes real Odoo 20 ERP transactions (Sales, Accounting, Stock Lots,
     Cascade Deletes, Incoming References, AI Agent Checkpoints, SHA-256 Chain,
     and Anti-Escalation ACLs) so evaluators can trigger real incidents and
-    verify Rewind's exact recovery in 1 click.
+    verify Odoo Time Machine's exact recovery in 1 click.
     """
 
     _name = "rewind.demo.service"
-    _description = "Rewind Interactive Demo Studio Service"
+    _description = "Odoo Time Machine Interactive Demo Studio Service"
 
     @api.model
     def get_telemetry(self):
@@ -436,7 +436,7 @@ class RewindDemoService(models.AbstractModel):
         line = so.order_line[:1]
 
         return {
-            "resolution_title": f"Point-in-Time Rewind a V1 ({state['c_v1_hash']}) completado a través de 3 commits",
+            "resolution_title": f"Vuelta en el tiempo a V1 ({state['c_v1_hash']}) completado a través de 3 commits",
             "resolution_facts": [
                 f"Reconstructor Point-in-Time verificó {snap['post_commits_count']} commits posteriores y simuló el resultado en un savepoint de PostgreSQL (Riesgo: {dry['overall_risk'].upper()}).",
                 f"Estado restaurado exactamente a V1 en un solo commit atómico ({res['revert_commit'].commit_hash}): Cantidad = {line.product_uom_qty:.0f} uds, Descuento = {line.discount:.0f} %, Base imponible = {so.amount_untaxed:.2f} €.",
@@ -574,7 +574,7 @@ class RewindDemoService(models.AbstractModel):
             "incident_title": f"Usuario sin rol de Sistema intentará revertir parámetro crítico '{param_key}'",
             "incident_facts": [
                 f"Un administrador redujo '{param_key}' de 5000 a 100 en el commit {sys_commit.commit_hash}.",
-                f"El usuario '{op_user.name}' TIENE el grupo 'Rewind / Restorer' (puede restaurar contactos/pedidos propios), pero NO tiene 'base.group_system'.",
+                f"El usuario '{op_user.name}' TIENE el grupo 'Odoo Time Machine / Restorer' (puede restaurar contactos/pedidos propios), pero NO tiene 'base.group_system'.",
             ],
             "record_link": {"model": "rewind.commit", "res_id": sys_commit.id, "label": f"Abrir commit {sys_commit.commit_hash}"},
         }
@@ -595,7 +595,7 @@ class RewindDemoService(models.AbstractModel):
             "resolution_title": "Escalada de privilegios bloqueada en seco por ir.access (Odoo 20)",
             "resolution_facts": [
                 f"Odoo 20 denegó la restauración al ejecutar check_access('write') con el usuario real: «{access_err}».",
-                f"El parámetro de sistema '{state['param_key']}' permanece intacto en '{param.value}'. Ningún usuario puede usar Rewind para saltarse permisos nativos ni aislamiento multiempresa.",
+                f"El parámetro de sistema '{state['param_key']}' permanece intacto en '{param.value}'. Ningún usuario puede usar Odoo Time Machine para saltarse permisos nativos ni aislamiento multiempresa.",
             ],
             "resolved_link": {"model": "rewind.commit", "res_id": sys_commit.id, "label": "Inspeccionar commit protegido"},
         }

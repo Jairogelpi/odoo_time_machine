@@ -86,7 +86,7 @@ class RewindAIAirbagInstaller(models.AbstractModel):
     """Installs the Zero-Config AI/MCP Auto-Airbag when Odoo 20's ``ai`` addon is present."""
 
     _name = "rewind.ai.airbag.installer"
-    _description = "Rewind Zero-Config AI & MCP Auto-Airbag"
+    _description = "Odoo Time Machine Zero-Config AI & MCP Auto-Airbag"
 
     def _register_hook(self):
         global _ORIG_AI_TOOL_RUN
@@ -98,4 +98,4 @@ class RewindAIAirbagInstaller(models.AbstractModel):
         if current and current is not _rewind_ai_tool_run:
             _ORIG_AI_TOOL_RUN = current
             server_action_cls._ai_tool_run = _rewind_ai_tool_run
-            _logger.info("Rewind Zero-Config AI & MCP Auto-Airbag installed on ir.actions.server._ai_tool_run.")
+            _logger.info("Odoo Time Machine Zero-Config AI & MCP Auto-Airbag installed on ir.actions.server._ai_tool_run.")

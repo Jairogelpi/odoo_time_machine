@@ -5,11 +5,11 @@
             <button
                 type="button"
                 class="o_nav_entry px-2 d-flex align-items-center gap-1 o_rewind_systray_btn"
-                title="Rewind — Historial y Modo Prueba"
+                title="Odoo Time Machine — Historial y Modo Prueba"
                 t-on-click="() => this.refreshFeed()"
             >
-                <i class="oi" data-icon="history" role="img" aria-label="Rewind"/>
-                <span class="d-none d-md-inline small fw-semibold">Rewind</span>
+                <i class="oi" data-icon="history" role="img" aria-label="Odoo Time Machine"/>
+                <span class="d-none d-md-inline small fw-semibold">Odoo Time Machine</span>
                 <span
                     t-if="this.state.sandboxActive"
                     class="o_systray_sandbox_dot ms-1"
@@ -28,7 +28,7 @@
                     <div class="o_systray_header d-flex justify-content-between align-items-center">
                         <div class="d-flex align-items-center gap-2">
                             <i class="oi text-primary" data-icon="history"/>
-                            <strong class="small">Rewind</strong>
+                            <strong class="small">Odoo Time Machine</strong>
                         </div>
                         <div class="d-flex gap-2">
                             <button

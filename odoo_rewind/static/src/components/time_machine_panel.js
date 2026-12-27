@@ -99,7 +99,7 @@ export class RewindTimeMachinePanel extends Component {
             await this.loadTimeline();
             await this.inspectPointInTime(this.state.selectedCommitId, this.state.selectedCommitHash);
         } catch (err) {
-            this.notification.add(err?.data?.message || err?.message || "Rewind blocked by Guardrail", {
+            this.notification.add(err?.data?.message || err?.message || "Odoo Time Machine blocked by Guardrail", {
                 type: "danger",
                 sticky: true,
             });

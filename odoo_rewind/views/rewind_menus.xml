@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_rewind_root" name="Rewind" sequence="95"
+    <menuitem id="menu_rewind_root" name="Odoo Time Machine" sequence="95"
               groups="odoo_rewind.group_rewind_viewer" web_icon="odoo_rewind,static/description/icon.png"/>
 
     <menuitem id="menu_rewind_recovery_home" name="Centro de Recuperación" parent="menu_rewind_root"

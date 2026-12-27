@@ -14,7 +14,7 @@
     </record>
 
     <record id="action_server_bulk_undo_selected" model="ir.actions.server">
-        <field name="name">Rewind: Safe Bulk Undo Selected Commits (Newest First)</field>
+        <field name="name">Odoo Time Machine: Safe Bulk Undo Selected Commits (Newest First)</field>
         <field name="model_id" ref="odoo_rewind.model_rewind_commit"/>
         <field name="binding_model_id" ref="odoo_rewind.model_rewind_commit"/>
         <field name="binding_view_types">list</field>
